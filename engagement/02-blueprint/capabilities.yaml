@@ -1,0 +1,40 @@
+# Each capability is one provable increment.
+#
+# kind:
+#   improvement  moves a success measure. Every success measure needs one.
+#   measurement  makes a measure visible so it can be read at its interval.
+#                Cost any recording work it creates.
+# effect: how its output will show the measures moving. If you cannot say,
+#   the capability is not yet tied to the goal.
+# depends_on: capabilities that must be delivered first.
+#
+# risk_tier (see the process guide for the full criteria):
+#   1 = informational, no sensitive data, no effect outside the solution
+#   2 = writes business data, handles confidential data or ordinary customer
+#       and employee records, or produces customer-facing output with a
+#       person reviewing it
+#   3 = moves money, handles sensitive personal data (payment card or bank
+#       details, health information, government ID numbers) or regulated
+#       data, makes decisions about people, or lets AI act without a person
+#       reviewing each action
+# An agent may propose a tier; a Meritus person sets it (risk_tier_set_by).
+capabilities: []
+#  - id: CAP-001
+#    name: Invoice draft from delivery note
+#    description: Create a draft invoice when a delivery note is uploaded.
+#    kind: improvement
+#    measures: [SM-001]
+#    effect: Drafts exist the day the job is done, so the monthly time to invoice falls.
+#    depends_on: []
+#    mix:
+#      process: AR clerk reviews drafts daily instead of keying invoices.
+#      technology: Upload form and draft queue on Netlify.
+#      ai: Extracts line items from the delivery note; clerk confirms each draft.
+#    risk_tier: 2
+#    risk_rationale: Writes financial records, with a person confirming every draft.
+#    risk_tier_set_by: P-002
+#    estimate: {effort_days: 8, cost: 9600}
+#    status: planned            # or: deferred
+#    # Only for a capability timed to use something available later:
+#    # not_before: 2027-03-01
+#    # not_before_reason: The client moves to the online accounting edition in March.

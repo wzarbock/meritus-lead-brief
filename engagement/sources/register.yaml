@@ -1,0 +1,33 @@
+# Every item the client provides is listed and classified here before an agent
+# reads it. Files placed in sources/ that are not listed block the Discover proof point.
+#
+# You do not need to edit this file by hand. Run:
+#   meritus source add <file>     to register an item (it asks what it needs)
+#   meritus source list           to see what is registered and what is not
+#
+# classification: public | internal | confidential | restricted
+#   confidential = includes ordinary customer and employee records; set
+#   contains_personal_data to true for those.
+#   restricted = payment card or bank details, health information, government
+#   ID numbers, other regulated data, credentials, anything the client marks
+#   as such. Do not commit restricted material to this repository; record
+#   where it is held in 'location' instead.
+sources:
+#  - location: ar-export-2026-01.csv          # path inside sources/, or where it is held
+#    description: Accounts receivable export, January 2026
+#    provided_by: P-001
+#    received: 2026-01-20
+#    classification: confidential
+#    contains_personal_data: false
+  - location: "website-lead-emails-2024-06_2026-11.csv"
+    description: "Log of every contact-form email in the Meritus Microsoft 365 mailbox, June 2024 to November 2026, with a proposed kind for each"
+    provided_by: P-001
+    received: 2026-11-27
+    classification: confidential
+    contains_personal_data: true
+  - location: "customers-from-sent-mail.yaml"
+    description: "Companies Bill has written to, April to November 2026, sorted into customers, prospects, suppliers and unclear; derived from sent mail"
+    provided_by: P-001
+    received: 2026-11-27
+    classification: confidential
+    contains_personal_data: true

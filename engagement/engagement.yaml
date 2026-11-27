@@ -1,0 +1,23 @@
+id: "ENG-2026-001"
+client: "Meritus USA"
+title: "Website lead brief"
+created: 2026-11-27
+
+# Everyone who decides, owns or approves in this engagement.
+# Roles: client-sponsor, client-owner, meritus-lead, meritus-consultant.
+# Every proof point needs a client-sponsor and a meritus-lead to approve it.
+# Bill Zarbock is listed twice because Meritus is its own client here: once as
+# the client (sponsor and owner) and once as the Meritus lead.
+people:
+  - id: P-001
+    name: Bill Zarbock
+    org: client
+    roles: [client-sponsor, client-owner]
+  - id: P-002
+    name: Bill Zarbock
+    org: meritus
+    roles: [meritus-lead]
+  - id: P-003
+    name: Nancy Zarbock
+    org: meritus
+    roles: [meritus-consultant]

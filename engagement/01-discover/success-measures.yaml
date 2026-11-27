@@ -1,0 +1,60 @@
+# The yardstick for the whole engagement. Realize Value re-reads each of these
+# with the same method, so the baseline must be reproducible.
+#
+# A measure must be able to direct action:
+# - interval: read at least as often as the problem is felt.
+# - steps: the steps of process-trace.yaml it covers. If those steps have more
+#   than one owner, each owner also needs a measure of their own part.
+# - Offer at least one measure as a share against a threshold the client
+#   already uses ("paid within 30 days"), not only averages.
+# - Write the method in plain language the owner would use.
+# DRAFT. Targets marked "Bill to set" are the sponsor's to choose.
+measures:
+  - id: SM-001
+    name: Submissions needing a reply that reach Bill as a brief within 15 minutes
+    unit: percent of submissions needing a reply
+    direction: higher
+    interval: monthly
+    steps: [S-02, S-03, S-04, S-05]
+    baseline: {value: 0, as_of: 2026-11-27, source: "No briefs are produced today; website-lead-emails-2024-06_2026-11.csv"}
+    target: {value: "Bill to set", by: 2027-02-28}
+    owner: P-001
+    method: Of the submissions in a month that needed a reply, the share that arrived in Slack as a brief within 15 minutes of being sent from the website.
+    remeasure: Read each month by Bill from the solution's monthly summary.
+    needs_recording: The time each submission was sent and the time its brief was delivered.
+  - id: SM-002
+    name: Sales pitches that reach Bill one at a time
+    unit: emails per month
+    direction: lower
+    interval: monthly
+    steps: [S-01, S-02, S-03, S-04]
+    baseline: {value: 3.2, as_of: 2026-11-27, source: "38 pitch emails in the 12 months to November 2026; website-lead-emails-2024-06_2026-11.csv"}
+    target: {value: 0, by: 2027-02-28}
+    owner: P-001
+    method: The number of sales pitches in a month that reached Bill as their own message, rather than as one line in a summary.
+    remeasure: Read each month by Bill from the solution's monthly summary.
+    needs_recording: The kind assigned to each submission.
+  - id: SM-003
+    name: Submissions whose kind Bill agrees with
+    unit: percent of submissions
+    direction: higher
+    interval: monthly
+    steps: [S-04]
+    baseline: {value: "not applicable today", as_of: 2026-11-27, source: "Bill sorts every submission himself"}
+    target: {value: "Bill to set", by: 2027-02-28}
+    owner: P-001
+    method: Of the submissions in a month, the share where Bill did not correct the kind the solution assigned.
+    remeasure: Read each month by Bill from the solution's monthly summary.
+    needs_recording: Bill's correction whenever he disagrees with the kind assigned.
+  - id: SM-004
+    name: Time from a submission needing a reply to Bill's first reply
+    unit: working hours (median)
+    direction: lower
+    interval: monthly
+    steps: [S-03, S-04, S-05, S-06]
+    baseline: {value: "not known", as_of: 2026-11-27, source: "Reply times are not recorded. One example: November 25, 2024, about seven and a half hours."}
+    target: {value: "Bill to set", by: 2027-02-28}
+    owner: P-001
+    method: For submissions in a month that needed a reply, the middle value of the working hours between the submission and Bill's first reply.
+    remeasure: Read each month by Bill from the solution's monthly summary.
+    needs_recording: The time of the first reply to each submission. This is new, and is work for the roadmap.

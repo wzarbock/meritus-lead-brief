@@ -1,0 +1,30 @@
+# The chosen problem, traced step by step. Name the client person who answers
+# for each step. Where the owner changes from one step to the next, there is a
+# hand-off: problems often live there, and each side needs its own measure.
+# One person owns every step, so there are no hand-offs between people. The
+# hand-offs here are between systems: website to mailbox, mailbox to Bill.
+steps:
+  - id: S-01
+    what: Someone fills in the contact form on the website
+    owner: P-001
+    loss: Nothing checks that the sender is a person. The same submission often arrives two or three times.
+  - id: S-02
+    what: The website emails the submission to the Meritus mailbox and to Bill's personal mailbox
+    owner: P-001
+    loss: Every email has the same subject and layout, whoever sent it.
+  - id: S-03
+    what: Bill notices the email among his other mail
+    owner: P-001
+    loss: It waits until he next looks. Nothing alerts him.
+  - id: S-04
+    what: Bill reads it and decides what kind it is - new work, a how-to question, a pitch, or unclear
+    owner: P-001
+    loss: Most of the reading is spent on pitches.
+  - id: S-05
+    what: Bill works out whether Meritus already knows the company, and looks the company up
+    owner: P-001
+    loss: Done by hand and from memory.
+  - id: S-06
+    what: Bill replies, or sets it aside
+    owner: P-001
+    loss: Nothing records whether a reply went out or how long it took.

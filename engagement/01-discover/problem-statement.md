@@ -1,0 +1,68 @@
+---
+problem: PRB-001
+owners: [P-001]
+---
+
+# Problem statement
+
+## Problem
+
+People contact Meritus through the form on the website. Each submission
+arrives as an email that looks like every other one, whether it comes from a
+customer, a new prospect or someone selling to Meritus. Bill has to notice it,
+read it, work out which kind it is, look up the company, recall whether
+Meritus already knows them, and then decide how to reply. Genuine enquiries
+are rare and sit among many sales pitches, so one can be missed or answered
+late.
+
+## Who it affects
+
+Bill Zarbock, who reads and answers every submission. In the 12 months to
+November 2026 the website sent 44 emails, which were 32 separate submissions:
+28 sales pitches, 1 genuine-looking enquiry, 2 unclear and 1 test.
+
+## When it is felt
+
+Whenever a submission arrives: about three times a month. It matters most on
+the rare occasion that one is genuine, because that is the one that must not
+be missed.
+
+## Cost today
+
+- Reading and dismissing pitches: 38 pitch emails in 12 months
+  (website-lead-emails-2024-06_2026-11.csv).
+- Looking up each company by hand before replying. The time this takes is
+  not recorded.
+- The risk of a missed or slow reply to a genuine enquiry. How often this
+  has happened is not known, because reply times are not recorded.
+
+## What good looks like
+
+Every submission is sorted as it arrives. One that needs a reply reaches Bill
+in Slack within minutes as a short brief: who sent it, what they asked, what
+kind of request it is, whether Meritus already knows the company, and what
+the company does. Pitches do not interrupt him; he sees them as one line in a
+summary and can check that nothing was misjudged.
+
+## Out of scope
+
+- Questions and requests that customers send by direct email (PRB-003).
+- Replying on Bill's behalf. Bill writes and sends every reply.
+- Stopping automated senders at the form (PRB-002), which is a settings
+  change made separately.
+
+## Assumptions
+
+- The kinds worth telling apart are: new service or capability, how-to
+  question from a customer, sales pitch, and unclear.
+- A company counts as "known" if Bill has exchanged email with it. The list
+  of customers was derived from Bill's sent mail and has not been checked by
+  him line by line.
+- The second form, on the website's AI page, is not covered. No email from it
+  was found, and where its submissions go is not known.
+- Company research uses public web sources only, and covers the company, not
+  the individual.
+- Submissions are sent to an AI service to be sorted and researched. They
+  contain the sender's name, email address and phone number.
+- Bill is both the sponsor and the Meritus lead, so no second person checks
+  his approval.

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(meritus approve:*)",
+      "Bash(meritus -C * approve:*)",
+      "Bash(meritus review:*)",
+      "Bash(meritus -C * review:*)",
+      "Bash(meritus lift:*)",
+      "Bash(meritus -C * lift:*)",
+      "Edit(proof-points/**)",
+      "Write(proof-points/**)"
+    ]
+  }
+}

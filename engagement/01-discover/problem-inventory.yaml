@@ -1,0 +1,73 @@
+# Every problem the client has raised, rated so the list can be ordered.
+#
+# The client rates expected value: they know what each problem costs them.
+# Meritus rates expected complexity: judging effort is what Meritus brings.
+# Both are expectations, formed before anything has been looked at closely.
+# If one changes later, change it here and tell the sponsor.
+#
+# expected_complexity:
+#   low     a change to a routine, no new system, a matter of days
+#   medium  one system or connection involved, a matter of weeks
+#   high    several systems, money or sensitive data, or many people's work
+#           changing; a matter of months
+#
+# The ratings suggest an order: most value for least complexity first. The
+# sponsor confirms the order. If it departs from the suggestion, say why in
+# order_note.
+#
+# felt: daily | weekly | monthly | quarterly | yearly (how often it bites)
+# decision: define-now | later | not-pursuing
+# DRAFT. The ratings, the order and the decisions below were proposed by the
+# agent on 2026-11-27. They are Bill's to confirm or change before he signs.
+order_note: >-
+  By the ratings, PRB-002 would come first: it is the least work. PRB-001 is
+  defined now because the sponsor asked for it. PRB-002 is a settings change
+  that can be made alongside and does not need its own engagement.
+problems:
+  - id: PRB-001
+    statement: >-
+      Inbound leads from the website are packaged and sent by email. Each one
+      looks the same, whether it is a customer, a new prospect or someone
+      selling to us. I have to read it, work out which it is, look up the
+      company and decide how to reply. Triaging is important, and most
+      genuine ones need a response.
+    owner: P-001
+    felt: monthly
+    expected_value: high
+    value_reason: A genuine enquiry is rare and easy to miss among the pitches; one missed or slow reply can cost an engagement.
+    value_rated_by: P-001
+    expected_complexity: medium
+    complexity_reason: One connection from the website form to Slack, plus looking up the company. A matter of weeks.
+    complexity_rated_by: P-002
+    order: 1
+    decision: define-now
+  - id: PRB-002
+    statement: >-
+      The website forms accept anything, including automated senders. About
+      four in five submissions are sales pitches, and many arrive two or
+      three times. (Found in the evidence; not raised by Bill.)
+    owner: P-001
+    felt: weekly
+    expected_value: medium
+    value_reason: Removes most of the noise, but each pitch costs only a moment to dismiss.
+    value_rated_by: P-001
+    expected_complexity: low
+    complexity_reason: The website's form tool has spam protection built in; it is a settings change.
+    complexity_rated_by: P-002
+    order: 2
+    decision: later
+  - id: PRB-003
+    statement: >-
+      Customer questions and requests come to me by direct email, not through
+      the website. They are not sorted or tracked, and sometimes come from
+      people in different departments of the same company.
+    owner: P-001
+    felt: weekly
+    expected_value: high
+    value_reason: Existing customers are where most of the work comes from.
+    value_rated_by: P-001
+    expected_complexity: high
+    complexity_reason: Needs standing access to the mailbox and handles customers' own information.
+    complexity_rated_by: P-002
+    order: 3
+    decision: later
