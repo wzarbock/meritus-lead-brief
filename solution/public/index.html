@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead brief: test page</title>
+<style>
+  :root { --navy:#0F2240; --orange:#C2410C; --line:#d5dbe5; --soft:#f5f7fa; }
+  body { font: 16px/1.5 system-ui, sans-serif; color:#1b2433; margin:0; background:#fff; }
+  header { background:var(--navy); color:#fff; padding:18px 24px; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; opacity:.85; font-size:14px; }
+  main { max-width:880px; margin:0 auto; padding:24px 16px 60px; }
+  .banner { border-left:4px solid var(--orange); background:#fff7ed; padding:10px 14px; margin-bottom:20px; font-size:14px; }
+  fieldset { border:1px solid var(--line); border-radius:6px; padding:14px 16px; margin:0 0 18px; }
+  legend { font-weight:600; padding:0 6px; }
+  label { display:block; font-size:13px; font-weight:600; margin-top:10px; }
+  input[type=text], textarea, select { width:100%; box-sizing:border-box; padding:8px; border:1px solid var(--line); border-radius:4px; font:inherit; }
+  textarea { min-height:90px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; } .row > div { flex:1 1 220px; }
+  button { background:var(--navy); color:#fff; border:0; border-radius:4px; padding:9px 16px; font:inherit; cursor:pointer; margin:14px 8px 0 0; }
+  button.second { background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  button:disabled { opacity:.5; cursor:wait; }
+  .check { font-weight:400; display:flex; gap:8px; align-items:center; margin-top:12px; }
+  #results h2 { font-size:17px; margin:26px 0 8px; }
+  .msg { border:1px solid var(--line); border-left:4px solid var(--navy); background:var(--soft); border-radius:4px; padding:12px 14px; margin-bottom:12px; white-space:pre-wrap; font-size:15px; }
+  .note { color:#4a5568; font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lead brief: test page</h1>
+  <p>Meritus USA. Sends a submission through the solution and shows what Bill would receive.</p>
+</header>
+<main>
+  <div class="banner"><strong>Simulated.</strong> Nothing here reaches the live website form or anyone's real Slack. <span id="ai"></span></div>
+
+  <fieldset>
+    <legend>1. Choose a sample, or write your own</legend>
+    <label for="sample">Sample</label>
+    <select id="sample"><option value="">Blank form: write your own</option></select>
+    <div class="row">
+      <div><label for="name">Name</label><input type="text" id="name"></div>
+      <div><label for="company">Company</label><input type="text" id="company"></div>
+    </div>
+    <div class="row">
+      <div><label for="email">Email</label><input type="text" id="email"></div>
+      <div><label for="phone">Phone</label><input type="text" id="phone"></div>
+      <div><label for="country">Country</label><input type="text" id="country"></div>
+    </div>
+    <label for="requesta">Request</label>
+    <textarea id="requesta"></textarea>
+    <label class="check"><input type="checkbox" id="down"> AI service unavailable</label>
+  </fieldset>
+
+  <button id="send">Send</button>
+  <button id="send3" class="second">Send three times</button>
+  <button id="summary" class="second">Show today's summary</button>
+
+  <div id="results"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const FIELDS = ["name", "company", "email", "phone", "country", "requesta"];
+let samples = {};
+
+function show(title, messages, note) {
+  const box = $("results");
+  const h = document.createElement("h2"); h.textContent = title; box.prepend(h);
+  let after = h;
+  if (note) { const p = document.createElement("p"); p.className = "note"; p.textContent = note; after.after(p); after = p; }
+  for (const m of messages) {
+    const d = document.createElement("div"); d.className = "msg";
+    // Shown as plain text; *bold* markers are Slack's and are left visible.
+    d.textContent = m.text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    after.after(d); after = d;
+  }
+}
+
+async function call(path, payload) {
+  for (const b of document.querySelectorAll("button")) b.disabled = true;
+  try {
+    const res = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload ?? {}) });
+    return await res.json();
+  } catch (e) {
+    return { ok: false, error: "The test page could not reach the solution." };
+  } finally {
+    for (const b of document.querySelectorAll("button")) b.disabled = false;
+  }
+}
+
+async function send(times) {
+  const fields = Object.fromEntries(FIELDS.map((f) => [f, $(f).value]));
+  const out = await call("/api/test/send", { fields, times, ai_unavailable: $("down").checked });
+  const stamp = new Date().toLocaleTimeString();
+  if (!out.ok) return show(`Not accepted (${stamp})`, [], out.error);
+  if (!out.messages.length) {
+    const held = out.outcome.includes("held");
+    return show(`No brief (${stamp})`, [], held ? "Held as a sales pitch. Press \"Show today's summary\" to see it listed." : "Nothing was produced.");
+  }
+  show(`Brief delivered (${stamp})`, out.messages);
+}
+
+$("send").onclick = () => send(1);
+$("send3").onclick = () => send(3);
+$("summary").onclick = async () => {
+  const out = await call("/api/test/summary");
+  const stamp = new Date().toLocaleTimeString();
+  if (!out.ok) return show(`Summary failed (${stamp})`, [], out.error);
+  show(`Daily summary (${stamp})`, out.messages, out.posted ? "" : "No sales pitches are waiting, so nothing would be posted.");
+};
+$("sample").onchange = () => {
+  const s = samples[$("sample").value];
+  for (const f of FIELDS) $(f).value = s ? s.fields[f] ?? "" : "";
+};
+
+fetch("/api/test/samples").then((r) => r.json()).then((data) => {
+  samples = data.samples;
+  for (const [key, s] of Object.entries(samples)) $("sample").add(new Option(s.label, key));
+  $("ai").textContent = data.ai_ready ? "" : "The AI service is not set up here, so every submission will arrive marked \"not sorted\".";
+}).catch(() => { $("ai").textContent = "The solution could not be reached."; });
+</script>
+</body>
+</html>
