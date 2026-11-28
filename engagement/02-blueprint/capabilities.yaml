@@ -24,8 +24,7 @@ capabilities:
   - id: CAP-001
     name: Sort each submission and deliver a brief
     description: >-
-      Pick up each contact-form submission from the Meritus mailbox within
-      minutes of its arrival, combine repeats,
+      Receive each contact-form submission as it is sent, combine repeats,
       decide what kind it is, check the company against the list of known
       companies, and post a brief to Bill in Slack. Sales pitches are held
       and posted as one summary line a day.
@@ -38,12 +37,12 @@ capabilities:
     depends_on: []
     mix:
       process: Bill reads leads in Slack instead of finding them in email. Email copies keep arriving as a fallback.
-      technology: A small service on Netlify that checks the Meritus mailbox every few minutes for new submissions and posts to Slack through a message link.
+      technology: A small service on Netlify that the website form sends each submission to, and that posts to Slack.
       ai: Decides the kind of each submission and writes the brief. Bill sees every result; nothing is sent to the person who wrote in.
     risk_tier: 2
-    risk_rationale: Reads the Meritus mailbox, handles the names and contact details of people who write in, and sends them to an AI service. Nothing leaves Meritus except to that service, and Bill reviews every brief.
+    risk_rationale: Handles the names and contact details of people who write in, and sends them to an AI service. Nothing leaves Meritus except to that service, and Bill reviews every brief.
     risk_tier_set_by: P-002
-    estimate: {effort_days: 4, cost: 0}
+    estimate: {effort_days: 3, cost: 0}
     status: planned
   - id: CAP-002
     name: Company research in the brief
@@ -76,7 +75,7 @@ capabilities:
     depends_on: [CAP-001]
     mix:
       process: Bill marks each lead as replied, and corrects the kind when it is wrong. This is new recording work, a few seconds per lead.
-      technology: Links on the Slack brief that open a small confirmation page, a record of each submission, and a monthly summary.
+      technology: Buttons on the Slack brief, a small record of each submission, and a monthly summary.
       ai: none
     risk_tier: 2
     risk_rationale: Stores the names and contact details of people who write in.

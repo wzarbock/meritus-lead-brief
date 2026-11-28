@@ -1,0 +1,44 @@
+# The scenarios the business will run in Prove to accept CAP-001.
+# All are run on the preview site's test page, which sends a sample
+# submission through the solution in simulated mode and shows the result.
+scenarios:
+  - id: AC-001
+    scenario: A contact at a company Meritus already works with asks about a new service.
+    expected: A brief arrives within 15 minutes. It says the kind is "new service or capability" and the company is an existing customer.
+    run_by: P-001
+    how: On the preview site's test page, choose the sample "customer, new service" and press Send. The brief appears on the page. No set-up needed.
+  - id: AC-002
+    scenario: Someone from an organisation Meritus has never dealt with asks about a new service.
+    expected: A brief arrives. It says the kind is "new service or capability" and that the company is not known to Meritus.
+    run_by: P-001
+    how: On the test page, choose the sample "new organisation, new service" and press Send.
+  - id: AC-003
+    scenario: A contact at an existing customer asks how to do something in the system they already have.
+    expected: A brief arrives. It says the kind is "how-to question" and the company is an existing customer.
+    run_by: P-001
+    how: On the test page, choose the sample "customer, how-to question" and press Send.
+  - id: AC-004
+    scenario: A company writes in to sell its own services to Meritus.
+    expected: No brief arrives. The submission is listed in the daily summary of held pitches, with the sender's name and company.
+    run_by: P-001
+    how: On the test page, choose the sample "sales pitch", press Send, then press "Show today's summary".
+  - id: AC-005
+    scenario: The same submission arrives three times within a minute.
+    expected: One brief arrives, and it says the submission was received three times.
+    run_by: P-001
+    how: On the test page, choose any sample and press "Send three times".
+  - id: AC-006
+    scenario: A submission arrives with a name and email address but no request, or with a phone number where the request should be.
+    expected: A brief arrives. It says the kind is "unclear" and points out what is missing.
+    run_by: P-001
+    how: On the test page, choose the sample "no request" and press Send.
+  - id: AC-007
+    scenario: Bill types a submission of his own, in his own words, about anything he chooses.
+    expected: The outcome is one Bill agrees with - a brief with the right kind, or a held pitch.
+    run_by: P-001
+    how: On the test page, fill in the blank form by hand and press Send. Repeat with at least three different requests.
+  - id: AC-008
+    scenario: The AI service is not available when a submission arrives.
+    expected: The submission still reaches Bill, as received, marked "not sorted".
+    run_by: P-001
+    how: On the test page, tick "AI service unavailable", choose any sample and press Send.

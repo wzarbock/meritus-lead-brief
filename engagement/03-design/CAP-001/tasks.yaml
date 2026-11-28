@@ -1,0 +1,47 @@
+# The approved task plan for CAP-001. Agents build only what is listed here.
+# type: process | configuration | integration | automation | data
+tasks:
+  - id: T-001
+    summary: Set up the solution's project with simulated and live modes for the form and for Slack, and automated tests
+    type: configuration
+    covers: [AC-001]
+  - id: T-002
+    summary: Receive a submission at a secret address, check it is complete enough to use, and store it privately
+    type: integration
+    covers: [AC-001, AC-006]
+    depends_on: [T-001]
+  - id: T-003
+    summary: Combine repeated submissions from the same sender within ten minutes
+    type: automation
+    covers: [AC-005]
+    depends_on: [T-002]
+  - id: T-004
+    summary: Load the approved list of known companies into private storage and look up each sender against it
+    type: data
+    covers: [AC-001, AC-002, AC-003]
+    depends_on: [T-002]
+  - id: T-005
+    summary: Sort each submission into a kind with the AI model, and deliver it unsorted when the AI service is unavailable
+    type: automation
+    covers: [AC-001, AC-002, AC-003, AC-004, AC-006, AC-007, AC-008]
+    depends_on: [T-002]
+  - id: T-006
+    summary: Write the brief in its fixed layout and post it to Slack, or to the preview page in simulated mode
+    type: integration
+    covers: [AC-001, AC-002, AC-003, AC-005, AC-006, AC-007, AC-008]
+    depends_on: [T-004, T-005]
+  - id: T-007
+    summary: Hold sales pitches and post one summary line a day
+    type: automation
+    covers: [AC-004]
+    depends_on: [T-005, T-006]
+  - id: T-008
+    summary: Build the preview site's test page with the sample submissions, a blank form and the "AI service unavailable" switch
+    type: configuration
+    covers: [AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008]
+    depends_on: [T-006, T-007]
+  - id: T-009
+    summary: Write the set-up steps for Bill - the Netlify account, the Slack app, the AI service key and the website form setting
+    type: process
+    covers: [AC-001]
+    depends_on: [T-001]
