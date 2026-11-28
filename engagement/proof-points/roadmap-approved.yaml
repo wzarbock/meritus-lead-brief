@@ -1,0 +1,26 @@
+gate: roadmap-approved
+approvals:
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-11-28T20:16:33+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Roadmap Approved, reference 3C21AAD2, as sponsor
+    and lead"'
+  artifacts:
+    02-blueprint/capabilities.yaml: e74428f7e10d309f49f1526077cd30f74c1c734e566df214062eb1ab9d34ae82
+    02-blueprint/roadmap.yaml: 1ef05d74b1d2ef4bd46fec60aa8888cf79ae1e7abbf8ef147a4a1e41cb45666d
+    02-blueprint/investment-case.md: b08f818e5da92551b856c533d449aeba7f2ab1db6ea90655189c62d4588c3306
+  rehearsal: false
+  instructed: true
+- person: P-002
+  role: meritus-lead
+  decided_at: '2026-11-28T20:16:34+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Roadmap Approved, reference 3C21AAD2, as sponsor
+    and lead"'
+  artifacts:
+    02-blueprint/capabilities.yaml: e74428f7e10d309f49f1526077cd30f74c1c734e566df214062eb1ab9d34ae82
+    02-blueprint/roadmap.yaml: 1ef05d74b1d2ef4bd46fec60aa8888cf79ae1e7abbf8ef147a4a1e41cb45666d
+    02-blueprint/investment-case.md: b08f818e5da92551b856c533d449aeba7f2ab1db6ea90655189c62d4588c3306
+  rehearsal: false
+  instructed: true
