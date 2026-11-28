@@ -12,7 +12,7 @@ currency: USD
 No fee. Meritus is its own client, and the work is done by Meritus people
 with AI agents. The estimates are in effort only:
 
-- REL-1, leads sorted and briefed in Slack: about 4.5 days.
+- REL-1, leads sorted and briefed in Slack: about 5.5 days.
 - REL-2, corrections and the monthly summary: about 2.5 days.
 
 Each release is approved to start separately.
@@ -64,15 +64,18 @@ run under its own process, and the result can be shown to prospects.
 
 ## Assumptions and risks
 
-- The website form can send each submission to a web address. If it cannot,
-  the submissions must be read from the mailbox instead, which needs
-  permission from the Microsoft 365 administrator and adds effort.
-- Meritus opens a Netlify account, an Anthropic API account and a Slack app.
-  Without these nothing can go live.
-- The correction and "replied" buttons need a Slack app, not only a simple
-  message link.
-- Where the record of submissions is kept is not settled; it is a question
-  for Design.
+- Submissions are read from the Meritus mailbox, as Bill chose. This needs
+  the Microsoft 365 administrator to grant the solution permission to read
+  that one mailbox. Without it nothing can go live.
+- The solution checks the mailbox every few minutes, so a brief arrives a
+  few minutes after the email, not instantly.
+- Meritus opens a Netlify account and an Anthropic API account, and creates
+  a Slack message link (incoming webhook) for Bill's direct messages.
+- With a simple message link, Bill corrects a kind or marks a lead as
+  replied by following a link in the brief to a small confirmation page,
+  not by pressing a button inside Slack.
+- The list of known companies and the record of submissions are kept in
+  private storage in Meritus's Netlify account, not on GitHub.
 - The list of known companies covers April to November 2026 only and has
   not been checked line by line.
 - Volumes stay near three submissions a month. Turning on spam protection
