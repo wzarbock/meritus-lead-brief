@@ -1,6 +1,10 @@
 # Releases in delivery order. Every planned capability appears in exactly one.
-releases: []
-#  - id: REL-1
-#    name: Invoice drafting
-#    target_date: 2026-04-30
-#    capabilities: [CAP-001]
+releases:
+  - id: REL-1
+    name: Leads sorted and briefed in Slack
+    target_date: 2026-12-11
+    capabilities: [CAP-001, CAP-002]
+  - id: REL-2
+    name: Corrections and the monthly summary
+    target_date: 2026-12-18
+    capabilities: [CAP-003]

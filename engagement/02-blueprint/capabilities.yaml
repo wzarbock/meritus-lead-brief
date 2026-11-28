@@ -18,23 +18,67 @@
 #       data, makes decisions about people, or lets AI act without a person
 #       reviewing each action
 # An agent may propose a tier; a Meritus person sets it (risk_tier_set_by).
-capabilities: []
-#  - id: CAP-001
-#    name: Invoice draft from delivery note
-#    description: Create a draft invoice when a delivery note is uploaded.
-#    kind: improvement
-#    measures: [SM-001]
-#    effect: Drafts exist the day the job is done, so the monthly time to invoice falls.
-#    depends_on: []
-#    mix:
-#      process: AR clerk reviews drafts daily instead of keying invoices.
-#      technology: Upload form and draft queue on Netlify.
-#      ai: Extracts line items from the delivery note; clerk confirms each draft.
-#    risk_tier: 2
-#    risk_rationale: Writes financial records, with a person confirming every draft.
-#    risk_tier_set_by: P-002
-#    estimate: {effort_days: 8, cost: 9600}
-#    status: planned            # or: deferred
-#    # Only for a capability timed to use something available later:
-#    # not_before: 2027-03-01
-#    # not_before_reason: The client moves to the online accounting edition in March.
+# DRAFT. Tiers and estimates are proposed by the agent; the Meritus lead sets
+# them by approving. Cost is 0 throughout: this is Meritus's own work, with no fee.
+capabilities:
+  - id: CAP-001
+    name: Sort each submission and deliver a brief
+    description: >-
+      Receive each contact-form submission as it is sent, combine repeats,
+      decide what kind it is, check the company against the list of known
+      companies, and post a brief to Bill in Slack. Sales pitches are held
+      and posted as one summary line a day.
+    kind: improvement
+    measures: [SM-001, SM-002, SM-003]
+    effect: >-
+      Briefs arrive in Slack within minutes, so the share briefed within 15
+      minutes rises from none. Pitches stop arriving one at a time. Each
+      brief states a kind that Bill can agree or disagree with.
+    depends_on: []
+    mix:
+      process: Bill reads leads in Slack instead of finding them in email. Email copies keep arriving as a fallback.
+      technology: A small service on Netlify that the website form sends each submission to, and that posts to Slack.
+      ai: Decides the kind of each submission and writes the brief. Bill sees every result; nothing is sent to the person who wrote in.
+    risk_tier: 2
+    risk_rationale: Handles the names and contact details of people who write in, and sends them to an AI service. Nothing leaves Meritus except to that service, and Bill reviews every brief.
+    risk_tier_set_by: P-002
+    estimate: {effort_days: 3, cost: 0}
+    status: planned
+  - id: CAP-002
+    name: Company research in the brief
+    description: >-
+      For a submission that needs a reply, look the company up in public web
+      sources and add a short summary to the brief, with anything Bill should
+      check before replying.
+    kind: improvement
+    measures: [SM-004]
+    effect: Bill no longer looks the company up before replying, so the time to his first reply falls.
+    depends_on: [CAP-001]
+    mix:
+      process: Bill replies from the brief without his own research.
+      technology: none
+      ai: Searches public web sources about the company, not the individual, and summarises what it finds with its sources.
+    risk_tier: 2
+    risk_rationale: Sends a company name to an AI web search. Research can be wrong, so the brief names its sources and Bill checks before relying on it.
+    risk_tier_set_by: P-002
+    estimate: {effort_days: 1.5, cost: 0}
+    status: planned
+  - id: CAP-003
+    name: Corrections, reply times and a monthly summary
+    description: >-
+      Let Bill correct a brief's kind and mark it as replied, from Slack.
+      Record when each submission was sent, briefed and replied to, and post
+      a monthly summary of the four measures.
+    kind: measurement
+    measures: [SM-001, SM-002, SM-003, SM-004]
+    effect: Makes all four measures readable each month from one summary. Without it, none can be read.
+    depends_on: [CAP-001]
+    mix:
+      process: Bill marks each lead as replied, and corrects the kind when it is wrong. This is new recording work, a few seconds per lead.
+      technology: Buttons on the Slack brief, a small record of each submission, and a monthly summary.
+      ai: none
+    risk_tier: 2
+    risk_rationale: Stores the names and contact details of people who write in.
+    risk_tier_set_by: P-002
+    estimate: {effort_days: 2.5, cost: 0}
+    status: planned
