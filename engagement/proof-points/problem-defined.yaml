@@ -1,0 +1,32 @@
+gate: problem-defined
+approvals:
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-11-28T05:00:35+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "meritus approve problem-defined --person P-001 --evidence "Email from
+    Bill Zarbock, November 28, 2026" --reference F6D384D7"'
+  artifacts:
+    01-discover/problem-inventory.yaml: 863253f33687d5407425d05156bbacd160f563c3cfed422fbd5feabdded228a5
+    01-discover/problem-statement.md: bb9bac291fc4baad1caa47bc1c19656679b58e29d8a1d3d48824e3311af954e4
+    01-discover/process-trace.yaml: 4c6a519c412a8e81d8268a475b39fa584053a45f2c91541d57d8bad1094856ae
+    01-discover/current-state-map.md: bb342a1a2a16db23ac602d3fee55d4ce7ff6b6eb1397a95ebc9bfa50705e3619
+    01-discover/success-measures.yaml: 2e151a872506ae21e44f550532b948c6862aaba8ad3d36e3ba54819f95cd7657
+    sources/register.yaml: cf2c209feda48e3acc5ae448dbabb7ad3f8a1545f7fbdda0d6794eed8961fee9
+  rehearsal: false
+  instructed: true
+- person: P-002
+  role: meritus-lead
+  decided_at: '2026-11-28T05:00:35+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "meritus approve problem-defined --person P-002 --evidence "Email from
+    Bill Zarbock, November 28, 2026" --reference F6D384D7"'
+  artifacts:
+    01-discover/problem-inventory.yaml: 863253f33687d5407425d05156bbacd160f563c3cfed422fbd5feabdded228a5
+    01-discover/problem-statement.md: bb9bac291fc4baad1caa47bc1c19656679b58e29d8a1d3d48824e3311af954e4
+    01-discover/process-trace.yaml: 4c6a519c412a8e81d8268a475b39fa584053a45f2c91541d57d8bad1094856ae
+    01-discover/current-state-map.md: bb342a1a2a16db23ac602d3fee55d4ce7ff6b6eb1397a95ebc9bfa50705e3619
+    01-discover/success-measures.yaml: 2e151a872506ae21e44f550532b948c6862aaba8ad3d36e3ba54819f95cd7657
+    sources/register.yaml: cf2c209feda48e3acc5ae448dbabb7ad3f8a1545f7fbdda0d6794eed8961fee9
+  rehearsal: false
+  instructed: true

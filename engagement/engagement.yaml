@@ -3,6 +3,9 @@ client: "Meritus USA"
 title: "Website lead brief"
 created: 2026-11-27
 
+# Meritus is its own client in this engagement.
+internal: true
+
 # Everyone who decides, owns or approves in this engagement.
 # Roles: client-sponsor, client-owner, meritus-lead, meritus-consultant.
 # Every proof point needs a client-sponsor and a meritus-lead to approve it.
