@@ -1,0 +1,27 @@
+gate: design-approved
+capability: CAP-001
+approvals:
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-11-28T22:38:51+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Design Approved for CAP-001, reference 745938AD,
+    as sponsor and lead"'
+  artifacts:
+    03-design/CAP-001/design.md: 302ac3fb78337f696a71af55cc4ed02cfbce649d7119f1ab8e6dd86f97582639
+    03-design/CAP-001/acceptance.yaml: 48a7f9360e1eb2b9382bcbaf345ba18909a63afc3029574270de52b0c65e45e9
+    03-design/CAP-001/tasks.yaml: be6c004fd9cfab986b59ea3e0aee5475590b986b2ed6f273f35a77e85d25b020
+  rehearsal: false
+  instructed: true
+- person: P-002
+  role: meritus-lead
+  decided_at: '2026-11-28T22:38:52+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Design Approved for CAP-001, reference 745938AD,
+    as sponsor and lead"'
+  artifacts:
+    03-design/CAP-001/design.md: 302ac3fb78337f696a71af55cc4ed02cfbce649d7119f1ab8e6dd86f97582639
+    03-design/CAP-001/acceptance.yaml: 48a7f9360e1eb2b9382bcbaf345ba18909a63afc3029574270de52b0c65e45e9
+    03-design/CAP-001/tasks.yaml: be6c004fd9cfab986b59ea3e0aee5475590b986b2ed6f273f35a77e85d25b020
+  rehearsal: false
+  instructed: true

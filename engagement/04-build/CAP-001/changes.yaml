@@ -1,0 +1,10 @@
+# The change log for CAP-001 Sort each submission and deliver a brief (risk tier 2).
+# One entry per reviewed unit of work in the solution repository. Each entry
+# names the approved tasks it delivers. Reviews are recorded separately, by
+# people, with 'meritus review'; editing an entry after review voids the review.
+changes: []
+#  - id: CH-001
+#    tasks: [T-001]
+#    summary: Upload form that stores the delivery note
+#    reference: https://github.com/OWNER/SOLUTION/pull/1
+#    deviation: ""      # how this departs from the approved design, if it does
