@@ -8,7 +8,8 @@
 # - Offer at least one measure as a share against a threshold the client
 #   already uses ("paid within 30 days"), not only averages.
 # - Write the method in plain language the owner would use.
-# DRAFT. Targets marked "Bill to set" are the sponsor's to choose.
+# Targets proposed by the agent on 2026-11-28 after Bill approved the measures
+# without naming figures. Bill confirms them by signing the approval document.
 measures:
   - id: SM-001
     name: Submissions needing a reply that reach Bill as a brief within 15 minutes
@@ -17,7 +18,7 @@ measures:
     interval: monthly
     steps: [S-02, S-03, S-04, S-05]
     baseline: {value: 0, as_of: 2026-11-27, source: "No briefs are produced today; website-lead-emails-2024-06_2026-11.csv"}
-    target: {value: "Bill to set", by: 2027-02-28}
+    target: {value: 95, by: 2027-02-28}
     owner: P-001
     method: Of the submissions in a month that needed a reply, the share that arrived in Slack as a brief within 15 minutes of being sent from the website.
     remeasure: Read each month by Bill from the solution's monthly summary.
@@ -41,7 +42,7 @@ measures:
     interval: monthly
     steps: [S-04]
     baseline: {value: "not applicable today", as_of: 2026-11-27, source: "Bill sorts every submission himself"}
-    target: {value: "Bill to set", by: 2027-02-28}
+    target: {value: 90, by: 2027-02-28}
     owner: P-001
     method: Of the submissions in a month, the share where Bill did not correct the kind the solution assigned.
     remeasure: Read each month by Bill from the solution's monthly summary.
@@ -53,7 +54,7 @@ measures:
     interval: monthly
     steps: [S-03, S-04, S-05, S-06]
     baseline: {value: "not known", as_of: 2026-11-27, source: "Reply times are not recorded. One example: November 25, 2024, about seven and a half hours."}
-    target: {value: "Bill to set", by: 2027-02-28}
+    target: {value: 4, by: 2027-02-28}
     owner: P-001
     method: For submissions in a month that needed a reply, the middle value of the working hours between the submission and Bill's first reply.
     remeasure: Read each month by Bill from the solution's monthly summary.

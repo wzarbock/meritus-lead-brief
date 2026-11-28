@@ -17,8 +17,8 @@
 #
 # felt: daily | weekly | monthly | quarterly | yearly (how often it bites)
 # decision: define-now | later | not-pursuing
-# DRAFT. The ratings, the order and the decisions below were proposed by the
-# agent on 2026-11-27. They are Bill's to confirm or change before he signs.
+# The ratings, the order and the decisions below were proposed by the agent on
+# 2026-11-27 and accepted by Bill in conversation on 2026-11-28.
 order_note: >-
   By the ratings, PRB-002 would come first: it is the least work. PRB-001 is
   defined now because the sponsor asked for it. PRB-002 is a settings change
