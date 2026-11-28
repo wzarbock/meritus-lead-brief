@@ -1,0 +1,13 @@
+{
+  "name": "meritus-lead-brief",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "dev": "node dev-server.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.90.0",
+    "@netlify/blobs": "^8.1.0"
+  }
+}
