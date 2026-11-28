@@ -2,9 +2,24 @@
 # One entry per reviewed unit of work in the solution repository. Each entry
 # names the approved tasks it delivers. Reviews are recorded separately, by
 # people, with 'meritus review'; editing an entry after review voids the review.
-changes: []
-#  - id: CH-001
-#    tasks: [T-001]
-#    summary: Upload form that stores the delivery note
-#    reference: https://github.com/OWNER/SOLUTION/pull/1
-#    deviation: ""      # how this departs from the approved design, if it does
+changes:
+  - id: CH-001
+    tasks: [T-001, T-002, T-003]
+    summary: Project with simulated and live modes; receiving a submission at a secret address; combining repeats
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/1b4c290
+    deviation: ""
+  - id: CH-002
+    tasks: [T-004]
+    summary: Check of each sender against the list of known companies, and the loader for that list
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/e19a28b
+    deviation: ""
+  - id: CH-003
+    tasks: [T-005, T-006, T-007]
+    summary: Sorting with the AI model, the brief, delivery to Slack, and the daily summary of held pitches
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/6bca61d
+    deviation: "The design says the AI model writes the brief. As built, the AI supplies the kind, a one-sentence summary and a one-sentence reason, and the fixed layout is assembled by the solution itself. This keeps the layout identical every time and lets a submission arrive unsorted when the AI service is unavailable."
+  - id: CH-004
+    tasks: [T-008, T-009]
+    summary: The test page with sample submissions, a local preview, and the set-up steps for Meritus
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/5526a66
+    deviation: ""
