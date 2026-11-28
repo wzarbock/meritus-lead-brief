@@ -3,7 +3,7 @@ capability: CAP-001
 # Must match capabilities.yaml. To change the tier, change it there; that
 # reopens Roadmap Approved, because it changes what the client signed.
 risk_tier: 2
-risk_tier_confirmed_by:        # a Meritus person, e.g. P-002
+risk_tier_confirmed_by: P-002   # "tier 2 confirmed", Bill Zarbock in the session, 2026-11-28
 
 controls:
   human_checkpoint: "Bill reads every brief and the daily summary of pitches. The solution sends nothing to the person who wrote in; every reply is written and sent by Bill."
