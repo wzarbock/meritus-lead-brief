@@ -1,0 +1,23 @@
+// What every entry point needs: storage, the modes, the classifier and Slack.
+
+import { modes } from "./config.mjs";
+import { defaultStore } from "./store.mjs";
+import { defaultClassifier } from "./triage.mjs";
+import { defaultSlack } from "./slack.mjs";
+import { loadCompanies, saveCompanies } from "./companies.mjs";
+import { SAMPLE_COMPANIES } from "../data/sample-companies.mjs";
+
+export async function context() {
+  const store = await defaultStore();
+  const mode = modes();
+  // Simulated runs use the made-up company list unless a real one is loaded.
+  if (mode.form === "simulated" && !(await loadCompanies(store)).length) await saveCompanies(store, SAMPLE_COMPANIES);
+  return {
+    store,
+    mode,
+    // A brief is marked SIMULATED unless both connections are live.
+    label: mode.form === "live" && mode.slack === "live" ? "live" : "simulated",
+    classify: await defaultClassifier(),
+    post: defaultSlack(store, mode.slack),
+  };
+}
