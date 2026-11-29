@@ -56,3 +56,14 @@ approvals:
     proof-points/reviews.CAP-001.yaml: ad5ec4aedee0496dfc66e31484d85dc9be3707cac476b5e84d4052ca7e7e9635
   rehearsal: false
   instructed: true
+- person: P-002
+  role: meritus-lead
+  decided_at: '2026-11-29T21:35:12+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Ready to Prove for CAP-001, reference BE7067DB,
+    as lead."'
+  artifacts:
+    04-build/CAP-001/changes.yaml: 555c082fde9ad32e6b0d2ddf26a935570e9b934a201da60e46f26f440b59dc39
+    proof-points/reviews.CAP-001.yaml: 3874473b7b3502e8c82405849510911451a33149f0a93acc5e323cacc4cbf3c3
+  rehearsal: false
+  instructed: true
