@@ -38,14 +38,16 @@ export async function blobStore(name = "lead-brief") {
   };
 }
 
-let shared;
-// One store per running process. Netlify Blobs when it is available; memory
-// otherwise (local preview).
+let memory;
+// Netlify Blobs when running on Netlify; memory otherwise (local preview).
+//
+// The Netlify store is opened afresh on every call. Netlify gives each
+// function run its own short-lived access to storage, so a store kept from an
+// earlier run stops working after a while ("Token expired").
 export async function defaultStore() {
-  if (!shared) {
-    // Netlify gives its functions a global "Netlify" object; its absence means
-    // a local run, where memory is enough.
-    shared = typeof globalThis.Netlify !== "undefined" || process.env.NETLIFY_BLOBS_CONTEXT ? await blobStore() : memoryStore();
-  }
-  return shared;
+  // Netlify gives its functions a global "Netlify" object; its absence means
+  // a local run, where memory is enough.
+  if (typeof globalThis.Netlify !== "undefined" || process.env.NETLIFY_BLOBS_CONTEXT) return blobStore();
+  memory ??= memoryStore();
+  return memory;
 }
