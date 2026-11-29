@@ -53,3 +53,8 @@ changes:
     summary: Set-up steps for the mailbox permission corrected to Microsoft's current method, which limits the app to one mailbox from the start
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/734753d
     deviation: ""
+  - id: CH-011
+    tasks: [T-010]
+    summary: The solution asks Microsoft 365 only for emails with the lead subject, so no other email in the mailbox is requested or received
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/20b8ee3
+    deviation: ""

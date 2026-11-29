@@ -53,14 +53,20 @@ Open questions:
 ## Technology
 
 - **Where it runs:** a small service in a Netlify account owned by Meritus.
-- **Receiving:** every minute the service reads new email in the Meritus
-  Outlook mailbox and takes only the lead emails: those with the subject
-  "Contact Form Lead from Meritus USA" sent from the website's own address.
-  Each is taken once. Nothing changes on the website, and the solution
-  never changes, moves or deletes an email.
+- **Receiving:** every minute the service asks the Meritus Outlook mailbox
+  for emails with the subject "Contact Form Lead from Meritus USA", and
+  takes those sent from the website's own address. No other email is
+  requested or received. Each lead email is taken once. Nothing changes on
+  the website, and the solution never changes, moves or deletes an email.
+- **Which mailbox:** Bill's own, wzarbock@meritususa.com, which is where the
+  lead emails arrive.
 - **Permission:** the solution reads the mailbox with its own sign-in,
   registered in Meritus's Microsoft 365 and limited to that one mailbox.
-  The Microsoft 365 administrator grants it.
+  The Microsoft 365 administrator grants it. Microsoft's permission cannot
+  be narrowed to one subject: it covers the whole mailbox, and the limit to
+  lead emails is in what the solution asks for. Bill was offered a separate
+  mailbox for leads and chose his own on November 29, 2026, with the
+  solution limited to the lead subject.
 - **Repeats:** submissions from the same sender with the same request within
   ten minutes are combined into one.
 - **Known companies:** the sender's email domain and company name are looked

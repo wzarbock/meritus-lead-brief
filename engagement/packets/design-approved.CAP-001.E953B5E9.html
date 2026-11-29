@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Design Approved: CAP-001 · Meritus USA</title><style>
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 11pt/1.45 Calibri, Carlito, 'Segoe UI', Helvetica, Arial, sans-serif; color: #1E293B;
+  max-width: 7.2in; margin: 0.5in auto; padding: 0 0.3in; }
+header { display: flex; align-items: center; gap: 16pt; border-bottom: 3px solid #0F2240; padding-bottom: 12pt; }
+header img { width: 0.85in; height: 0.85in; flex: none; }
+.kicker { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C2410C; }
+h1 { font-size: 22pt; line-height: 1.15; font-weight: 700; color: #0F2240; margin: 2pt 0 4pt; }
+h2 { font-size: 14pt; line-height: 1.2; font-weight: 700; color: #0F2240; margin: 24pt 0 6pt; }
+h3 { font-size: 11pt; line-height: 1.2; font-weight: 700; color: #C2410C; margin: 14pt 0 3pt; }
+p { margin: 4pt 0 6pt; }
+.meta { font-size: 9.5pt; color: #475569; margin: 0; }
+.ref { font: 700 10pt 'Courier New', monospace; color: #0F2240; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0; font-size: 10pt; }
+th, td { border: 1px solid #CBD5E1; padding: 5pt 7pt; text-align: left; vertical-align: top; }
+th { background: #0F2240; color: #fff; font-weight: 700; border-color: #0F2240; }
+td:first-child { background: #F4F6F9; }
+.draft { border: 2px solid #C2410C; background: #FFF7F2; padding: 8pt 12pt; margin: 14pt 0; }
+.sign { page-break-inside: avoid; margin-top: 26pt; border: 1px solid #CBD5E1; border-top: 3px solid #C2410C;
+  background: #F8FAFC; padding: 2pt 14pt 14pt; }
+.sign h2 { margin-top: 12pt; }
+.sign td { border: none; background: none; padding: 16pt 8pt 2pt 0; }
+.line { border-bottom: 1px solid #0F2240; height: 22pt; }
+.cap { font-size: 8.5pt; color: #475569; }
+.rehearsal { position: fixed; top: 42%; left: 0; width: 100%; text-align: center; font-size: 58pt; font-weight: 700;
+  color: rgba(194, 65, 12, 0.13); transform: rotate(-28deg); pointer-events: none; z-index: 9; }
+footer { margin-top: 22pt; padding-top: 6pt; border-top: 1px solid #CBD5E1; font-size: 8.5pt; color: #64748B;
+  display: flex; justify-content: space-between; }
+@media print { body { margin: 0 auto; } h2, h3 { page-break-after: avoid; } tr { page-break-inside: avoid; } }
+</style></head><body><header><img alt="Meritus USA" src="data:image/jpeg;base64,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"><div><div class="kicker">Meritus USA · Solution Implementation Process</div><h1>Design Approved: CAP-001</h1><p class="meta">Meritus USA · Website lead brief · Engagement ENG-2026-001<br>Prepared on November 29, 2026 · Reference <span class="ref">E953B5E9</span></p></div></header><h2>Sort each submission and deliver a brief</h2><p>Pick up each contact-form submission from the Meritus Outlook mailbox within minutes of its arrival, combine repeats, decide what kind it is, check the company against the list of known companies, and post a brief to Bill in Slack. Sales pitches are held and posted as one summary line a day.</p><p><strong>Risk level:</strong> Medium. Reads lead emails from the Meritus mailbox, handles the names and contact details of people who write in, and sends them to an AI service. Nothing leaves Meritus except to that service, and Bill reviews every brief.</p><h2>The design</h2><h3>Process change</h3><ul>
+<li>Bill reads website leads in his Slack direct messages, not in email. A
+  submission that needs a reply arrives as a brief within minutes.</li>
+<li>Bill stops reading sales pitches one by one. Once a day he sees one line,
+  such as "3 pitches held today", with the senders' names, and can open any
+  of them if he doubts the call.</li>
+<li>The lead emails keep arriving in the mailbox, unchanged. They are what the
+  solution reads, and the fallback if it is down.</li>
+<li>Bill still writes and sends every reply himself.</li>
+</ul><h3>Data</h3><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Where it lives</th>
+<th>Handled as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A submission: name, company, email, phone, country, request</td>
+<td>The lead email in the Meritus Outlook mailbox. A copy is kept in private storage in Meritus's Netlify account.</td>
+<td>Confidential; personal data</td>
+</tr>
+<tr>
+<td>The sign-in the solution uses to read the mailbox</td>
+<td>Netlify's settings. Never in the repository.</td>
+<td>Restricted</td>
+</tr>
+<tr>
+<td>The list of known companies: name, email domain, and whether customer, prospect or supplier</td>
+<td>Private storage in Meritus's Netlify account, loaded from the list Bill approved in Discover. Bill is the owner of the list.</td>
+<td>Confidential</td>
+</tr>
+<tr>
+<td>The brief</td>
+<td>Slack, in Bill's direct messages</td>
+<td>Confidential; personal data</td>
+</tr>
+<tr>
+<td>Passwords and keys for Slack and the AI service</td>
+<td>Netlify's settings. Never in the repository.</td>
+<td>Restricted</td>
+</tr>
+</tbody>
+</table>
+<p>Open questions:</p>
+<ul>
+<li>How long submissions are kept. Proposed: 12 months, then deleted.</li>
+<li>Who updates the list of known companies when Meritus wins a customer.
+  Proposed: Bill tells an agent, who updates the list; a later capability
+  could let him do it from Slack.</li>
+</ul><h3>Technology</h3><ul>
+<li><strong>Where it runs:</strong> a small service in a Netlify account owned by Meritus.</li>
+<li><strong>Receiving:</strong> every minute the service asks the Meritus Outlook mailbox
+  for emails with the subject "Contact Form Lead from Meritus USA", and
+  takes those sent from the website's own address. No other email is
+  requested or received. Each lead email is taken once. Nothing changes on
+  the website, and the solution never changes, moves or deletes an email.</li>
+<li><strong>Which mailbox:</strong> Bill's own, wzarbock@meritususa.com, which is where the
+  lead emails arrive.</li>
+<li><strong>Permission:</strong> the solution reads the mailbox with its own sign-in,
+  registered in Meritus's Microsoft 365 and limited to that one mailbox.
+  The Microsoft 365 administrator grants it. Microsoft's permission cannot
+  be narrowed to one subject: it covers the whole mailbox, and the limit to
+  lead emails is in what the solution asks for. Bill was offered a separate
+  mailbox for leads and chose his own on November 29, 2026, with the
+  solution limited to the lead subject.</li>
+<li><strong>Repeats:</strong> submissions from the same sender with the same request within
+  ten minutes are combined into one.</li>
+<li><strong>Known companies:</strong> the sender's email domain and company name are looked
+  up in the list. Free email domains such as gmail.com are never treated as
+  a company.</li>
+<li><strong>Slack:</strong> a Slack app owned by Meritus posts the brief to Bill's direct
+  messages.</li>
+<li><strong>Daily summary:</strong> a scheduled job posts one line listing the day's held
+  pitches. On a day with none, it posts nothing.</li>
+<li><strong>Simulated mode:</strong> each connection has a stand-in. Sample submissions
+  stand in for the mailbox, and a preview page stands in for Slack. Every
+  brief says which mode produced it. Building and testing touch neither the
+  real mailbox nor Bill's real direct messages.</li>
+<li><strong>Accounts, all owned by Meritus:</strong> Netlify, the Slack app, the AI service,
+  Microsoft 365.</li>
+</ul><h3>AI and automation</h3><ul>
+<li><strong>Sorting:</strong> an AI model reads the submission and assigns one kind: new
+  service or capability, how-to question, sales pitch, or unclear. It also
+  notes anything Bill should check, such as a test marker, a missing request
+  or a phone number that cannot be real.</li>
+<li><strong>Writing:</strong> the same model writes the brief in a fixed layout.</li>
+<li><strong>Who sees it first:</strong> Bill, always. The AI's output goes only to Bill.</li>
+<li><strong>When unsure:</strong> it says "unclear" and delivers the brief. It never holds
+  back a submission it is unsure about; only clear sales pitches are held.</li>
+<li><strong>When the AI service is unavailable:</strong> the submission is delivered to
+  Slack as received, marked "not sorted".</li>
+<li><strong>What is sent to the AI service:</strong> the submission's fields. The list of
+  known companies is not sent; the lookup happens in the service itself.</li>
+</ul><h2>Safeguards</h2><table><tr><th>Safeguard</th><th>How it works here</th></tr><tr><td>A person checks before anything takes effect</td><td>Bill reads every brief and the daily summary of pitches. The solution sends nothing to the person who wrote in; every reply is written and sent by Bill.</td></tr><tr><td>How it can be undone or switched off</td><td>Switch the mailbox connection back to simulated in Netlify&#x27;s settings, or remove the solution&#x27;s permission in Microsoft 365. The lead emails are untouched throughout, so leads keep arriving by email as they do today.</td></tr></table><h2>What it connects to</h2><table><tr><th>Your system</th><th>What the capability does</th></tr><tr><td>Meritus Outlook mailbox</td><td>Reads from it only</td></tr><tr><td>Slack</td><td>Writes to it</td></tr></table><h2>How you will confirm it works</h2><table><tr><th>Scenario</th><th>Expected result</th><th>Run by</th><th>How you will run it</th></tr><tr><td>A contact at a company Meritus already works with asks about a new service.</td><td>A brief arrives within 15 minutes. It says the kind is &quot;new service or capability&quot; and the company is an existing customer.</td><td>Bill Zarbock</td><td>On the preview site&#x27;s test page, choose the sample &quot;customer, new service&quot; and press Send. The brief appears on the page. No set-up needed.</td></tr><tr><td>Someone from an organisation Meritus has never dealt with asks about a new service.</td><td>A brief arrives. It says the kind is &quot;new service or capability&quot; and that the company is not known to Meritus.</td><td>Bill Zarbock</td><td>On the test page, choose the sample &quot;new organisation, new service&quot; and press Send.</td></tr><tr><td>A contact at an existing customer asks how to do something in the system they already have.</td><td>A brief arrives. It says the kind is &quot;how-to question&quot; and the company is an existing customer.</td><td>Bill Zarbock</td><td>On the test page, choose the sample &quot;customer, how-to question&quot; and press Send.</td></tr><tr><td>A company writes in to sell its own services to Meritus.</td><td>No brief arrives. The submission is listed in the daily summary of held pitches, with the sender&#x27;s name and company.</td><td>Bill Zarbock</td><td>On the test page, choose the sample &quot;sales pitch&quot;, press Send, then press &quot;Show today&#x27;s summary&quot;.</td></tr><tr><td>The same submission arrives three times within a minute.</td><td>One brief arrives, and it says the submission was received three times.</td><td>Bill Zarbock</td><td>On the test page, choose any sample and press &quot;Send three times&quot;.</td></tr><tr><td>A submission arrives with a name and email address but no request, or with a phone number where the request should be.</td><td>A brief arrives. It says the kind is &quot;unclear&quot; and points out what is missing.</td><td>Bill Zarbock</td><td>On the test page, choose the sample &quot;no request&quot; and press Send.</td></tr><tr><td>Bill types a submission of his own, in his own words, about anything he chooses.</td><td>The outcome is one Bill agrees with - a brief with the right kind, or a held pitch.</td><td>Bill Zarbock</td><td>On the test page, fill in the blank form by hand and press Send. Repeat with at least three different requests.</td></tr><tr><td>The AI service is not available when a submission arrives.</td><td>The submission still reaches Bill, as received, marked &quot;not sorted&quot;.</td><td>Bill Zarbock</td><td>On the test page, tick &quot;AI service unavailable&quot;, choose any sample and press Send.</td></tr></table><h2>What will be built</h2><table><tr><th>Task</th><th>Kind</th></tr><tr><td>Set up the solution&#x27;s project with simulated and live modes for the mailbox and for Slack, and automated tests</td><td>Configuration</td></tr><tr><td>Take a submission, check it is complete enough to use, and store it privately</td><td>Integration</td></tr><tr><td>Combine repeated submissions from the same sender within ten minutes</td><td>Automation</td></tr><tr><td>Load the approved list of known companies into private storage and look up each sender against it</td><td>Data</td></tr><tr><td>Sort each submission into a kind with the AI model, and deliver it unsorted when the AI service is unavailable</td><td>Automation</td></tr><tr><td>Write the brief in its fixed layout and post it to Slack, or to the preview page in simulated mode</td><td>Integration</td></tr><tr><td>Hold sales pitches and post one summary line a day</td><td>Automation</td></tr><tr><td>Build the preview site&#x27;s test page with the sample submissions, a blank form and the &quot;AI service unavailable&quot; switch</td><td>Configuration</td></tr><tr><td>Write the set-up steps for Bill - the Netlify account, the Slack app, the AI service key and the permission to read the mailbox</td><td>Process</td></tr><tr><td>Read new lead emails from the Meritus Outlook mailbox every minute, take each one once, and pass its fields on to be sorted</td><td>Integration</td></tr></table><div class="sign"><h2>Approval</h2><p>By signing below, each signatory confirms that they have read this document and that the design, safeguards and acceptance scenarios described in this document are approved for building. This approval applies to this version only, reference <span class="ref">E953B5E9</span>.</p><table><tr><td style="width:36%"><strong>For Meritus USA</strong><br>Bill Zarbock</td><td style="width:40%"><div class="line"></div><span class="cap">Signature</span></td><td><div class="line"></div><span class="cap">Date</span></td></tr><tr><td style="width:36%"><strong>For Meritus USA</strong><br>Bill Zarbock</td><td style="width:40%"><div class="line"></div><span class="cap">Signature</span></td><td><div class="line"></div><span class="cap">Date</span></td></tr></table></div><footer><span>Meritus USA · Bedminster, NJ · meritususa.com</span><span>Reference E953B5E9</span></footer></body></html>
