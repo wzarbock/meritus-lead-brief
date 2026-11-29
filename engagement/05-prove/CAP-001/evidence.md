@@ -5,8 +5,8 @@ acceptance results themselves are in results.yaml and are the client's.
 
 ## Automated tests
 
-Run on November 29, 2026 with `npm test` in the `solution` folder: 21 tests,
-21 passed. They can be re-run at any time; the output is not stored.
+Run on November 29, 2026 with `npm test` in the `solution` folder: 33 tests,
+33 passed. 21 of them cover CAP-001; the rest cover CAP-002. They can be re-run at any time; the output is not stored.
 
 The tests cover acceptance scenarios AC-001 to AC-006 and AC-008, with a
 stand-in for the AI model that returns a fixed answer. They show that the
@@ -17,8 +17,12 @@ has no automated test for the same reason.
 
 ## Where it was tested
 
-The business tests on the test page of a Netlify preview site. Both
-connected systems are simulated there:
+The business tests on the test page at meritus-lead-brief.netlify.app. The
+site is in Bill's personal Netlify team for this trial, by his decision on
+November 29, 2026. It must move to a team owned by Meritus before Launch.
+The address is public and has no password; the Free plan did not accept one.
+
+Both connected systems are simulated there:
 
 - **Website contact form:** simulated. Sample submissions and a blank form on
   the test page stand in for it. The real form has never sent a submission
@@ -32,9 +36,9 @@ systems before the release goes live.
 
 ## Known limitations
 
-- The call to the AI service, the post to Slack and Netlify's private
-  storage have not been run. No account for any of them existed during
-  Build.
+- Netlify's private storage and background job have run for real, on
+  November 29, 2026: two sample submissions went through the deployed test
+  page. The call to the AI service and the post to Slack have not been run.
 - Without an AI service key on the preview site, every submission arrives
   marked "not sorted", and only AC-005, AC-006 and AC-008 can be judged.
 - Repeats are combined only when the request text is the same. Past repeats
