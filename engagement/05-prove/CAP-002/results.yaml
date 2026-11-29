@@ -16,19 +16,19 @@ results:
     # How: On the test page, fill in the blank form using the name and email domain of a real organisation you know of but do not work with, and press Send. Allow up to two minutes.
     outcome: pending
     run_by: P-001
-    run_on:
-    observed: ""
-    evidence: ""
+    run_on: 2026-11-29
+    observed: "12:45 PM. A regional grocery operator Bill entered by hand. The brief had four points about the company, each with its source."
+    evidence: "Bill's copy of the test page results, pasted in the session on November 29, 2026."
   - scenario: AC-002
     # Bill enters a company he knows well, and checks the research against what he knows.
     # Expected: Bill judges the summary accurate. Nothing in it is wrong about the company.
     # How: On the test page, fill in the blank form with a company you know well that is not on the list of known companies, and press Send. Repeat with at least three companies, one of them small.
-    # One of the three companies has been run. The outcome stays pending
+    # Two of the three companies have been run. The outcome stays pending
     # until Bill has run the others and says whether the scenario passes.
     outcome: pending
     run_by: P-001
     run_on: 2026-11-29
-    observed: "First company, a family-owned New Jersey construction firm that Bill knows. Bill: 'I agree with the kind, relationship and research accuracy.' and 'The research analysis was very good.' The brief gave five points, each with its source."
+    observed: "First company, a family-owned New Jersey construction firm that Bill knows. Bill: 'I agree with the kind, relationship and research accuracy.' and 'The research analysis was very good.' The brief gave five points, each with its source. Second company, 12:45 PM, a regional grocery operator: four points with sources; Bill has not yet said whether they are accurate."
     evidence: "Bill's screenshot of the test page, brief delivered 12:17:39 PM on November 29, 2026, in the session."
   - scenario: AC-003
     # A contact at an existing customer asks about a new service.
@@ -36,18 +36,18 @@ results:
     # How: On the test page, choose the sample "customer, new service" and press Send.
     outcome: pending
     run_by: P-001
-    run_on:
-    observed: ""
-    evidence: ""
+    run_on: 2026-11-29
+    observed: "12:39 and 12:40 PM. Two samples from existing customers. Each brief said 'Not researched: existing customer.'"
+    evidence: "Bill's copy of the test page results, pasted in the session on November 29, 2026."
   - scenario: AC-004
     # A company writes in to sell its own services to Meritus.
     # Expected: The submission is held as a sales pitch and is not researched.
     # How: On the test page, choose the sample "sales pitch", press Send, then press "Show today's summary". The summary line shows no research.
     outcome: pending
     run_by: P-001
-    run_on:
-    observed: ""
-    evidence: ""
+    run_on: 2026-11-29
+    observed: "12:39 and 12:51 PM. Two sales pitches were held. Neither was researched; the summary listed name and company only."
+    evidence: "Bill's copy of the test page results, pasted in the session on November 29, 2026."
   - scenario: AC-005
     # Someone writes from a personal email address and gives no company.
     # Expected: The brief has no research, and says no company could be identified.
