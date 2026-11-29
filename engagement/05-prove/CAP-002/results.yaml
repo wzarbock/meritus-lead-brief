@@ -26,7 +26,7 @@ results:
     outcome: passed   # Bill Zarbock in the session, 2026-11-29: "All scenarios pass for CAP-001 and CAP-002"
     run_by: P-001
     run_on: 2026-11-29
-    observed: "First company, a family-owned New Jersey construction firm that Bill knows. Bill: 'I agree with the kind, relationship and research accuracy.' and 'The research analysis was very good.' The brief gave five points, each with its source. Second company, 12:45 PM, a regional grocery operator: four points with sources; Third company, 1:07 PM, a small massage therapy practice: five points, all from the company's own website;"
+    observed: "First company, a family-owned New Jersey construction firm that Bill knows. Bill: 'I agree with the kind, relationship and research accuracy.' and 'The research analysis was very good.' The brief gave five points, each with its source. Second company, 12:45 PM, a regional grocery operator: four points with sources. Bill: 'Wakefern has 1:many Shoprite stores owned by individual corporations. This was correct.' Third company, 1:07 PM, a small massage therapy practice: five points, all from the company's own website. Bill: 'Radiant is representative of a small company in Hunterdon County. I am OK with what the research showed.'"
     evidence: "Bill's screenshot of the test page, brief delivered 12:17:39 PM on November 29, 2026, in the session."
   - scenario: AC-003
     # A contact at an existing customer asks about a new service.
