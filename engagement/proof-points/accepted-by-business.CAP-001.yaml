@@ -1,0 +1,27 @@
+gate: accepted-by-business
+capability: CAP-001
+approvals:
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-11-29T18:20:42+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Accepted by the Business for CAP-001, reference
+    4F443F9B, and for CAP-002, reference C5356130, as sponsor and lead."'
+  artifacts:
+    05-prove/CAP-001/results.yaml: 4b45e898e7feef6c836e4627c78de15f71608bd70d1218a867b542a0a0f6a21c
+    05-prove/CAP-001/evidence.md: 3befb8575ae0279aaa101132e2c3e693e9cf920ac29071d113b7b813a781141d
+    05-prove/CAP-001/minor-changes.yaml: 04ffb58b2e12c0664401049e24a872d5b3ff1bbd1b5eea56c44042cfc0b64919
+  rehearsal: false
+  instructed: true
+- person: P-002
+  role: meritus-lead
+  decided_at: '2026-11-29T18:20:43+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Accepted by the Business for CAP-001, reference
+    4F443F9B, and for CAP-002, reference C5356130, as sponsor and lead."'
+  artifacts:
+    05-prove/CAP-001/results.yaml: 4b45e898e7feef6c836e4627c78de15f71608bd70d1218a867b542a0a0f6a21c
+    05-prove/CAP-001/evidence.md: 3befb8575ae0279aaa101132e2c3e693e9cf920ac29071d113b7b813a781141d
+    05-prove/CAP-001/minor-changes.yaml: 04ffb58b2e12c0664401049e24a872d5b3ff1bbd1b5eea56c44042cfc0b64919
+  rehearsal: false
+  instructed: true
