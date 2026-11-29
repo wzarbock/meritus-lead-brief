@@ -44,4 +44,4 @@ checks:
     what: Bill sends an enquiry through the real contact form on the website, and the brief reaches him in Slack within 15 minutes, correctly sorted
     outcome: passed
     run_on: 2026-11-29
-    evidence: "After go-live Bill submitted the contact form on the Meritus website. Bill, in the session: 'I received a complete and accurate lead in Slack from one generated from the Meritus website.' He did not state how long it took."
+    evidence: "After go-live Bill submitted the contact form on the Meritus website. Bill, in the session: 'I received a complete and accurate lead in Slack from one generated from the Meritus website.' His screenshot of Slack shows the email received at 5:01 PM and the brief posted at 5:05 PM, four minutes later, sorted as a new service or capability from a company not known to Meritus, with five researched points and no 'simulated' label."
