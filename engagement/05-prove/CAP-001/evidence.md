@@ -25,8 +25,8 @@ The address is public and has no password; the Free plan did not accept one.
 Both connected systems are simulated there:
 
 - **Meritus Outlook mailbox:** simulated. Sample submissions and a blank form
-  on the test page stand in for lead emails. The solution has never read the
-  real mailbox. Reading lead emails was built after the business's testing,
+  on the test page stand in for lead emails. The business did not test with
+  real lead emails. Reading lead emails was built after the business's testing,
   when Bill decided on November 29, 2026 that leads should be picked up from
   the mailbox and not sent by the website form. Automated tests cover it
   with made-up emails in the real layout.

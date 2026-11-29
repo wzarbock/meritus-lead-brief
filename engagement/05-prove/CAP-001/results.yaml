@@ -17,7 +17,7 @@
 systems:
   - system: "Meritus Outlook mailbox"
     mode: simulated
-    note: "Sample submissions on the test page stand in for lead emails. The real mailbox has not been read."
+    note: "Sample submissions on the test page stand in for lead emails. The business did not test with real lead emails; the mailbox connection was checked separately on November 29, 2026."
   - system: "Slack"
     mode: simulated
     note: "The test page shows each brief on screen; nothing is posted to Slack."
