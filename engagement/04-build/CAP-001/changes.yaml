@@ -43,3 +43,8 @@ changes:
     summary: Leads are picked up from the Meritus Outlook mailbox; the address the website form was to send to is removed
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/45e6e69
     deviation: ""
+  - id: CH-009
+    tasks: [T-006, T-010]
+    summary: Connection checks for Launch - one posts a marked test message through the Slack app, the other signs in to the mailbox and counts recent lead emails without storing anything
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/37d643a
+    deviation: ""
