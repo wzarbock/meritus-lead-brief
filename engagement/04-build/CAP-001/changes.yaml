@@ -63,3 +63,8 @@ changes:
     summary: A protected way for Meritus to load the list of known companies into storage and read it back, so the list can be put in place before go-live and kept up to date
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/8151579
     deviation: ""
+  - id: CH-013
+    tasks: [T-010]
+    summary: The mailbox is checked every five minutes
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/12e3a09
+    deviation: "The design says every minute. Bill decided on November 29, 2026 to check every five minutes, to stay well inside Netlify's free allowance. A lead reaches Slack within about seven minutes, inside the 15-minute target."

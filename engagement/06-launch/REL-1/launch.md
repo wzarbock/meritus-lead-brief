@@ -47,7 +47,8 @@ The switch:
 4. In Netlify, set `MAIL_MODE` and `SLACK_MODE` to `live`. Bill makes this
    change himself: it is the act of switching the solution on.
 5. Redeploy, so that the settings take effect.
-6. From that moment the solution reads the mailbox every minute. It looks
+6. From that moment the solution reads the mailbox every five minutes, so a
+   lead reaches Slack within about seven minutes of its email arriving. It looks
    back 24 hours on its first run, so any lead email from the previous day
    is briefed at once. The test page stops working, by design.
 
@@ -105,8 +106,12 @@ Routines:
 - Before May 28, 2027, a new Microsoft 365 secret is created and put in
   Netlify.
 - Each month, a look at the AI service's spend and at Netlify's usage page.
-  The solution runs a small job every minute; whether that stays within
-  Netlify's free allowance has not been confirmed.
+  The solution runs a small job every five minutes. By Netlify's
+  documentation that uses about 14% of the Legacy Free plan's allowance of
+  125,000 function runs a month, at no charge. Which plan the team is on has
+  not been confirmed from the dashboard, and the same documentation lists
+  background functions, which the solution uses, as not included on that
+  plan although they have run without fault.
 
 Known gaps at launch, accepted or not by the sponsor's decision:
 
