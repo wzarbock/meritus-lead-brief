@@ -58,3 +58,39 @@ reviews:
   content: 3a8925797af0f8b264087e86edb04b785e57892bf419a7a628c5340763cb6c45
   rehearsal: false
   instructed: true
+- change: CH-008
+  person: P-002
+  reviewed_at: '2026-11-29T20:08:11+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Design Approved for CAP-001, reference E953B5E9,
+    as sponsor and lead, and my review of CH-008, CH-009, CH-010 and CH-011."'
+  content: 3f95fd44f248d46d5715f983163d5481e33fc02e3313232438a9d5cd941a5137
+  rehearsal: false
+  instructed: true
+- change: CH-009
+  person: P-002
+  reviewed_at: '2026-11-29T20:08:12+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Design Approved for CAP-001, reference E953B5E9,
+    as sponsor and lead, and my review of CH-008, CH-009, CH-010 and CH-011."'
+  content: 0fbd79f81dfa80b61846cd63c7783f6a1017e109145f4431adeffcb9cbc971f6
+  rehearsal: false
+  instructed: true
+- change: CH-010
+  person: P-002
+  reviewed_at: '2026-11-29T20:08:12+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Design Approved for CAP-001, reference E953B5E9,
+    as sponsor and lead, and my review of CH-008, CH-009, CH-010 and CH-011."'
+  content: b226b6c20107b4637a2093ca07274df1aa2f596b76ba5128e005cc707e3dcc78
+  rehearsal: false
+  instructed: true
+- change: CH-011
+  person: P-002
+  reviewed_at: '2026-11-29T20:08:12+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Design Approved for CAP-001, reference E953B5E9,
+    as sponsor and lead, and my review of CH-008, CH-009, CH-010 and CH-011."'
+  content: a055a457f1d0c7b5338d63d8560bf31f62d4c3a2571a9db375cbbfeb348396ab
+  rehearsal: false
+  instructed: true

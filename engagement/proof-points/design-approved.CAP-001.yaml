@@ -25,3 +25,27 @@ approvals:
     03-design/CAP-001/tasks.yaml: be6c004fd9cfab986b59ea3e0aee5475590b986b2ed6f273f35a77e85d25b020
   rehearsal: false
   instructed: true
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-11-29T20:08:11+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Design Approved for CAP-001, reference E953B5E9,
+    as sponsor and lead, and my review of CH-008, CH-009, CH-010 and CH-011."'
+  artifacts:
+    03-design/CAP-001/design.md: 191b6e035b4a398f8b0b2c6b048a046b2ccea59eb1b4d4ce6a4d7f1a3c65fbbc
+    03-design/CAP-001/acceptance.yaml: 48a7f9360e1eb2b9382bcbaf345ba18909a63afc3029574270de52b0c65e45e9
+    03-design/CAP-001/tasks.yaml: b9ae5ec8211777fd8fc6f8a78a153b0799237bc41146700780f84938488495d9
+  rehearsal: false
+  instructed: true
+- person: P-002
+  role: meritus-lead
+  decided_at: '2026-11-29T20:08:11+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Design Approved for CAP-001, reference E953B5E9,
+    as sponsor and lead, and my review of CH-008, CH-009, CH-010 and CH-011."'
+  artifacts:
+    03-design/CAP-001/design.md: 191b6e035b4a398f8b0b2c6b048a046b2ccea59eb1b4d4ce6a4d7f1a3c65fbbc
+    03-design/CAP-001/acceptance.yaml: 48a7f9360e1eb2b9382bcbaf345ba18909a63afc3029574270de52b0c65e45e9
+    03-design/CAP-001/tasks.yaml: b9ae5ec8211777fd8fc6f8a78a153b0799237bc41146700780f84938488495d9
+  rehearsal: false
+  instructed: true
