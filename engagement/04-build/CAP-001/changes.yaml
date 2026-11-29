@@ -26,5 +26,5 @@ changes:
   - id: CH-005
     tasks: [T-001]
     summary: Correct the test command so that it counts only real tests; 21, not 22
-    reference: https://github.com/wzarbock/meritus-lead-brief/commit/1dcf321
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/ca5fde0
     deviation: ""
