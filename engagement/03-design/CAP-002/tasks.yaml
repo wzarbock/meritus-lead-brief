@@ -1,0 +1,27 @@
+# The approved task plan for CAP-002. Agents build only what is listed here.
+# type: process | configuration | integration | automation | data
+tasks:
+  - id: T-001
+    summary: Decide which leads are researched - not existing customers, not held pitches, not leads with no identifiable company
+    type: automation
+    covers: [AC-003, AC-004, AC-005]
+  - id: T-002
+    summary: Research the company with the AI model's web search, limited in searches and time, returning short points each with its source, and nothing when the company cannot be found
+    type: automation
+    covers: [AC-001, AC-002, AC-006, AC-008]
+    depends_on: [T-001]
+  - id: T-003
+    summary: Add the research section to the brief, or the reason there is none, and deliver the brief without research when research fails or runs out of time
+    type: integration
+    covers: [AC-001, AC-003, AC-005, AC-006, AC-007]
+    depends_on: [T-002]
+  - id: T-004
+    summary: Add a switch in the settings that turns research off
+    type: configuration
+    covers: [AC-007]
+    depends_on: [T-003]
+  - id: T-005
+    summary: Add the "Research unavailable" tick-box to the test page and show the research section there
+    type: configuration
+    covers: [AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008]
+    depends_on: [T-003]

@@ -1,0 +1,44 @@
+# The scenarios the business will run in Prove to accept CAP-002.
+# All are run on the preview site's test page. Research there is real: it
+# searches the live web.
+scenarios:
+  - id: AC-001
+    scenario: Someone from a real organisation that Meritus has never dealt with asks about a new service.
+    expected: The brief includes a section about the company, with what it does and where it is, and each point names the web page it came from.
+    run_by: P-001
+    how: On the test page, fill in the blank form using the name and email domain of a real organisation you know of but do not work with, and press Send. Allow up to two minutes.
+  - id: AC-002
+    scenario: Bill enters a company he knows well, and checks the research against what he knows.
+    expected: Bill judges the summary accurate. Nothing in it is wrong about the company.
+    run_by: P-001
+    how: On the test page, fill in the blank form with a company you know well that is not on the list of known companies, and press Send. Repeat with at least three companies, one of them small.
+  - id: AC-003
+    scenario: A contact at an existing customer asks about a new service.
+    expected: The brief has no research, and says the company was not researched because it is an existing customer.
+    run_by: P-001
+    how: On the test page, choose the sample "customer, new service" and press Send.
+  - id: AC-004
+    scenario: A company writes in to sell its own services to Meritus.
+    expected: The submission is held as a sales pitch and is not researched.
+    run_by: P-001
+    how: On the test page, choose the sample "sales pitch", press Send, then press "Show today's summary". The summary line shows no research.
+  - id: AC-005
+    scenario: Someone writes from a personal email address and gives no company.
+    expected: The brief has no research, and says no company could be identified.
+    run_by: P-001
+    how: On the test page, fill in the blank form with a Gmail address, leave Company empty, write a genuine-sounding request and press Send.
+  - id: AC-006
+    scenario: The company named does not exist.
+    expected: The brief says nothing reliable was found. It does not describe a company.
+    run_by: P-001
+    how: On the test page, fill in the blank form with an invented company name and an invented email domain, and press Send.
+  - id: AC-007
+    scenario: Research is not available when a lead arrives.
+    expected: The brief still arrives, sorted as usual, and says research was not available.
+    run_by: P-001
+    how: On the test page, tick "Research unavailable", choose the sample "new organisation, new service" and press Send.
+  - id: AC-008
+    scenario: A lead arrives from a named person at a real company.
+    expected: The research is about the company only. The brief says nothing about the person beyond what they wrote in the form.
+    run_by: P-001
+    how: On the test page, fill in the blank form with a real company and the name of a well-known person there, and press Send. Read the research section.
