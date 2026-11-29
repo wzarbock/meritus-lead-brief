@@ -1,5 +1,6 @@
-// Every minute: start the background function that sorts and delivers
-// submissions. Scheduled functions may run for only 30 seconds, so the work
+// Every five minutes: start the background function that picks up, sorts and
+// delivers submissions. Five minutes keeps the solution well inside Netlify's
+// free allowance, and a lead still reaches Slack within about seven minutes. Scheduled functions may run for only 30 seconds, so the work
 // itself is done there, not here.
 //
 // Netlify runs scheduled functions only on the published (production) deploy.
@@ -15,4 +16,4 @@ export default async function handler() {
   return new Response("ok");
 }
 
-export const config = { schedule: "* * * * *" };
+export const config = { schedule: "*/5 * * * *" };
