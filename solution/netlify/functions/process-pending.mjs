@@ -1,13 +1,14 @@
-// Every minute: sort and deliver submissions that have settled.
+// Every minute: start the background function that sorts and delivers
+// submissions. Scheduled functions may run for only 30 seconds, so the work
+// itself is done there, not here.
+//
+// Netlify runs scheduled functions only on the published (production) deploy.
 
-import { context } from "../../src/context.mjs";
-import { processPending } from "../../src/pipeline.mjs";
+import { kick } from "../../src/kick.mjs";
 
 export default async function handler() {
   try {
-    const { store, classify, post, label } = await context();
-    const done = await processPending({ store, classify, post, mode: label });
-    if (done.length) console.log(`process-pending: ${done.length} handled`);
+    await kick(process.env.URL);
   } catch (err) {
     console.error("process-pending:", err.message);
   }

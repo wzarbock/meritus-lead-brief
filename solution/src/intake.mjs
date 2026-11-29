@@ -25,11 +25,12 @@ export function usable(fields) {
   return Boolean(fields.email || fields.name);
 }
 
-export async function receive(raw, { store, mode, now = new Date() }) {
+export async function receive(raw, { store, mode, now = new Date(), test = null }) {
   const fields = readFields(raw);
   if (!usable(fields)) return { ok: false, reason: "The submission has neither a name nor an email address." };
   const id = `${now.toISOString()}-${randomUUID().slice(0, 8)}`;
   const record = { id, received_at: now.toISOString(), fields, copies: 1, status: "pending", mode };
+  if (test) record.test = test;
   await store.set(`submission/${id}`, record);
   return { ok: true, id };
 }

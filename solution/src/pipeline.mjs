@@ -6,6 +6,12 @@ import { combine, sameSubmission } from "./repeats.mjs";
 import { lookup, loadCompanies } from "./companies.mjs";
 import { sort } from "./triage.mjs";
 import { brief, summaryLine } from "./brief.mjs";
+import { research } from "./research.mjs";
+
+const WORKING_MS = 5 * 60 * 1000;
+const unavailable = async () => {
+  throw new Error("Switched off on the test page.");
+};
 
 async function all(store, prefix) {
   const keys = await store.list(prefix);
@@ -13,19 +19,28 @@ async function all(store, prefix) {
 }
 
 // settle: false processes everything waiting at once (the test page).
-export async function processPending({ store, classify, post, mode, now = new Date(), settle = true }) {
+//
+// Records sent from the test page carry "test": they do not wait to settle,
+// always go to the preview page and never to Slack, and can ask for the AI
+// or the research to be unavailable.
+export async function processPending({ store, classify, researcher, post, testPost, mode, now = new Date(), settle = true }) {
   const records = await all(store, "submission/");
-  const pending = records.filter((r) => r.status === "pending");
-  const ready = settle ? pending.filter((r) => now - new Date(r.received_at) >= SETTLE_MS) : pending;
+  // A record another run began less than five minutes ago is left to it.
+  const pending = records.filter(
+    (r) => r.status === "pending" || (r.status === "working" && now - new Date(r.working_since) > WORKING_MS),
+  );
+  const ready = pending.filter((r) => r.test || !settle || now - new Date(r.received_at) >= SETTLE_MS);
   if (!ready.length) return [];
+  for (const r of ready) await store.set(`submission/${r.id}`, { ...r, status: "working", working_since: now.toISOString() });
 
   const companies = await loadCompanies(store);
   const done = [];
   // Late repeats of something already delivered are counted, not briefed again.
-  const delivered = records.filter((r) => r.status !== "pending" && r.status !== "repeat" && now - new Date(r.received_at) <= 2 * REPEAT_WINDOW_MS);
+  const delivered = records.filter((r) => ["briefed", "held"].includes(r.status) && now - new Date(r.received_at) <= 2 * REPEAT_WINDOW_MS);
 
   // Include waiting records not yet settled, so a group is never split.
-  const groups = combine(pending).filter((g) => ready.some((r) => r.id === g.id));
+  const waiting = records.filter((r) => r.status === "pending" || ready.some((x) => x.id === r.id));
+  const groups = combine(waiting).filter((g) => ready.some((r) => r.id === g.id));
   for (const group of groups) {
     for (const id of group.repeats) {
       const repeat = await store.get(`submission/${id}`);
@@ -38,19 +53,27 @@ export async function processPending({ store, classify, post, mode, now = new Da
       continue;
     }
 
+    const test = group.test;
+    const label = test ? "simulated" : mode;
     const match = lookup(group.fields, companies);
-    const triage = await sort(group.fields, match.relationship, classify);
+    const triage = await sort(group.fields, match.relationship, test?.ai_unavailable ? unavailable : classify);
     const record = {
-      id: group.id, received_at: group.received_at, fields: group.fields, copies: group.copies, mode,
+      id: group.id, received_at: group.received_at, fields: group.fields, copies: group.copies, mode: label,
       relationship: match.relationship, matched_on: match.matched_on, ...triage,
     };
+    if (test) record.test = test;
     const hold = triage.sorted && triage.kind === "sales_pitch" && triage.certainty === "clear";
     if (hold) {
       record.status = "held";
     } else {
-      await post(brief(record, mode), now);
+      // A lead that could not be sorted is delivered at once, without research.
+      if (researcher && triage.sorted) {
+        record.research = await research(record, test?.research_unavailable ? unavailable : researcher);
+      }
+      const delivered_at = new Date();
+      await (test ? testPost : post)(brief(record, label), test ? delivered_at : now);
       record.status = "briefed";
-      record.briefed_at = now.toISOString();
+      record.briefed_at = (test ? delivered_at : now).toISOString();
     }
     await store.set(`submission/${record.id}`, record);
     done.push(record);
@@ -61,9 +84,12 @@ export async function processPending({ store, classify, post, mode, now = new Da
 const dayOf = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(iso));
 
 // One line for the day's held pitches. Nothing is posted on a day with none.
-export async function postDailySummary({ store, post, mode, now = new Date() }) {
+// test: true summarises only what was sent from the test page; otherwise only real submissions.
+export async function postDailySummary({ store, post, mode, now = new Date(), test = false }) {
   const today = dayOf(now.toISOString());
-  const held = (await all(store, "submission/")).filter((r) => r.status === "held" && !r.summarised_at && dayOf(r.received_at) <= today);
+  const held = (await all(store, "submission/")).filter(
+    (r) => r.status === "held" && !r.summarised_at && dayOf(r.received_at) <= today && Boolean(r.test) === test,
+  );
   const line = summaryLine(held, mode);
   if (!line) return { posted: false, held: 0 };
   await post(line, now);

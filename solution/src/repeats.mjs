@@ -7,6 +7,7 @@ const norm = (s) => (s ?? "").toLowerCase().replace(/\s+/g, " ").trim();
 export function sameSubmission(a, b) {
   const sender = (r) => norm(r.fields.email) || norm(r.fields.name);
   return (
+    Boolean(a.test) === Boolean(b.test) &&
     sender(a) === sender(b) &&
     norm(a.fields.request) === norm(b.fields.request) &&
     Math.abs(new Date(a.received_at) - new Date(b.received_at)) <= REPEAT_WINDOW_MS

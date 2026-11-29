@@ -10,6 +10,10 @@ const when = (iso) =>
 // Stop Slack from turning sender-supplied text into links or mentions.
 const safe = (s) => (s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// A Slack link to a source. The address is ours to format, so characters
+// that would break out of the link are removed.
+const link = (url, label) => `<${url.replace(/[<>|\s]/g, "")}|${safe(label)}>`;
+
 export function headline(record) {
   if (!record.sorted) return "Website lead: not sorted";
   const rel = record.relationship === "not known" ? "" : `${RELATIONSHIP[record.relationship]}, `;
@@ -39,10 +43,23 @@ export function brief(record, mode) {
     lines.push("_The AI service was not available, so this was not sorted. It is shown as received._");
     lines.push(`• Relationship: ${RELATIONSHIP[record.relationship]}`);
   }
-  if (record.checks?.length) {
+  const r = record.research;
+  if (r) {
+    lines.push("");
+    lines.push("*About the company*");
+    if (r.status === "done") {
+      for (const p of r.points) lines.push(`• ${safe(p.text)} (${link(p.source, p.host)})`);
+      if (!r.sources_confirmed) lines.push("_The sources could not be checked against the search results._");
+    } else {
+      lines.push(`_${safe(r.reason)}_`);
+    }
+  }
+  const checks = [...(record.checks ?? [])];
+  if (r?.status === "done") checks.push("The company research is from public web pages and may be wrong; follow the sources.");
+  if (checks.length) {
     lines.push("");
     lines.push("*Check before replying*");
-    for (const c of record.checks) lines.push(`• ${safe(c)}`);
+    for (const c of checks) lines.push(`• ${safe(c)}`);
   }
   return lines.join("\n");
 }

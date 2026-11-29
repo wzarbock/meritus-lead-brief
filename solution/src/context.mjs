@@ -3,7 +3,8 @@
 import { modes } from "./config.mjs";
 import { defaultStore } from "./store.mjs";
 import { defaultClassifier } from "./triage.mjs";
-import { defaultSlack } from "./slack.mjs";
+import { defaultSlack, simulatedSlack } from "./slack.mjs";
+import { defaultResearcher } from "./research.mjs";
 import { loadCompanies, saveCompanies } from "./companies.mjs";
 import { SAMPLE_COMPANIES } from "../data/sample-companies.mjs";
 
@@ -18,6 +19,9 @@ export async function context() {
     // A brief is marked SIMULATED unless both connections are live.
     label: mode.form === "live" && mode.slack === "live" ? "live" : "simulated",
     classify: await defaultClassifier(),
+    researcher: await defaultResearcher(),
     post: defaultSlack(store, mode.slack),
+    // The test page's own outbox: never the real Slack.
+    testPost: simulatedSlack(store),
   };
 }

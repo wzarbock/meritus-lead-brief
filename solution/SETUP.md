@@ -14,8 +14,13 @@ repository. Each one goes straight into Netlify's settings.
 2. Set the base directory to `solution`.
 3. Under Site configuration, Environment variables, add:
    - `ANTHROPIC_API_KEY`: the key from step 2 below.
+   - `PROCESS_KEY`: a long random value you make up. It stops strangers
+     from starting the solution's background work.
 4. Deploy. The test page is the site's home page. Both connections are
    simulated until step 5.
+
+To turn company research off at any time, add `RESEARCH` with the value
+`off` and redeploy.
 
 ## 2. The AI service (needed for acceptance testing)
 
@@ -57,6 +62,8 @@ The model used is `claude-opus-5-5`. To use a cheaper one, set
    to `https://<site>/api/lead?key=<LEAD_FORM_KEY>`. Keep its email
    notification as it is.
 3. In Netlify, set `FORM_MODE` and `SLACK_MODE` to `live`, and redeploy.
+4. Make sure the deploy is the site's published (production) deploy. Netlify
+   runs the every-minute and daily jobs only there, not on previews.
 
 To switch it off, remove the address from the form in WordPress. The form's
 emails are untouched throughout.
