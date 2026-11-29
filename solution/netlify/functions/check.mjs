@@ -1,0 +1,44 @@
+// Connection checks, for Launch. Each proves one real connection without
+// switching the solution to live.
+//
+// POST /api/check/slack     posts one clearly marked test message to Bill
+// POST /api/check/mailbox   signs in to the mailbox and counts recent lead
+//                           emails; it stores nothing and changes nothing
+//
+// Both need the process key, so only Meritus can run them.
+
+import { keyMatches } from "../../src/intake.mjs";
+import { liveSlack } from "../../src/slack.mjs";
+import { graphMailbox, isLeadEmail, parseLeadEmail } from "../../src/mailbox.mjs";
+
+export default async function handler(req) {
+  const expected = process.env.PROCESS_KEY ?? "";
+  if (!expected || !keyMatches(req.headers.get("x-process-key") ?? "", expected)) return new Response("Not found", { status: 404 });
+  if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  const which = new URL(req.url).pathname.split("/").pop();
+  try {
+    if (which === "slack") {
+      const { SLACK_BOT_TOKEN: token, SLACK_CHANNEL: channel } = process.env;
+      if (!token || !channel) return Response.json({ ok: false, error: "The Slack token or the member ID is not set." }, { status: 400 });
+      const at = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York" }).format(new Date());
+      await liveSlack(token, channel)(`*Connection check* (TEST)\nThe lead brief can post to you here. Sent ${at} ET. No lead is attached to this message.`);
+      return Response.json({ ok: true, posted: true });
+    }
+    if (which === "mailbox") {
+      const messages = await graphMailbox()(new Date(Date.now() - 7 * 24 * 60 * 60 * 1000));
+      const leads = messages.filter(isLeadEmail);
+      const readable = leads.filter((m) => {
+        const f = parseLeadEmail(m.body?.content ?? "");
+        return f.name || f.email;
+      });
+      // Counts only: no names, addresses or text leave the mailbox through this check.
+      return Response.json({ ok: true, emails_seen: messages.length, lead_emails: leads.length, readable: readable.length, newest: leads.at(-1)?.receivedDateTime ?? null });
+    }
+    return new Response("Not found", { status: 404 });
+  } catch (err) {
+    console.error(`check ${which}:`, err.message);
+    return Response.json({ ok: false, error: err.message }, { status: 502 });
+  }
+}
+
+export const config = { path: "/api/check/*" };
