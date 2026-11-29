@@ -1,5 +1,7 @@
+# When Netlify builds from the GitHub repository, set the base directory to
+# "solution" in the project's build settings. It is not set here, so that the
+# same file also works when this folder is uploaded on its own.
 [build]
-  base = "solution"
   publish = "public"
 
 [functions]
