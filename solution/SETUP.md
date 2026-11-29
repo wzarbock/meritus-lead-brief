@@ -56,24 +56,49 @@ The model used is `claude-opus-5-5`. To use a cheaper one, set
 
 ## 5. Permission to read the Meritus mailbox (needed to go live)
 
-The solution reads lead emails from the Meritus Outlook mailbox. Only the
-Microsoft 365 administrator for meritususa.com can grant this. The menu names
-below are from memory and may differ slightly in the admin centre.
+The solution reads lead emails from one Meritus Outlook mailbox. Only the
+Microsoft 365 administrator for meritususa.com can grant this. The method
+below is Microsoft's current one, "Role Based Access Control for
+Applications in Exchange Online"; the commands were checked against
+Microsoft's documentation on November 29, 2026. It limits the app to the
+one mailbox from the start.
+
+Do **not** add `Mail.Read` under the app's API permissions in Entra. A
+permission granted there covers every mailbox in Meritus, whatever is set
+below.
 
 1. In the Microsoft Entra admin centre, under App registrations, register a
-   new app named "Meritus Lead Brief".
-2. Under API permissions, add the Microsoft Graph **application** permission
-   `Mail.Read`, and grant admin consent.
-3. Limit the app to the one mailbox that receives the leads. Without this
-   step the app could read every mailbox in Meritus. This is done with an
-   application access policy in Exchange Online; ask for the exact commands
-   when you reach this step.
-4. Under Certificates & secrets, create a client secret.
-5. In Netlify, add:
-   - `MS_TENANT_ID`: the directory (tenant) ID of the app.
+   new app named "Meritus Lead Brief" (single tenant, no redirect address).
+   Note its Application (client) ID and Directory (tenant) ID.
+2. Under Enterprise applications, open "Meritus Lead Brief" and note its
+   Object ID. This is a different value from the Object ID shown under App
+   registrations; Microsoft's commands need this one.
+3. In PowerShell, connect to Exchange Online and run, with your own values:
+
+   ```powershell
+   Connect-ExchangeOnline
+   New-ServicePrincipal -AppId <client ID> -ObjectId <enterprise application object ID> -DisplayName "Meritus Lead Brief"
+   New-ManagementScope -Name "Lead mailbox" -RecipientRestrictionFilter "PrimarySmtpAddress -eq '<mailbox address>'"
+   New-ManagementRoleAssignment -App <client ID> -Role "Application Mail.Read" -CustomResourceScope "Lead mailbox"
+   ```
+
+4. Check it. The first line should show `InScope` as True, the second as False:
+
+   ```powershell
+   Test-ServicePrincipalAuthorization -Identity <client ID> -Resource <mailbox address>
+   Test-ServicePrincipalAuthorization -Identity <client ID> -Resource <any other Meritus mailbox>
+   ```
+
+5. Back in the app registration, under Certificates & secrets, create a
+   client secret and copy its Value.
+6. In Netlify, add:
+   - `MS_TENANT_ID`: the directory (tenant) ID.
    - `MS_CLIENT_ID`: the application (client) ID.
-   - `MS_CLIENT_SECRET`: the secret from step 4. Mark it as secret.
+   - `MS_CLIENT_SECRET`: the secret's Value. Mark it as secret.
    - `LEAD_MAILBOX`: the address of the mailbox that receives the leads.
+
+Microsoft says a new permission can take from 30 minutes to 2 hours to take
+effect.
 
 ## 6. Going live (a Launch decision, not part of Build)
 
