@@ -1,0 +1,14 @@
+gate: ready-to-prove
+capability: CAP-002
+approvals:
+- person: P-002
+  role: meritus-lead
+  decided_at: '2026-11-29T17:34:38+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Ready to Prove for CAP-001, reference E877C3BB,
+    and for CAP-002, reference 5C2D4163, as lead."'
+  artifacts:
+    04-build/CAP-002/changes.yaml: dbd953e498644621bcffc74ef7a74f9d28af1d69d894ca1388b095c2f4f97b0f
+    proof-points/reviews.CAP-002.yaml: cb32bccb2988a3b0874ad7c139f5f8fc60b1f348504d19ec863a5385a6f888a5
+  rehearsal: false
+  instructed: true

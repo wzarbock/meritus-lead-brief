@@ -1,0 +1,86 @@
+# Acceptance results for CAP-002. The outcome of each scenario is the
+# client's judgement: record what they saw, in their words. Never set an
+# outcome on their behalf. outcome: pending | passed | failed
+# If a scenario is run again, add a new entry below; the last one counts.
+#
+# If a scenario turns out to be impossible, impractical or too costly to
+# run, the client sponsor may set it aside. Use outcome: set-aside, with
+#   set_aside_because: impossible | impractical | too-costly
+#   instead: what covers the risk the scenario was meant to cover
+#   set_aside_by: the client sponsor
+# It is shown above the signatures on the acceptance document.
+results:
+  - scenario: AC-001
+    # Someone from a real organisation that Meritus has never dealt with asks about a new service.
+    # Expected: The brief includes a section about the company, with what it does and where it is, and each point names the web page it came from.
+    # How: On the test page, fill in the blank form using the name and email domain of a real organisation you know of but do not work with, and press Send. Allow up to two minutes.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-002
+    # Bill enters a company he knows well, and checks the research against what he knows.
+    # Expected: Bill judges the summary accurate. Nothing in it is wrong about the company.
+    # How: On the test page, fill in the blank form with a company you know well that is not on the list of known companies, and press Send. Repeat with at least three companies, one of them small.
+    # One of the three companies has been run. The outcome stays pending
+    # until Bill has run the others and says whether the scenario passes.
+    outcome: pending
+    run_by: P-001
+    run_on: 2026-11-29
+    observed: "First company, a family-owned New Jersey construction firm that Bill knows. Bill: 'I agree with the kind, relationship and research accuracy.' and 'The research analysis was very good.' The brief gave five points, each with its source."
+    evidence: "Bill's screenshot of the test page, brief delivered 12:17:39 PM on November 29, 2026, in the session."
+  - scenario: AC-003
+    # A contact at an existing customer asks about a new service.
+    # Expected: The brief has no research, and says the company was not researched because it is an existing customer.
+    # How: On the test page, choose the sample "customer, new service" and press Send.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-004
+    # A company writes in to sell its own services to Meritus.
+    # Expected: The submission is held as a sales pitch and is not researched.
+    # How: On the test page, choose the sample "sales pitch", press Send, then press "Show today's summary". The summary line shows no research.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-005
+    # Someone writes from a personal email address and gives no company.
+    # Expected: The brief has no research, and says no company could be identified.
+    # How: On the test page, fill in the blank form with a Gmail address, leave Company empty, write a genuine-sounding request and press Send.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-006
+    # The company named does not exist.
+    # Expected: The brief says nothing reliable was found. It does not describe a company.
+    # How: On the test page, fill in the blank form with an invented company name and an invented email domain, and press Send.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-007
+    # Research is not available when a lead arrives.
+    # Expected: The brief still arrives, sorted as usual, and says research was not available.
+    # How: On the test page, tick "Research unavailable", choose the sample "new organisation, new service" and press Send.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-008
+    # A lead arrives from a named person at a real company.
+    # Expected: The research is about the company only. The brief says nothing about the person beyond what they wrote in the form.
+    # How: On the test page, fill in the blank form with a real company and the name of a well-known person there, and press Send. Read the research section.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""

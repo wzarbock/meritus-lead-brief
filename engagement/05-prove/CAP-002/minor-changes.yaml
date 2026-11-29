@@ -1,0 +1,37 @@
+# Fast-track changes to CAP-002 Company research in the brief.
+#
+# Clients often see what they want only once the capability is in front of
+# them. A small change can be agreed, built and confirmed here without
+# reopening the signed design.
+#
+# A request is MINOR only if every one of these is answered "false":
+#   raises_risk       would it raise the risk tier, or change a control?
+#   new_data          would it read, store or show data the design did not cover?
+#   new_connection    would it connect to a system the design did not cover?
+#   affects_measures  would it change a success measure, or how one is read?
+# and it is estimated at one day or less. All minor changes to one capability
+# may total three days at most. Anything else goes through Design.
+#
+# The Meritus lead judges whether it is minor. A client person agrees what
+# will be done. The person who asked confirms it once it is built.
+#
+# This is not for defects. If a scenario fails because the capability does
+# not do what the approved design says, that is a defect: fix it, record the
+# fix in the build log against its task, and have the scenario run again.
+#
+# status: agreed | built | confirmed | declined
+changes: []
+#  - id: MC-001
+#    request: "Can the list show the newest first?"
+#    requested_by: P-001
+#    requested_on: 2027-02-03
+#    change: Sort the list by date, newest first.
+#    effort_days: 0.25
+#    raises_risk: false
+#    new_data: false
+#    new_connection: false
+#    affects_measures: false
+#    classified_by: P-002
+#    agreed_by: P-001
+#    status: agreed
+#    confirmed_on:
