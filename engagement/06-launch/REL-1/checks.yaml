@@ -1,0 +1,43 @@
+# The checks that let the go / no-go decision rest on evidence.
+#
+# kind:
+#   regression  what worked before still works
+#   migration   data that had to be moved or converted arrived complete and correct
+#   smoke       the live release does its main job; run on or after the day it goes live
+#   connection  a capability that was accepted against a stand-in works against the
+#               client's real system; must pass before the release goes live. Name the
+#               capability and the system.
+# outcome: pending | passed | failed
+#
+# Every check must pass, and there must be at least one smoke check.
+checks:
+  - id: CK-001
+    kind: regression
+    what: All automated tests pass on the version being released
+    outcome: passed
+    run_on: 2026-11-29
+    evidence: 39 of 39 tests passed with 'npm test' in the solution folder, on the version deployed to Netlify
+  - id: CK-002
+    kind: connection
+    capability: CAP-001
+    system: Slack
+    what: The Meritus Lead Brief app posts a message to Bill in the real Slack workspace, and Bill sees it
+    outcome: passed
+    run_on: 2026-11-29
+    evidence: A marked test message was posted at 2:01 PM; Bill sent a screenshot of it in the app's conversation, in the session
+  - id: CK-003
+    kind: connection
+    capability: CAP-001
+    system: Meritus Outlook mailbox
+    what: The solution signs in to Microsoft 365, asks Bill's real mailbox for emails with the lead subject, and can read what comes back
+    outcome: passed
+    run_on: 2026-11-29
+    evidence: The mailbox check returned 7 emails from the last seven days, all 7 from the website's address and all 7 readable; the newest was the test lead of November 25. Microsoft's own test showed the app in scope for Bill's mailbox and out of scope for a colleague's.
+  - id: CK-004
+    kind: migration
+    what: The real list of known companies is in the solution's storage, complete, and the made-up companies from testing are gone
+    outcome: pending
+  - id: CK-005
+    kind: smoke
+    what: Bill sends an enquiry through the real contact form on the website, and the brief reaches him in Slack within 15 minutes, correctly sorted
+    outcome: pending
