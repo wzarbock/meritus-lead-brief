@@ -10,6 +10,8 @@ const FREE_MAIL = new Set([
 
 const norm = (s) => (s ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
+export const isFreeMail = (domain) => FREE_MAIL.has(domain);
+
 export function emailDomain(email) {
   const at = (email ?? "").lastIndexOf("@");
   return at < 0 ? "" : email.slice(at + 1).toLowerCase().trim();
