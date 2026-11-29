@@ -112,6 +112,9 @@ async function send(times) {
   busy(false);
   const stamp = new Date().toLocaleTimeString();
   if (!out.ok) return show(`Not accepted (${stamp})`, [], out.error);
+  if (out.repeat_of_earlier) {
+    return show(`Counted as a repeat (${stamp})`, [], "The same sender sent the same request in the last ten minutes, so no second brief was produced. Change the request text, or wait ten minutes, to test it again.");
+  }
   if (!out.messages.length) {
     const held = out.outcome.includes("held");
     return show(`No brief (${stamp})`, [], held ? "Held as a sales pitch. Press \"Show today's summary\" to see it listed." : "Nothing was produced.");

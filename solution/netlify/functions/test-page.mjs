@@ -41,6 +41,8 @@ export default async function handler(req) {
       ok: true,
       done: !waiting,
       outcome: records.filter((r) => r.status !== "repeat").map((r) => r.status),
+      // True when everything sent was a repeat of something delivered earlier.
+      repeat_of_earlier: records.every((r) => r.status === "repeat"),
       messages: messages.filter((m) => briefed.includes(m.at)),
     });
   }
