@@ -5,8 +5,8 @@ acceptance results themselves are in results.yaml and are the client's.
 
 ## Automated tests
 
-Run on November 29, 2026 with `npm test` in the `solution` folder: 39 tests,
-39 passed. 27 of them cover CAP-001; the rest cover CAP-002. They can be re-run at any time; the output is not stored.
+Run on November 29, 2026 with `npm test` in the `solution` folder: 42 tests,
+42 passed. 30 of them cover CAP-001; the rest cover CAP-002. They can be re-run at any time; the output is not stored.
 
 The tests cover acceptance scenarios AC-001 to AC-006 and AC-008, with a
 stand-in for the AI model that returns a fixed answer. They show that the

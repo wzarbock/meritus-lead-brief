@@ -16,7 +16,7 @@ checks:
     what: All automated tests pass on the version being released
     outcome: passed
     run_on: 2026-11-29
-    evidence: 39 of 39 tests passed with 'npm test' in the solution folder, on the version deployed to Netlify
+    evidence: 42 of 42 tests passed with 'npm test' in the solution folder, on the version deployed to Netlify
   - id: CK-002
     kind: connection
     capability: CAP-001

@@ -94,3 +94,11 @@ reviews:
   content: a055a457f1d0c7b5338d63d8560bf31f62d4c3a2571a9db375cbbfeb348396ab
   rehearsal: false
   instructed: true
+- change: CH-012
+  person: P-002
+  reviewed_at: '2026-11-29T21:25:30+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my review of CH-012."'
+  content: cc725588ca1283b7d9572faf543700907808af752d4471224c7732c9b86e9341
+  rehearsal: false
+  instructed: true
