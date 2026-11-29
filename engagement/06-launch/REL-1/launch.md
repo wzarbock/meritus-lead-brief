@@ -6,7 +6,7 @@ decided_by: P-001
 decided_on: 2026-11-29
 # Filled in once the release is in use.
 live_on: 2026-11-29     # Bill set both connections to live in Netlify; redeployed at about 4:45 PM ET on his instruction
-operating_owner:     # the client person who owns it day to day
+operating_owner: P-001  # Bill Zarbock, named by him in the session, 2026-11-29
 ---
 
 # Launch: REL-1 Leads sorted and briefed in Slack
