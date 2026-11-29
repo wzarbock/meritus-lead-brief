@@ -16,11 +16,11 @@
 # until a connection check proves the capability against the real system.
 systems:
   - system: "Website contact form"
-    mode:            # live | simulated
-    note: ""
+    mode: simulated
+    note: "Sample submissions on the test page stand in for the form."
   - system: "Slack"
-    mode:            # live | simulated
-    note: ""
+    mode: simulated
+    note: "The test page shows each brief on screen; nothing is posted to Slack."
 results:
   - scenario: AC-001
     # A contact at a company Meritus already works with asks about a new service.

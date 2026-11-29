@@ -23,3 +23,8 @@ changes:
     summary: The test page with sample submissions, a local preview, and the set-up steps for Meritus
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/5526a66
     deviation: ""
+  - id: CH-005
+    tasks: [T-001]
+    summary: Correct the test command so that it counts only real tests; 21, not 22
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/1dcf321
+    deviation: ""
