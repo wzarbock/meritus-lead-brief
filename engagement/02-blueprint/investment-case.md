@@ -12,7 +12,7 @@ currency: USD
 No fee. Meritus is its own client, and the work is done by Meritus people
 with AI agents. The estimates are in effort only:
 
-- REL-1, leads sorted and briefed in Slack: about 4.5 days.
+- REL-1, leads sorted and briefed in Slack: about 5.5 days.
 - REL-2, corrections and the monthly summary: about 2.5 days.
 
 Each release is approved to start separately.
@@ -64,9 +64,10 @@ run under its own process, and the result can be shown to prospects.
 
 ## Assumptions and risks
 
-- The website form can send each submission to a web address. If it cannot,
-  the submissions must be read from the mailbox instead, which needs
-  permission from the Microsoft 365 administrator and adds effort.
+- Leads are read from the Meritus Outlook mailbox, as Bill decided on
+  November 29, 2026. Nothing changes on the website. The Microsoft 365
+  administrator must grant the solution permission to read that one mailbox;
+  without it nothing can go live.
 - Meritus opens a Netlify account, an Anthropic API account and a Slack app.
   Without these nothing can go live.
 - The correction and "replied" buttons need a Slack app, not only a simple

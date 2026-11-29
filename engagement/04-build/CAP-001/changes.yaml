@@ -38,3 +38,8 @@ changes:
     summary: Storage on Netlify is opened afresh on each run; a store kept between runs stopped working after about an hour, so submissions were stored but never sorted
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/ae6c922
     deviation: ""
+  - id: CH-008
+    tasks: [T-010, T-002, T-009]
+    summary: Leads are picked up from the Meritus Outlook mailbox; the address the website form was to send to is removed
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/45e6e69
+    deviation: ""

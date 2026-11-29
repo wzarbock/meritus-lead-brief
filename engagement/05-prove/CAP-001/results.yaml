@@ -15,9 +15,9 @@
 # Testing against a stand-in is allowed, but the release then cannot go live
 # until a connection check proves the capability against the real system.
 systems:
-  - system: "Website contact form"
+  - system: "Meritus Outlook mailbox"
     mode: simulated
-    note: "Sample submissions on the test page stand in for the form."
+    note: "Sample submissions on the test page stand in for lead emails. The real mailbox has not been read."
   - system: "Slack"
     mode: simulated
     note: "The test page shows each brief on screen; nothing is posted to Slack."

@@ -5,8 +5,8 @@ acceptance results themselves are in results.yaml and are the client's.
 
 ## Automated tests
 
-Run on November 29, 2026 with `npm test` in the `solution` folder: 33 tests,
-33 passed. 21 of them cover CAP-001; the rest cover CAP-002. They can be re-run at any time; the output is not stored.
+Run on November 29, 2026 with `npm test` in the `solution` folder: 39 tests,
+39 passed. 27 of them cover CAP-001; the rest cover CAP-002. They can be re-run at any time; the output is not stored.
 
 The tests cover acceptance scenarios AC-001 to AC-006 and AC-008, with a
 stand-in for the AI model that returns a fixed answer. They show that the
@@ -24,9 +24,12 @@ The address is public and has no password; the Free plan did not accept one.
 
 Both connected systems are simulated there:
 
-- **Website contact form:** simulated. Sample submissions and a blank form on
-  the test page stand in for it. The real form has never sent a submission
-  to the solution.
+- **Meritus Outlook mailbox:** simulated. Sample submissions and a blank form
+  on the test page stand in for lead emails. The solution has never read the
+  real mailbox. Reading lead emails was built after the business's testing,
+  when Bill decided on November 29, 2026 that leads should be picked up from
+  the mailbox and not sent by the website form. Automated tests cover it
+  with made-up emails in the real layout.
 - **Slack:** simulated. Each brief is shown on the test page. Nothing has
   been posted to Slack by the solution.
 

@@ -2,11 +2,11 @@
 # type: process | configuration | integration | automation | data
 tasks:
   - id: T-001
-    summary: Set up the solution's project with simulated and live modes for the form and for Slack, and automated tests
+    summary: Set up the solution's project with simulated and live modes for the mailbox and for Slack, and automated tests
     type: configuration
     covers: [AC-001]
   - id: T-002
-    summary: Receive a submission at a secret address, check it is complete enough to use, and store it privately
+    summary: Take a submission, check it is complete enough to use, and store it privately
     type: integration
     covers: [AC-001, AC-006]
     depends_on: [T-001]
@@ -41,7 +41,12 @@ tasks:
     covers: [AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008]
     depends_on: [T-006, T-007]
   - id: T-009
-    summary: Write the set-up steps for Bill - the Netlify account, the Slack app, the AI service key and the website form setting
+    summary: Write the set-up steps for Bill - the Netlify account, the Slack app, the AI service key and the permission to read the mailbox
     type: process
     covers: [AC-001]
     depends_on: [T-001]
+  - id: T-010
+    summary: Read new lead emails from the Meritus Outlook mailbox every minute, take each one once, and pass its fields on to be sorted
+    type: integration
+    covers: [AC-001]
+    depends_on: [T-002]
