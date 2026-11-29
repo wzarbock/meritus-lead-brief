@@ -1,4 +1,4 @@
-// The test page's own endpoints. They exist only while the form connection is
+// The test page's own endpoints. They exist only while the mailbox connection is
 // simulated: once it is live they answer "not found".
 //
 // GET  /api/test/samples             the sample submissions
@@ -20,7 +20,7 @@ import { SAMPLES } from "../../data/sample-submissions.mjs";
 
 export default async function handler(req) {
   const ctx = await context();
-  if (ctx.mode.form !== "simulated") return new Response("Not found", { status: 404 });
+  if (ctx.mode.mail !== "simulated") return new Response("Not found", { status: 404 });
   const url = new URL(req.url);
   const action = url.pathname.split("/").pop();
 

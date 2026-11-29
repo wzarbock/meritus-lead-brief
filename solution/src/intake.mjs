@@ -1,5 +1,5 @@
-// Receive one contact-form submission, check it is complete enough to use,
-// and store it to be sorted.
+// Take one contact-form submission, as read from a lead email or sent from
+// the test page, check it is complete enough to use, and store it to be sorted.
 
 import { randomUUID } from "node:crypto";
 
@@ -35,7 +35,7 @@ export async function receive(raw, { store, mode, now = new Date(), test = null 
   return { ok: true, id };
 }
 
-// The secret carried by the form's address. Compared in constant time.
+// Compare a secret key in constant time.
 export function keyMatches(given, expected) {
   if (!expected || typeof given !== "string" || given.length !== expected.length) return false;
   let diff = 0;

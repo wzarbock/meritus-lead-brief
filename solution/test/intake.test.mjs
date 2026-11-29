@@ -34,8 +34,8 @@ test("the address key must match exactly", () => {
 });
 
 test("connections are simulated unless switched to live", () => {
-  assert.deepEqual(modes({}), { form: "simulated", slack: "simulated" });
-  assert.deepEqual(modes({ FORM_MODE: "live", SLACK_MODE: "live" }), { form: "live", slack: "live" });
+  assert.deepEqual(modes({}), { mail: "simulated", slack: "simulated" });
+  assert.deepEqual(modes({ MAIL_MODE: "live", SLACK_MODE: "live" }), { mail: "live", slack: "live" });
 });
 
 const rec = (id, at, fields) => ({

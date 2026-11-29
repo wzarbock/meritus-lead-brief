@@ -1,5 +1,5 @@
 // POST /api/process
-// Sorts, researches and delivers whatever is waiting. It runs as a background
+// Picks up new lead emails, then sorts, researches and delivers whatever is waiting. It runs as a background
 // function, because research can take longer than an ordinary function is
 // allowed: the caller gets an immediate answer and the work carries on.
 //
@@ -9,9 +9,18 @@
 import { context } from "../../src/context.mjs";
 import { processPending } from "../../src/pipeline.mjs";
 import { keyMatches } from "../../src/intake.mjs";
+import { pickUpMail } from "../../src/mailbox.mjs";
 
 export async function run() {
-  const { store, classify, researcher, post, testPost, label } = await context();
+  const { store, classify, researcher, post, testPost, label, mode, fetchMessages } = await context();
+  // First pick up any new lead emails; a mailbox fault must not stop what is
+  // already waiting from being delivered.
+  try {
+    const taken = await pickUpMail({ store, fetchMessages, mode: mode.mail });
+    if (taken) console.log(`process: ${taken} picked up from the mailbox`);
+  } catch (err) {
+    console.error("process: mailbox:", err.message);
+  }
   return processPending({ store, classify, researcher, post, testPost, mode: label });
 }
 

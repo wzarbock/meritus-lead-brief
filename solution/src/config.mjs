@@ -1,10 +1,10 @@
 // Each connection runs in "simulated" or "live" mode. Simulated is the
-// default, so nothing touches the real form, Slack or stored records until
+// default, so nothing touches the real mailbox, Slack or stored records until
 // Meritus switches a connection to live in Netlify's settings.
 
 export function modes(env = process.env) {
   return {
-    form: env.FORM_MODE === "live" ? "live" : "simulated",
+    mail: env.MAIL_MODE === "live" ? "live" : "simulated",
     slack: env.SLACK_MODE === "live" ? "live" : "simulated",
   };
 }

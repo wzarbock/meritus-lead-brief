@@ -17,7 +17,7 @@ repository. Each one goes straight into Netlify's settings.
    - `PROCESS_KEY`: a long random value you make up. It stops strangers
      from starting the solution's background work.
 4. Deploy. The test page is the site's home page. Both connections are
-   simulated until step 5.
+   simulated until step 6.
 
 To turn company research off at any time, add `RESEARCH` with the value
 `off` and redeploy.
@@ -54,16 +54,33 @@ The model used is `claude-opus-5-5`. To use a cheaper one, set
    NETLIFY_SITE_ID=... NETLIFY_AUTH_TOKEN=... node scripts/load-companies.mjs data/known-companies.json
    ```
 
-## 5. Going live (a Launch decision, not part of Build)
+## 5. Permission to read the Meritus mailbox (needed to go live)
 
-1. In Netlify, add `LEAD_FORM_KEY`: a long random value. This is the secret
-   in the form's address.
-2. In WordPress, edit the contact form so that it also sends each submission
-   to `https://<site>/api/lead?key=<LEAD_FORM_KEY>`. Keep its email
-   notification as it is.
-3. In Netlify, set `FORM_MODE` and `SLACK_MODE` to `live`, and redeploy.
-4. Make sure the deploy is the site's published (production) deploy. Netlify
+The solution reads lead emails from the Meritus Outlook mailbox. Only the
+Microsoft 365 administrator for meritususa.com can grant this. The menu names
+below are from memory and may differ slightly in the admin centre.
+
+1. In the Microsoft Entra admin centre, under App registrations, register a
+   new app named "Meritus Lead Brief".
+2. Under API permissions, add the Microsoft Graph **application** permission
+   `Mail.Read`, and grant admin consent.
+3. Limit the app to the one mailbox that receives the leads. Without this
+   step the app could read every mailbox in Meritus. This is done with an
+   application access policy in Exchange Online; ask for the exact commands
+   when you reach this step.
+4. Under Certificates & secrets, create a client secret.
+5. In Netlify, add:
+   - `MS_TENANT_ID`: the directory (tenant) ID of the app.
+   - `MS_CLIENT_ID`: the application (client) ID.
+   - `MS_CLIENT_SECRET`: the secret from step 4. Mark it as secret.
+   - `LEAD_MAILBOX`: the address of the mailbox that receives the leads.
+
+## 6. Going live (a Launch decision, not part of Build)
+
+1. In Netlify, set `MAIL_MODE` and `SLACK_MODE` to `live`, and redeploy.
+2. Make sure the deploy is the site's published (production) deploy. Netlify
    runs the every-minute and daily jobs only there, not on previews.
 
-To switch it off, remove the address from the form in WordPress. The form's
-emails are untouched throughout.
+Nothing changes on the website. To switch the solution off, set `MAIL_MODE`
+back to `simulated` and redeploy, or remove the app's permission in
+Microsoft 365. The lead emails keep arriving in the mailbox throughout.
