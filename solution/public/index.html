@@ -51,12 +51,14 @@
     <label for="requesta">Request</label>
     <textarea id="requesta"></textarea>
     <label class="check"><input type="checkbox" id="down"> AI service unavailable</label>
+    <label class="check"><input type="checkbox" id="noresearch"> Research unavailable</label>
   </fieldset>
 
   <button id="send">Send</button>
   <button id="send3" class="second">Send three times</button>
   <button id="summary" class="second">Show today's summary</button>
 
+  <p class="note" id="wait"></p>
   <div id="results"></div>
 </main>
 <script>
@@ -72,26 +74,42 @@ function show(title, messages, note) {
   for (const m of messages) {
     const d = document.createElement("div"); d.className = "msg";
     // Shown as plain text; *bold* markers are Slack's and are left visible.
-    d.textContent = m.text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    // Slack links, written <address|label>, are shown as "label: address".
+    d.textContent = m.text.replace(/<(https?:[^|>]+)\|([^>]+)>/g, "$2: $1")
+      .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
     after.after(d); after = d;
   }
 }
 
+const busy = (on) => { for (const b of document.querySelectorAll("button")) b.disabled = on; $("wait").textContent = on ? "Working. Research can take up to two minutes." : ""; };
+
 async function call(path, payload) {
-  for (const b of document.querySelectorAll("button")) b.disabled = true;
   try {
     const res = await fetch(path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload ?? {}) });
     return await res.json();
   } catch (e) {
     return { ok: false, error: "The test page could not reach the solution." };
-  } finally {
-    for (const b of document.querySelectorAll("button")) b.disabled = false;
   }
+}
+
+// The work happens in the background; ask every two seconds until it is done.
+async function waitFor(batch) {
+  for (let i = 0; i < 120; i++) {
+    await new Promise((r) => setTimeout(r, 2000));
+    try {
+      const out = await (await fetch("/api/test/result?batch=" + encodeURIComponent(batch))).json();
+      if (!out.ok || out.done) return out;
+    } catch (e) {}
+  }
+  return { ok: false, error: "No result after four minutes. The solution may have failed; check its log in Netlify." };
 }
 
 async function send(times) {
   const fields = Object.fromEntries(FIELDS.map((f) => [f, $(f).value]));
-  const out = await call("/api/test/send", { fields, times, ai_unavailable: $("down").checked });
+  busy(true);
+  const sent = await call("/api/test/send", { fields, times, ai_unavailable: $("down").checked, research_unavailable: $("noresearch").checked });
+  const out = sent.ok ? await waitFor(sent.batch) : sent;
+  busy(false);
   const stamp = new Date().toLocaleTimeString();
   if (!out.ok) return show(`Not accepted (${stamp})`, [], out.error);
   if (!out.messages.length) {
@@ -104,7 +122,9 @@ async function send(times) {
 $("send").onclick = () => send(1);
 $("send3").onclick = () => send(3);
 $("summary").onclick = async () => {
+  busy(true);
   const out = await call("/api/test/summary");
+  busy(false);
   const stamp = new Date().toLocaleTimeString();
   if (!out.ok) return show(`Summary failed (${stamp})`, [], out.error);
   show(`Daily summary (${stamp})`, out.messages, out.posted ? "" : "No sales pitches are waiting, so nothing would be posted.");
@@ -117,7 +137,7 @@ $("sample").onchange = () => {
 fetch("/api/test/samples").then((r) => r.json()).then((data) => {
   samples = data.samples;
   for (const [key, s] of Object.entries(samples)) $("sample").add(new Option(s.label, key));
-  $("ai").textContent = data.ai_ready ? "" : "The AI service is not set up here, so every submission will arrive marked \"not sorted\".";
+  $("ai").textContent = data.ai_ready ? (data.research_on ? "Company research is real: it searches the live web." : "Company research is switched off.") : "The AI service is not set up here, so every submission will arrive marked \"not sorted\" and none will be researched.";
 }).catch(() => { $("ai").textContent = "The solution could not be reached."; });
 </script>
 </body>

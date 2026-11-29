@@ -1,47 +1,68 @@
 // The test page's own endpoints. They exist only while the form connection is
 // simulated: once it is live they answer "not found".
 //
-// GET  /api/test/samples           the sample submissions
-// POST /api/test/send              { fields, times, ai_unavailable } -> the messages produced
-// POST /api/test/summary           -> the daily summary message, if any
+// GET  /api/test/samples             the sample submissions
+// POST /api/test/send                { fields, times, ai_unavailable, research_unavailable } -> { batch }
+// GET  /api/test/result?batch=...    what that batch has produced so far
+// POST /api/test/summary             -> the daily summary of held test pitches, if any
+//
+// Sending only stores the submission and starts the background function; the
+// page then asks for the result until it is ready. Nothing sent from here
+// reaches the real Slack.
 
+import { randomUUID } from "node:crypto";
 import { context } from "../../src/context.mjs";
 import { receive } from "../../src/intake.mjs";
-import { processPending, postDailySummary } from "../../src/pipeline.mjs";
-import { simulatedSlack, outbox } from "../../src/slack.mjs";
+import { postDailySummary } from "../../src/pipeline.mjs";
+import { outbox } from "../../src/slack.mjs";
+import { kick } from "../../src/kick.mjs";
 import { SAMPLES } from "../../data/sample-submissions.mjs";
-
-const unavailable = async () => {
-  throw new Error("Switched off on the test page.");
-};
 
 export default async function handler(req) {
   const ctx = await context();
   if (ctx.mode.form !== "simulated") return new Response("Not found", { status: 404 });
-  const action = new URL(req.url).pathname.split("/").pop();
-  // The test page never posts to the real Slack, whatever the Slack mode is.
-  const post = simulatedSlack(ctx.store);
-  const before = (await outbox(ctx.store)).length;
+  const url = new URL(req.url);
+  const action = url.pathname.split("/").pop();
 
-  if (req.method === "GET" && action === "samples") return Response.json({ samples: SAMPLES, ai_ready: Boolean(process.env.ANTHROPIC_API_KEY) });
+  if (req.method === "GET" && action === "samples") {
+    return Response.json({ samples: SAMPLES, ai_ready: Boolean(process.env.ANTHROPIC_API_KEY), research_on: process.env.RESEARCH !== "off" });
+  }
+
+  if (req.method === "GET" && action === "result") {
+    const batch = url.searchParams.get("batch") ?? "";
+    const keys = await ctx.store.list("submission/");
+    const records = (await Promise.all(keys.map((k) => ctx.store.get(k)))).filter((r) => r?.test?.batch === batch);
+    if (!records.length) return Response.json({ ok: false, error: "That test was not found." }, { status: 404 });
+    const waiting = records.some((r) => r.status === "pending" || r.status === "working");
+    const since = records.map((r) => r.received_at).sort()[0];
+    const messages = waiting ? [] : (await outbox(ctx.store)).filter((m) => m.at >= since && m.batch === undefined);
+    const briefed = records.filter((r) => r.status === "briefed").map((r) => r.briefed_at);
+    return Response.json({
+      ok: true,
+      done: !waiting,
+      outcome: records.filter((r) => r.status !== "repeat").map((r) => r.status),
+      messages: messages.filter((m) => briefed.includes(m.at)),
+    });
+  }
+
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
 
   if (action === "send") {
-    const { fields = {}, times = 1, ai_unavailable = false } = await req.json();
+    const { fields = {}, times = 1, ai_unavailable = false, research_unavailable = false } = await req.json();
+    const batch = randomUUID();
+    const test = { batch, ai_unavailable: Boolean(ai_unavailable), research_unavailable: Boolean(research_unavailable) };
     const now = Date.now();
     for (let i = 0; i < Math.min(Math.max(times, 1), 5); i++) {
-      const result = await receive(fields, { store: ctx.store, mode: "simulated", now: new Date(now + i * 1000) });
+      const result = await receive(fields, { store: ctx.store, mode: "simulated", now: new Date(now + i), test });
       if (!result.ok) return Response.json({ ok: false, error: result.reason }, { status: 422 });
     }
-    const done = await processPending({
-      store: ctx.store, post, mode: "simulated", settle: false, now: new Date(now + 5000),
-      classify: ai_unavailable ? unavailable : ctx.classify,
-    });
-    const messages = (await outbox(ctx.store)).slice(before);
-    return Response.json({ ok: true, outcome: done.map((r) => r.status), messages });
+    await kick(url.origin);
+    return Response.json({ ok: true, batch });
   }
+
   if (action === "summary") {
-    const result = await postDailySummary({ store: ctx.store, post, mode: "simulated" });
+    const before = (await outbox(ctx.store)).length;
+    const result = await postDailySummary({ store: ctx.store, post: ctx.testPost, mode: "simulated", test: true });
     return Response.json({ ok: true, ...result, messages: (await outbox(ctx.store)).slice(before) });
   }
   return new Response("Not found", { status: 404 });
