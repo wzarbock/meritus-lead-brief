@@ -21,7 +21,9 @@ export function memoryStore() {
 
 export async function blobStore(name = "lead-brief") {
   const { getStore } = await import("@netlify/blobs");
-  const store = getStore(name);
+  // Strong consistency: one function must see at once what another has just
+  // written, for example the test page reading a brief the background job made.
+  const store = getStore({ name, consistency: "strong" });
   return {
     async get(key) {
       return store.get(key, { type: "json" });
@@ -41,7 +43,9 @@ let shared;
 // otherwise (local preview).
 export async function defaultStore() {
   if (!shared) {
-    shared = process.env.NETLIFY || process.env.NETLIFY_BLOBS_CONTEXT ? await blobStore() : memoryStore();
+    // Netlify gives its functions a global "Netlify" object; its absence means
+    // a local run, where memory is enough.
+    shared = typeof globalThis.Netlify !== "undefined" || process.env.NETLIFY_BLOBS_CONTEXT ? await blobStore() : memoryStore();
   }
   return shared;
 }
