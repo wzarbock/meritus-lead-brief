@@ -1,11 +1,11 @@
 ---
 release: REL-1
 # The go / no-go decision is the client sponsor's. Record it before going live.
-decision:            # go | no-go
-decided_by:          # the client sponsor, e.g. P-001
-decided_on:          # e.g. 2027-01-15
+decision: go           # "Go for REL-1", Bill Zarbock in the session, 2026-11-29
+decided_by: P-001
+decided_on: 2026-11-29
 # Filled in once the release is in use.
-live_on:             # e.g. 2027-01-18
+live_on: 2026-11-29     # Bill set both connections to live in Netlify; redeployed at about 4:45 PM ET on his instruction
 operating_owner:     # the client person who owns it day to day
 ---
 
