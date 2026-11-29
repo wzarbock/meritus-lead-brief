@@ -40,3 +40,21 @@ reviews:
   content: f14701f1e50b28714dbbf9340dc70bcbf2dfe08adb7109e13d2b5eb2cb28a58f
   rehearsal: false
   instructed: true
+- change: CH-006
+  person: P-002
+  reviewed_at: '2026-11-29T17:33:46+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my review of CAP-001 CH-006 and CH-007, and of CAP-002 CH-001,
+    CH-002 and CH-003."'
+  content: 0dceeeb15a5ea939c088b37913ce90463e0fdad7d596534d3a61db57d326ac9e
+  rehearsal: false
+  instructed: true
+- change: CH-007
+  person: P-002
+  reviewed_at: '2026-11-29T17:33:46+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my review of CAP-001 CH-006 and CH-007, and of CAP-002 CH-001,
+    CH-002 and CH-003."'
+  content: 3a8925797af0f8b264087e86edb04b785e57892bf419a7a628c5340763cb6c45
+  rehearsal: false
+  instructed: true

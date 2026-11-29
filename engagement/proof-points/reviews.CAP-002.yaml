@@ -1,0 +1,29 @@
+capability: CAP-002
+reviews:
+- change: CH-001
+  person: P-002
+  reviewed_at: '2026-11-29T17:33:46+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my review of CAP-001 CH-006 and CH-007, and of CAP-002 CH-001,
+    CH-002 and CH-003."'
+  content: e3e9b09780cadba88a4c076427c295a770c0f81a1d3627fe6703b11a4b9ff20c
+  rehearsal: false
+  instructed: true
+- change: CH-002
+  person: P-002
+  reviewed_at: '2026-11-29T17:33:46+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my review of CAP-001 CH-006 and CH-007, and of CAP-002 CH-001,
+    CH-002 and CH-003."'
+  content: fcca55412c57cb1cec788235d0d95ffe9667ef4cdb8709967362bd932f9ccef7
+  rehearsal: false
+  instructed: true
+- change: CH-003
+  person: P-002
+  reviewed_at: '2026-11-29T17:33:47+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my review of CAP-001 CH-006 and CH-007, and of CAP-002 CH-001,
+    CH-002 and CH-003."'
+  content: c950a8599a8e0e62faaacda1ca8f1f343d894778aa92cc9d9ee71d9592ae18ed
+  rehearsal: false
+  instructed: true
