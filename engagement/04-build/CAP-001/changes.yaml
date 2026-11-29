@@ -28,3 +28,8 @@ changes:
     summary: Correct the test command so that it counts only real tests; 21, not 22
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/ca5fde0
     deviation: ""
+  - id: CH-006
+    tasks: [T-001, T-002, T-008]
+    summary: Corrections found on the first deploy to Netlify - the folder now deploys on its own, storage is shared between the solution's functions, and the test page says when a submission was counted as a repeat
+    reference: https://github.com/wzarbock/meritus-lead-brief/compare/e250d25...c4ebd85
+    deviation: ""
