@@ -1,0 +1,96 @@
+# Acceptance results for CAP-001. The outcome of each scenario is the
+# client's judgement: record what they saw, in their words. Never set an
+# outcome on their behalf. outcome: pending | passed | failed
+# If a scenario is run again, add a new entry below; the last one counts.
+#
+# If a scenario turns out to be impossible, impractical or too costly to
+# run, the client sponsor may set it aside. Use outcome: set-aside, with
+#   set_aside_because: impossible | impractical | too-costly
+#   instead: what covers the risk the scenario was meant to cover
+#   set_aside_by: the client sponsor
+# It is shown above the signatures on the acceptance document.
+#
+# For each of the client's systems this capability connects to, say whether
+# the business tested against the real one (live) or a stand-in (simulated).
+# Testing against a stand-in is allowed, but the release then cannot go live
+# until a connection check proves the capability against the real system.
+systems:
+  - system: "Website contact form"
+    mode:            # live | simulated
+    note: ""
+  - system: "Slack"
+    mode:            # live | simulated
+    note: ""
+results:
+  - scenario: AC-001
+    # A contact at a company Meritus already works with asks about a new service.
+    # Expected: A brief arrives within 15 minutes. It says the kind is "new service or capability" and the company is an existing customer.
+    # How: On the preview site's test page, choose the sample "customer, new service" and press Send. The brief appears on the page. No set-up needed.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-002
+    # Someone from an organisation Meritus has never dealt with asks about a new service.
+    # Expected: A brief arrives. It says the kind is "new service or capability" and that the company is not known to Meritus.
+    # How: On the test page, choose the sample "new organisation, new service" and press Send.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-003
+    # A contact at an existing customer asks how to do something in the system they already have.
+    # Expected: A brief arrives. It says the kind is "how-to question" and the company is an existing customer.
+    # How: On the test page, choose the sample "customer, how-to question" and press Send.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-004
+    # A company writes in to sell its own services to Meritus.
+    # Expected: No brief arrives. The submission is listed in the daily summary of held pitches, with the sender's name and company.
+    # How: On the test page, choose the sample "sales pitch", press Send, then press "Show today's summary".
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-005
+    # The same submission arrives three times within a minute.
+    # Expected: One brief arrives, and it says the submission was received three times.
+    # How: On the test page, choose any sample and press "Send three times".
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-006
+    # A submission arrives with a name and email address but no request, or with a phone number where the request should be.
+    # Expected: A brief arrives. It says the kind is "unclear" and points out what is missing.
+    # How: On the test page, choose the sample "no request" and press Send.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-007
+    # Bill types a submission of his own, in his own words, about anything he chooses.
+    # Expected: The outcome is one Bill agrees with - a brief with the right kind, or a held pitch.
+    # How: On the test page, fill in the blank form by hand and press Send. Repeat with at least three different requests.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
+  - scenario: AC-008
+    # The AI service is not available when a submission arrives.
+    # Expected: The submission still reaches Bill, as received, marked "not sorted".
+    # How: On the test page, tick "AI service unavailable", choose any sample and press Send.
+    outcome: pending
+    run_by: P-001
+    run_on:
+    observed: ""
+    evidence: ""
