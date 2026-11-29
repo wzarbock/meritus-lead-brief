@@ -33,3 +33,8 @@ changes:
     summary: Corrections found on the first deploy to Netlify - the folder now deploys on its own, storage is shared between the solution's functions, and the test page says when a submission was counted as a repeat
     reference: https://github.com/wzarbock/meritus-lead-brief/compare/e250d25...c4ebd85
     deviation: ""
+  - id: CH-007
+    tasks: [T-002]
+    summary: Storage on Netlify is opened afresh on each run; a store kept between runs stopped working after about an hour, so submissions were stored but never sorted
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/ae6c922
+    deviation: ""
