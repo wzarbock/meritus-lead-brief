@@ -73,9 +73,9 @@ results:
     # How: On the test page, choose the sample "no request" and press Send.
     outcome: pending
     run_by: P-001
-    run_on:
-    observed: ""
-    evidence: ""
+    run_on: 2026-11-29
+    observed: "1:01 PM. Sample 'no request'. Brief: 'unclear', with 'No request was given' and 'The country field holds a phone number' among the checks."
+    evidence: "Bill's copy of the test page results, pasted in the session on November 29, 2026."
   - scenario: AC-007
     # Bill types a submission of his own, in his own words, about anything he chooses.
     # Expected: The outcome is one Bill agrees with - a brief with the right kind, or a held pitch.

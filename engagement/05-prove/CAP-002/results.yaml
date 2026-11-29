@@ -23,12 +23,12 @@ results:
     # Bill enters a company he knows well, and checks the research against what he knows.
     # Expected: Bill judges the summary accurate. Nothing in it is wrong about the company.
     # How: On the test page, fill in the blank form with a company you know well that is not on the list of known companies, and press Send. Repeat with at least three companies, one of them small.
-    # Two of the three companies have been run. The outcome stays pending
+    # Three companies have been run, one of them small. The outcome stays pending
     # until Bill has run the others and says whether the scenario passes.
     outcome: pending
     run_by: P-001
     run_on: 2026-11-29
-    observed: "First company, a family-owned New Jersey construction firm that Bill knows. Bill: 'I agree with the kind, relationship and research accuracy.' and 'The research analysis was very good.' The brief gave five points, each with its source. Second company, 12:45 PM, a regional grocery operator: four points with sources; Bill has not yet said whether they are accurate."
+    observed: "First company, a family-owned New Jersey construction firm that Bill knows. Bill: 'I agree with the kind, relationship and research accuracy.' and 'The research analysis was very good.' The brief gave five points, each with its source. Second company, 12:45 PM, a regional grocery operator: four points with sources; Bill has not yet said whether they are accurate. Third company, 1:07 PM, a small massage therapy practice: five points, all from the company's own website; Bill has not yet said whether they are accurate."
     evidence: "Bill's screenshot of the test page, brief delivered 12:17:39 PM on November 29, 2026, in the session."
   - scenario: AC-003
     # A contact at an existing customer asks about a new service.
@@ -54,27 +54,27 @@ results:
     # How: On the test page, fill in the blank form with a Gmail address, leave Company empty, write a genuine-sounding request and press Send.
     outcome: pending
     run_by: P-001
-    run_on:
-    observed: ""
-    evidence: ""
+    run_on: 2026-11-29
+    observed: "1:03 PM. A Gmail address with no name and no company. Brief: 'Not researched: no company could be identified.'"
+    evidence: "Bill's copy of the test page results, pasted in the session on November 29, 2026."
   - scenario: AC-006
     # The company named does not exist.
     # Expected: The brief says nothing reliable was found. It does not describe a company.
     # How: On the test page, fill in the blank form with an invented company name and an invented email domain, and press Send.
     outcome: pending
     run_by: P-001
-    run_on:
-    observed: ""
-    evidence: ""
+    run_on: 2026-11-29
+    observed: "12:38 PM. The sample school district, whose name several real districts share and whose email domain is not a real website. The research said there was no way to tell which district wrote in, and described none. Bill has not yet said whether this satisfies the scenario; no invented company name has been run."
+    evidence: "Bill's copy of the test page results, pasted in the session on November 29, 2026."
   - scenario: AC-007
     # Research is not available when a lead arrives.
     # Expected: The brief still arrives, sorted as usual, and says research was not available.
     # How: On the test page, tick "Research unavailable", choose the sample "new organisation, new service" and press Send.
     outcome: pending
     run_by: P-001
-    run_on:
-    observed: ""
-    evidence: ""
+    run_on: 2026-11-29
+    observed: "1:02 PM. With 'Research unavailable' ticked. The brief arrived sorted as 'new service or capability' and said 'Research was not available for this lead.'"
+    evidence: "Bill's copy of the test page results, pasted in the session on November 29, 2026."
   - scenario: AC-008
     # A lead arrives from a named person at a real company.
     # Expected: The research is about the company only. The brief says nothing about the person beyond what they wrote in the form.
