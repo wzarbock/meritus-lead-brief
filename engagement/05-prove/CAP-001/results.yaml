@@ -26,7 +26,7 @@ results:
     # A contact at a company Meritus already works with asks about a new service.
     # Expected: A brief arrives within 15 minutes. It says the kind is "new service or capability" and the company is an existing customer.
     # How: On the preview site's test page, choose the sample "customer, new service" and press Send. The brief appears on the page. No set-up needed.
-    outcome: pending
+    outcome: passed   # Bill Zarbock in the session, 2026-11-29: "All scenarios pass for CAP-001 and CAP-002"
     run_by: P-001
     run_on: 2026-11-29
     observed: "12:40 PM. Sample 'customer, new service'. One brief: 'existing customer, new service or capability', matched on email address."
@@ -35,7 +35,7 @@ results:
     # Someone from an organisation Meritus has never dealt with asks about a new service.
     # Expected: A brief arrives. It says the kind is "new service or capability" and that the company is not known to Meritus.
     # How: On the test page, choose the sample "new organisation, new service" and press Send.
-    outcome: pending
+    outcome: passed   # Bill Zarbock in the session, 2026-11-29: "All scenarios pass for CAP-001 and CAP-002"
     run_by: P-001
     run_on: 2026-11-29
     observed: "12:38 PM. Sample 'new organisation, new service'. Brief: 'new service or capability', relationship 'not known to Meritus'."
@@ -44,7 +44,7 @@ results:
     # A contact at an existing customer asks how to do something in the system they already have.
     # Expected: A brief arrives. It says the kind is "how-to question" and the company is an existing customer.
     # How: On the test page, choose the sample "customer, how-to question" and press Send.
-    outcome: pending
+    outcome: passed   # Bill Zarbock in the session, 2026-11-29: "All scenarios pass for CAP-001 and CAP-002"
     run_by: P-001
     run_on: 2026-11-29
     observed: "12:39 PM. Sample 'customer, how-to question'. Brief: 'existing customer, how-to question'."
@@ -53,7 +53,7 @@ results:
     # A company writes in to sell its own services to Meritus.
     # Expected: No brief arrives. The submission is listed in the daily summary of held pitches, with the sender's name and company.
     # How: On the test page, choose the sample "sales pitch", press Send, then press "Show today's summary".
-    outcome: pending
+    outcome: passed   # Bill Zarbock in the session, 2026-11-29: "All scenarios pass for CAP-001 and CAP-002"
     run_by: P-001
     run_on: 2026-11-29
     observed: "12:39 PM. Sample 'sales pitch'. The page said 'No brief. Held as a sales pitch.' At 12:41 PM the summary read '1 sales pitch held today', naming the sender and company."
@@ -62,7 +62,7 @@ results:
     # The same submission arrives three times within a minute.
     # Expected: One brief arrives, and it says the submission was received three times.
     # How: On the test page, choose any sample and press "Send three times".
-    outcome: pending
+    outcome: passed   # Bill Zarbock in the session, 2026-11-29: "All scenarios pass for CAP-001 and CAP-002"
     run_by: P-001
     run_on: 2026-11-29
     observed: "12:40 PM. Sent three times. One brief arrived, saying 'sent 3 times'."
@@ -71,7 +71,7 @@ results:
     # A submission arrives with a name and email address but no request, or with a phone number where the request should be.
     # Expected: A brief arrives. It says the kind is "unclear" and points out what is missing.
     # How: On the test page, choose the sample "no request" and press Send.
-    outcome: pending
+    outcome: passed   # Bill Zarbock in the session, 2026-11-29: "All scenarios pass for CAP-001 and CAP-002"
     run_by: P-001
     run_on: 2026-11-29
     observed: "1:01 PM. Sample 'no request'. Brief: 'unclear', with 'No request was given' and 'The country field holds a phone number' among the checks."
@@ -80,9 +80,7 @@ results:
     # Bill types a submission of his own, in his own words, about anything he chooses.
     # Expected: The outcome is one Bill agrees with - a brief with the right kind, or a held pitch.
     # How: On the test page, fill in the blank form by hand and press Send. Repeat with at least three different requests.
-    # Three requests have been run. The outcome stays pending until Bill says
-    # whether the scenario passes.
-    outcome: pending
+    outcome: passed   # Bill Zarbock in the session, 2026-11-29: "All scenarios pass for CAP-001 and CAP-002"
     run_by: P-001
     run_on: 2026-11-29
     observed: "First request, as a New Jersey construction company asking for help exploring AI. Bill: 'I agree with the kind, relationship and research accuracy.' The brief said new service or capability, not known to Meritus. Second request, 12:45 PM, as a grocery operator asking how AI could benefit his store: brief said new service or capability, not known. Third request, 12:51 PM, a pitch from a marketing firm: held as a sales pitch and listed in the summary."
@@ -91,7 +89,7 @@ results:
     # The AI service is not available when a submission arrives.
     # Expected: The submission still reaches Bill, as received, marked "not sorted".
     # How: On the test page, tick "AI service unavailable", choose any sample and press Send.
-    outcome: pending
+    outcome: passed   # Bill Zarbock in the session, 2026-11-29: "All scenarios pass for CAP-001 and CAP-002"
     run_by: P-001
     run_on: 2026-11-29
     observed: "12:41 PM. With 'AI service unavailable' ticked. The brief arrived headed 'not sorted', with the request shown as received and the relationship 'existing customer'."
