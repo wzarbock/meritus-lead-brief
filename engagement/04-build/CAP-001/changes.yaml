@@ -58,3 +58,8 @@ changes:
     summary: The solution asks Microsoft 365 only for emails with the lead subject, so no other email in the mailbox is requested or received
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/20b8ee3
     deviation: ""
+  - id: CH-012
+    tasks: [T-004]
+    summary: A protected way for Meritus to load the list of known companies into storage and read it back, so the list can be put in place before go-live and kept up to date
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/8151579
+    deviation: ""
