@@ -2,9 +2,19 @@
 # One entry per reviewed unit of work in the solution repository. Each entry
 # names the approved tasks it delivers. Reviews are recorded separately, by
 # people, with 'meritus review'; editing an entry after review voids the review.
-changes: []
-#  - id: CH-001
-#    tasks: [T-001]
-#    summary: Upload form that stores the delivery note
-#    reference: https://github.com/OWNER/SOLUTION/pull/1
-#    deviation: ""      # how this departs from the approved design, if it does
+changes:
+  - id: CH-001
+    tasks: [T-001, T-002]
+    summary: Decide which leads are researched; research the company with the AI model's web search, keeping only points that have a source
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/bfb9a96
+    deviation: ""
+  - id: CH-002
+    tasks: [T-003, T-004]
+    summary: Research section in the brief, the brief still delivered when research fails, and the switch that turns research off
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/8f983b2
+    deviation: "Sorting and delivery now run in a background job, started every minute. Netlify allows a scheduled job only 30 seconds, and research can take longer. The design did not say how the work would be run. This changes how CAP-001 is run as well, though not what it does."
+  - id: CH-003
+    tasks: [T-005]
+    summary: The test page shows the research, has a "Research unavailable" tick-box, and waits for the background work
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/6ce34d9
+    deviation: "The test page no longer shows the brief the moment Send is pressed. It sends, then checks every two seconds until the brief is ready. This follows from the background job in CH-002."
