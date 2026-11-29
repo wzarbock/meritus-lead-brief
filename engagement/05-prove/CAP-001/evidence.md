@@ -37,7 +37,25 @@ Acceptance here proves that the capability sorts and briefs correctly. It
 does not prove either connection. Both must be checked against the real
 systems before the release goes live.
 
+## Connections checked for real
+
+These checks were made on November 29, 2026, with the solution still in
+simulated mode. They prove each connection, not live running.
+
+- **Slack:** the Meritus Lead Brief app posted a marked test message, and
+  Bill confirmed that it arrived in the app's conversation with him.
+- **Meritus Outlook mailbox:** the solution signed in to Microsoft 365 and
+  asked for emails with the lead subject from the last seven days. Seven
+  came back; all seven were from the website's address and all seven could
+  be read. The check stored nothing and changed nothing.
+- **Permission:** Microsoft's own test showed the app in scope for Bill's
+  mailbox and out of scope for a colleague's.
+
 ## Known limitations
+
+- The sign-in the solution uses for the mailbox expires on May 28, 2027.
+  From that date it will stop picking up leads until a new secret is created
+  in Microsoft 365 and put in Netlify. Nothing warns of this today.
 
 - Netlify's private storage and background job have run for real, on
   November 29, 2026: two sample submissions went through the deployed test
