@@ -80,11 +80,13 @@ results:
     # Bill types a submission of his own, in his own words, about anything he chooses.
     # Expected: The outcome is one Bill agrees with - a brief with the right kind, or a held pitch.
     # How: On the test page, fill in the blank form by hand and press Send. Repeat with at least three different requests.
+    # One of the three requests has been run. The outcome stays pending until
+    # Bill has run the others and says whether the scenario passes.
     outcome: pending
     run_by: P-001
-    run_on:
-    observed: ""
-    evidence: ""
+    run_on: 2026-11-29
+    observed: "First request, as a New Jersey construction company asking for help exploring AI. Bill: 'I agree with the kind, relationship and research accuracy.' The brief said new service or capability, not known to Meritus."
+    evidence: "Bill's screenshot of the test page, brief delivered 12:17:39 PM on November 29, 2026, in the session."
   - scenario: AC-008
     # The AI service is not available when a submission arrives.
     # Expected: The submission still reaches Bill, as received, marked "not sorted".
