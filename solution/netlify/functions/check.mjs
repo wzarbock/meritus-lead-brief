@@ -32,7 +32,9 @@ export default async function handler(req) {
         return f.name || f.email;
       });
       // Counts only: no names, addresses or text leave the mailbox through this check.
-      return Response.json({ ok: true, emails_seen: messages.length, lead_emails: leads.length, readable: readable.length, newest: leads.at(-1)?.receivedDateTime ?? null });
+      // "returned" counts what Microsoft 365 sent back for the lead subject;
+      // "lead_emails" counts those that also came from the website's address.
+      return Response.json({ ok: true, returned: messages.length, lead_emails: leads.length, readable: readable.length, newest: leads.at(-1)?.receivedDateTime ?? null });
     }
     return new Response("Not found", { status: 404 });
   } catch (err) {

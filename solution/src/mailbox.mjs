@@ -1,8 +1,8 @@
 // Pick up lead emails from the Meritus Outlook mailbox.
 //
 // The website emails every contact-form submission to the mailbox with a
-// fixed subject and a table of fields. This reads those emails, and only
-// those, through Microsoft Graph, and hands each one on to be sorted.
+// fixed subject and a table of fields. This asks Microsoft Graph for emails
+// with that subject, and only those, and hands each one on to be sorted.
 //
 // Live: the mailbox named in LEAD_MAILBOX, read with an app registered in
 // Meritus's Microsoft 365. Simulated: made-up emails in the same layout.
@@ -100,8 +100,12 @@ export function graphMailbox(env = process.env, fetchFn = fetch) {
   }
   return async (since) => {
     const access = await token(env, fetchFn);
+    // Microsoft 365 is asked only for emails with the lead subject, so no
+    // other email in the mailbox is ever sent to the solution. The permission
+    // itself covers the whole mailbox; this limits what is asked for.
+    const subject = LEAD_SUBJECT.replace(/'/g, "''");
     const query = new URLSearchParams({
-      $filter: `receivedDateTime ge ${since.toISOString()}`,
+      $filter: `receivedDateTime ge ${since.toISOString()} and subject eq '${subject}'`,
       $orderby: "receivedDateTime",
       $top: "50",
       $select: "id,internetMessageId,subject,from,receivedDateTime,body",

@@ -55,6 +55,7 @@ test("the live mailbox signs in, asks for recent mail in the one mailbox, and re
   assert.equal(messages.length, 1);
   assert.match(calls[1][0], /\/users\/leads%40meritus\.example\/messages\?/);
   assert.match(decodeURIComponent(calls[1][0]).replace(/\+/g, " "), /receivedDateTime ge 2026-01-05T00:00:00\.000Z/);
+  assert.match(decodeURIComponent(calls[1][0]).replace(/\+/g, " "), /and subject eq 'Contact Form Lead from Meritus USA'/);
   assert.equal(calls[1][1].headers.authorization, "Bearer tok");
 
   const refused = async (url) =>
