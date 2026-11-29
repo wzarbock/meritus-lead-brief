@@ -79,6 +79,6 @@ results:
     # How: On the test page, fill in the blank form with a real company and the name of a well-known person there, and press Send. Read the research section.
     outcome: passed   # Bill Zarbock in the session, 2026-11-29: "All scenarios pass for CAP-001 and CAP-002"
     run_by: P-001
-    run_on:
-    observed: ""
-    evidence: ""
+    run_on: 2026-11-29
+    observed: "12:45 PM. A lead Bill entered by hand from a named person at a regional grocery operator. The research described the company. It named the owning family as a member of the Wakefern cooperative since 1954, and said nothing else about the sender beyond what he wrote in the form. The agent pointed this out to Bill before he gave his verdict."
+    evidence: "Bill's copy of the test page results, pasted in the session on November 29, 2026."
