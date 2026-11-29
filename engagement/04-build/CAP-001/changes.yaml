@@ -48,3 +48,8 @@ changes:
     summary: Connection checks for Launch - one posts a marked test message through the Slack app, the other signs in to the mailbox and counts recent lead emails without storing anything
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/37d643a
     deviation: ""
+  - id: CH-010
+    tasks: [T-009]
+    summary: Set-up steps for the mailbox permission corrected to Microsoft's current method, which limits the app to one mailbox from the start
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/734753d
+    deviation: ""
