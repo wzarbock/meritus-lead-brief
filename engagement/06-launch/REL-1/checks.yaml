@@ -36,7 +36,9 @@ checks:
   - id: CK-004
     kind: migration
     what: The real list of known companies is in the solution's storage, complete, and the made-up companies from testing are gone
-    outcome: pending
+    outcome: passed
+    run_on: 2026-11-29
+    evidence: Before loading, storage held the three made-up companies from testing. After loading, it was read back and held one entry, the one active customer Bill named in the session, matched on its email domain. The customer's name is kept out of this repository.
   - id: CK-005
     kind: smoke
     what: Bill sends an enquiry through the real contact form on the website, and the brief reaches him in Slack within 15 minutes, correctly sorted

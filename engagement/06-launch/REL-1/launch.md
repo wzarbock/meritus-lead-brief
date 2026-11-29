@@ -34,9 +34,10 @@ measures cannot be read from the solution.
 Before the switch:
 
 1. **Load the real list of known companies** into the solution's storage.
-   Today it holds made-up companies from testing; if they are left in place,
-   a real customer would be reported as "not known". Bill confirms the list;
-   Meritus loads it and checks it arrived complete (check CK-004).
+   Done on November 29, 2026 (check CK-004). Bill named one active customer.
+   It is matched on its email domain, so anyone writing from that domain,
+   in any company of that group, is reported as an existing customer. Every
+   other company is reported as "not known" and researched.
 2. **Set a monthly spend limit** on the AI service key, if not already set.
    Bill.
 3. **Sponsor's go / no-go decision.** Bill, on the check results.
