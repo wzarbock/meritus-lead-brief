@@ -1,0 +1,25 @@
+gate: live-and-owned
+capability: REL-1
+approvals:
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-11-30T00:13:55+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Live and Owned for REL-1, reference BC995D94,
+    as sponsor and lead.."'
+  artifacts:
+    06-launch/REL-1/launch.md: 03a47de3cf71fafe4c10e8cae36c9f4c21b909a869e0db9bb57d9533fe56ba21
+    06-launch/REL-1/checks.yaml: 2cd07e5be5708bf6b113076c602ae061b66263fc67a56408ca8d185f2cca4a50
+  rehearsal: false
+  instructed: true
+- person: P-002
+  role: meritus-lead
+  decided_at: '2026-11-30T00:13:55+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Live and Owned for REL-1, reference BC995D94,
+    as sponsor and lead.."'
+  artifacts:
+    06-launch/REL-1/launch.md: 03a47de3cf71fafe4c10e8cae36c9f4c21b909a869e0db9bb57d9533fe56ba21
+    06-launch/REL-1/checks.yaml: 2cd07e5be5708bf6b113076c602ae061b66263fc67a56408ca8d185f2cca4a50
+  rehearsal: false
+  instructed: true
