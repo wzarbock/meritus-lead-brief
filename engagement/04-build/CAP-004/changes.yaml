@@ -2,9 +2,24 @@
 # One entry per reviewed unit of work in the solution repository. Each entry
 # names the approved tasks it delivers. Reviews are recorded separately, by
 # people, with 'meritus review'; editing an entry after review voids the review.
-changes: []
-#  - id: CH-001
-#    tasks: [T-001]
-#    summary: Upload form that stores the delivery note
-#    reference: https://github.com/OWNER/SOLUTION/pull/1
-#    deviation: ""      # how this departs from the approved design, if it does
+changes:
+  - id: CH-001
+    tasks: [T-001, T-003]
+    summary: A Creatio connection with simulated and live modes; the fixed rule that every briefed submission with a name or an email address is added; the decision and its reason recorded with each submission; the test page shows the lead that would be added
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/ab49da3
+    deviation: "While briefs are live and the Creatio connection is still simulated, real briefs carry no Creatio line at all, so a real brief never reports a lead that only the stand-in received. The design did not cover this in-between state."
+  - id: CH-002
+    tasks: [T-004, T-005]
+    summary: Add the lead in the same step as the brief, once only; no second lead for the same email address within 30 days; the brief says what happened
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/ab49da3
+    deviation: "Three departures. (1) The brief waits up to 10 seconds for Creatio's answer so that it can say what happened; the design said neither waits for the other. (2) The country is always written in the lead's notes, not in Creatio's Country field. (3) The brief links to the lead only if the address of a lead's page is set in Netlify; that address is not yet known for Meritus's Creatio. The check for an earlier lead uses the solution's own record of what it added, so the sign-in needs permission to add leads only, not to read them."
+  - id: CH-003
+    tasks: [T-006]
+    summary: Keep trying for 24 hours when Creatio cannot be reached, then tell Bill in Slack that the lead was added or needs adding by hand
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/ab49da3
+    deviation: ""
+  - id: CH-004
+    tasks: [T-007]
+    summary: A connection check that adds one marked test lead to the real Creatio, and the set-up steps for the Creatio sign-in
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/ab49da3
+    deviation: "The set-up steps for limiting the sign-in's permissions are not complete. Creatio's instructions say to limit them but do not give the steps; they are to be worked through with Bill on screen."
