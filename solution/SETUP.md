@@ -133,7 +133,7 @@ read on December 3, 2026.
    `https://meritususacrm.creatio.com`.
 8. A new technical user has no permissions and belongs to no role, and
    Creatio gives a technical user privileges only through roles it is
-   directly in. Worked through with Bill on December 4, 2026:
+   directly in. Worked through with Bill on December 3, 2026:
    1. System Designer, Functional roles: select "All employees", click
       New, name the role "Meritus Lead Brief integration", save.
    2. System Designer, Technical users, "Meritus Lead Brief", ROLES tab:
