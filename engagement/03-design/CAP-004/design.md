@@ -3,7 +3,7 @@ capability: CAP-004
 # Must match capabilities.yaml. To change the tier, change it there; that
 # reopens Roadmap Approved, because it changes what the client signed.
 risk_tier: 3
-risk_tier_confirmed_by:        # a Meritus person, e.g. P-002
+risk_tier_confirmed_by: P-002   # "Tier 3 confirmed.", Bill Zarbock in the session, 2026-12-04
 
 controls:
   human_checkpoint: "No person reviews a lead before it is added; that is what makes this tier 3. Bill sees every addition straight afterwards: the brief in Slack says the lead was added and links to it, and he removes any lead he disagrees with. Before the capability goes live, Bill reviews the rule that decides which submissions are added."

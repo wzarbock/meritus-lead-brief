@@ -60,3 +60,18 @@ approvals:
     sources/register.yaml: cf2c209feda48e3acc5ae448dbabb7ad3f8a1545f7fbdda0d6794eed8961fee9
   rehearsal: false
   instructed: true
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-12-03T17:38:42+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Problem Defined, reference 479DD2F0, and of Roadmap
+    Approved, reference B23E74BA."'
+  artifacts:
+    01-discover/problem-inventory.yaml: 2d038ff2590e1a5e18d0cf294e6d48d39c70c518037880a4c2bdf7081d6635e4
+    01-discover/problem-statement.md: 367d81a0efd09237e34ea536dbb70448634f1ec2311a470d76d4482c2d4180d9
+    01-discover/process-trace.yaml: 2a889f676260b0788e2031315cd9f0cb9670fa46fea67bcb6fe2c3aef6201e4a
+    01-discover/current-state-map.md: 2804e8d1ba8f8b69b516ba921c0190883aefe48db04a356792c1e189f1fbb812
+    01-discover/success-measures.yaml: 9a4ddd0fcfec2844d94c125684e6f09fa3c5c86a96237d0fa38e516691a351bd
+    sources/register.yaml: cf2c209feda48e3acc5ae448dbabb7ad3f8a1545f7fbdda0d6794eed8961fee9
+  rehearsal: false
+  instructed: true

@@ -72,3 +72,15 @@ approvals:
     02-blueprint/investment-case.md: 81f721e027c33a555dd1ba48fd2949470c98e806d66ce60eb7877644e729357a
   rehearsal: false
   instructed: true
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-12-03T17:38:42+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Problem Defined, reference 479DD2F0, and of Roadmap
+    Approved, reference B23E74BA."'
+  artifacts:
+    02-blueprint/capabilities.yaml: f5850430b311c9477ab3cb55c6cc48ab40b23c7f54c48012c1fb03c2adc134b5
+    02-blueprint/roadmap.yaml: 304207fd6c4fcb9afc65aa416f94079fecdaed180494e894777c06031af37306
+    02-blueprint/investment-case.md: d624f8eeca47ab843ac8acb74b1ee441d7953463a8bb386056f92a7d11760706
+  rehearsal: false
+  instructed: true
