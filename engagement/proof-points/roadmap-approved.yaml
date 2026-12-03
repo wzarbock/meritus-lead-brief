@@ -48,3 +48,27 @@ approvals:
     02-blueprint/investment-case.md: 59b3fc0b0d14a7fca125655b2a1bece38dac0f6f753c0b2351693aa0cb605bf7
   rehearsal: false
   instructed: true
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-12-03T15:52:33+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Problem Defined, reference FAF52DF7, and of Roadmap
+    Approved, reference 6F9D202E, as sponsor and lead."'
+  artifacts:
+    02-blueprint/capabilities.yaml: badfa007638fcce8cf8990e40359f752d0d624e81fdcefa243e588c35459d698
+    02-blueprint/roadmap.yaml: 7efb9b3b94a3d35451f5c3d9db65de7d382e8d9092ab8295999e26c87012d67e
+    02-blueprint/investment-case.md: 81f721e027c33a555dd1ba48fd2949470c98e806d66ce60eb7877644e729357a
+  rehearsal: false
+  instructed: true
+- person: P-002
+  role: meritus-lead
+  decided_at: '2026-12-03T15:52:34+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Problem Defined, reference FAF52DF7, and of Roadmap
+    Approved, reference 6F9D202E, as sponsor and lead."'
+  artifacts:
+    02-blueprint/capabilities.yaml: badfa007638fcce8cf8990e40359f752d0d624e81fdcefa243e588c35459d698
+    02-blueprint/roadmap.yaml: 7efb9b3b94a3d35451f5c3d9db65de7d382e8d9092ab8295999e26c87012d67e
+    02-blueprint/investment-case.md: 81f721e027c33a555dd1ba48fd2949470c98e806d66ce60eb7877644e729357a
+  rehearsal: false
+  instructed: true

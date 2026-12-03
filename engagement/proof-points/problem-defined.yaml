@@ -30,3 +30,33 @@ approvals:
     sources/register.yaml: cf2c209feda48e3acc5ae448dbabb7ad3f8a1545f7fbdda0d6794eed8961fee9
   rehearsal: false
   instructed: true
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-12-03T15:52:33+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Problem Defined, reference FAF52DF7, and of Roadmap
+    Approved, reference 6F9D202E, as sponsor and lead."'
+  artifacts:
+    01-discover/problem-inventory.yaml: 17e38cf1e4d451f410e3257d9d9490ce99382373a9ac12511f03a1d9b99e26b2
+    01-discover/problem-statement.md: ddef47c4b3328c44c15816a4ba06ba558b354f7dd87898cf98c512826ff947a0
+    01-discover/process-trace.yaml: 2a889f676260b0788e2031315cd9f0cb9670fa46fea67bcb6fe2c3aef6201e4a
+    01-discover/current-state-map.md: 2804e8d1ba8f8b69b516ba921c0190883aefe48db04a356792c1e189f1fbb812
+    01-discover/success-measures.yaml: a1e151cbedb45b492e1bfa4dca092097357540c87979777ab350e62c13137e61
+    sources/register.yaml: cf2c209feda48e3acc5ae448dbabb7ad3f8a1545f7fbdda0d6794eed8961fee9
+  rehearsal: false
+  instructed: true
+- person: P-002
+  role: meritus-lead
+  decided_at: '2026-12-03T15:52:33+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Problem Defined, reference FAF52DF7, and of Roadmap
+    Approved, reference 6F9D202E, as sponsor and lead."'
+  artifacts:
+    01-discover/problem-inventory.yaml: 17e38cf1e4d451f410e3257d9d9490ce99382373a9ac12511f03a1d9b99e26b2
+    01-discover/problem-statement.md: ddef47c4b3328c44c15816a4ba06ba558b354f7dd87898cf98c512826ff947a0
+    01-discover/process-trace.yaml: 2a889f676260b0788e2031315cd9f0cb9670fa46fea67bcb6fe2c3aef6201e4a
+    01-discover/current-state-map.md: 2804e8d1ba8f8b69b516ba921c0190883aefe48db04a356792c1e189f1fbb812
+    01-discover/success-measures.yaml: a1e151cbedb45b492e1bfa4dca092097357540c87979777ab350e62c13137e61
+    sources/register.yaml: cf2c209feda48e3acc5ae448dbabb7ad3f8a1545f7fbdda0d6794eed8961fee9
+  rehearsal: false
+  instructed: true
