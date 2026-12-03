@@ -68,7 +68,11 @@ run under its own process, and the result can be shown to prospects.
 - **Ready-made product:** an automation service could post each submission
   to Slack, but with weak sorting, no check against Meritus's own list of
   companies, and a monthly fee.
-- **Build (chosen):** the only option that addresses all four measures.
+- **Build (chosen):** the only option that addresses all four measures set
+  at the time: briefed within 15 minutes, pitches reaching Bill one at a
+  time, agreement with the sorting, and time to first reply. The fifth
+  measure, leads in Creatio within one working day, was added on December
+  3, 2026 and is covered below.
 
 For adding leads to Creatio, considered on December 3, 2026:
 
@@ -81,7 +85,9 @@ For adding leads to Creatio, considered on December 3, 2026:
 - **Add on Bill's click:** a link in the brief, with Bill deciding each
   time. This would be risk level 2 and about 2 days less work. Offered and
   not chosen.
-- **Add automatically (chosen):** by Bill's decision.
+- **Add automatically (chosen):** by Bill's decision. On December 4, 2026
+  Bill widened it from new-service requests to every submission that is
+  not a sales pitch, sent to Slack and Creatio in the same step.
 
 ## Assumptions and risks
 
@@ -104,8 +110,9 @@ For adding leads to Creatio, considered on December 3, 2026:
 - Adding leads automatically is the highest risk level under the process.
   It needs a second Meritus reviewer on every change, a security review,
   written limits on the AI, a record of every lead added, and the sponsor's
-  sign-off on those safeguards. The second reviewer is Nancy Zarbock, who
-  does not yet have the access she needs.
+  sign-off on those safeguards. On December 4, 2026 Bill, as sponsor,
+  waived the second reviewer for this internal trial; the waiver is
+  recorded in the design. The other safeguards stand.
 - Meritus's Creatio can accept leads from outside through a sign-in made for
   the solution. Creatio's documentation says so; it has not been tried on
   Meritus's instance.
@@ -114,5 +121,4 @@ For adding leads to Creatio, considered on December 3, 2026:
 - No extra Creatio licence is needed for the solution's sign-in. Not
   confirmed.
 - The January 15, 2027 date allows for the year-end break and for the extra
-  safeguards. It depends on Nancy's access and on the Creatio sign-in being
-  set up.
+  safeguards. It depends on the Creatio sign-in being set up.

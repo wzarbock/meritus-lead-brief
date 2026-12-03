@@ -15,7 +15,7 @@ scenarios:
     how: On the test page, choose the sample "customer, new service" and press Send.
   - id: AC-003
     scenario: A contact at an existing customer asks how to do something in the system they already have.
-    expected: The brief arrives and says "Not added to Creatio", with the reason. No lead is shown.
+    expected: The brief arrives and says the lead was added. The lead's notes say the kind is "how-to question" and the company is an existing customer.
     run_by: P-001
     how: On the test page, choose the sample "customer, how-to question" and press Send.
   - id: AC-004
@@ -25,19 +25,19 @@ scenarios:
     how: On the test page, choose the sample "sales pitch", press Send, then press "Show today's summary".
   - id: AC-005
     scenario: A submission arrives with no request, so it is sorted as unclear.
-    expected: The brief arrives and says "Not added to Creatio". No lead is shown.
+    expected: The brief arrives and says the lead was added. The lead's notes say the kind is "unclear".
     run_by: P-001
     how: On the test page, choose the sample "no request" and press Send.
   - id: AC-006
-    scenario: The same new-service submission arrives three times within a minute, and the same person writes again the next day.
+    scenario: The same submission arrives three times within a minute, and the same person writes again the next day.
     expected: One lead is added, not three. The next day's brief says the person is already in Creatio and links to the existing lead; no second lead is added.
     run_by: P-001
-    how: On the test page, choose a new-service sample and press "Send three times". Then press "Send again as a later day".
+    how: On the test page, choose any sample except the sales pitch and press "Send three times". Then press "Send again as a later day".
   - id: AC-007
-    scenario: Creatio cannot be reached when a new-service submission arrives.
+    scenario: Creatio cannot be reached when a submission arrives.
     expected: The brief arrives on time and says the lead could not be added yet. When Creatio is reachable again, the lead is added once and Bill is told in Slack.
     run_by: P-001
-    how: On the test page, tick "Creatio unavailable", send a new-service sample, then untick it and press "Run the check now".
+    how: On the test page, tick "Creatio unavailable", send any sample except the sales pitch, then untick it and press "Run the check now".
   - id: AC-008
     scenario: A marked test lead is added to Meritus's real Creatio.
     expected: The lead appears in Creatio with every field in the right place and marked as added by Meritus Lead Brief. The solution's sign-in cannot delete it; Bill deletes it himself.

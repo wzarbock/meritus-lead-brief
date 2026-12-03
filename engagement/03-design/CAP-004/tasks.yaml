@@ -16,12 +16,12 @@ tasks:
     covers: [AC-001, AC-002, AC-003, AC-004, AC-005]
     depends_on: [T-001]
   - id: T-004
-    summary: Add the lead to Creatio after the brief is sent, once only, checking first for a lead already added for the same email address
+    summary: Add the lead to Creatio in the same step as the brief, once only, checking first for a lead already added for the same email address
     type: integration
     covers: [AC-001, AC-002, AC-006, AC-008]
     depends_on: [T-002, T-003]
   - id: T-005
-    summary: Say in the brief whether the lead was added, with a link, or why it was not
+    summary: Say in the brief that the lead was added, with a link, or that it could not be added yet
     type: integration
     covers: [AC-001, AC-003, AC-005, AC-006]
     depends_on: [T-004]

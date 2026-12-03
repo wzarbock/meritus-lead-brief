@@ -68,6 +68,6 @@ measures:
     baseline: {value: "not known", as_of: 2026-12-03, source: "Bill adds website leads to Creatio by hand (his account, December 3, 2026). How many were added, and how soon, has not been counted. A count of website leads in Creatio against the lead emails would establish it."}
     target: {value: 100, by: 2027-02-28}
     owner: P-001
-    method: Of the submissions in a month that were sorted as a new service or capability, the share present in Creatio as a lead within one working day of arriving.
+    method: Of the submissions in a month that were not sales pitches, the share present in Creatio as a lead within one working day of arriving.
     remeasure: Read each month by Bill from the solution's monthly summary.
     needs_recording: Whether and when each valid lead was added to Creatio.

@@ -86,17 +86,17 @@ capabilities:
   - id: CAP-004
     name: Add valid leads to Creatio
     description: >-
-      When a submission is sorted as a new service or capability and its
-      brief is sent to Slack, also add it to Meritus's Creatio as a lead,
-      without waiting for Bill.
+      When a submission is not a sales pitch, send its brief to Slack and
+      add it to Meritus's Creatio as a lead in the same step, without
+      waiting for Bill.
     kind: improvement
     measures: [SM-005]
     effect: A valid lead is in Creatio at the moment it is briefed, so the share recorded within one working day rises to all of them, with no keying by Bill.
     depends_on: [CAP-001]
     mix:
-      process: Bill stops adding website leads to Creatio by hand. He removes any lead the solution added wrongly.
+      process: Bill stops adding website leads to Creatio by hand. He removes any record he does not want kept as a lead.
       technology: The solution adds a lead record to Meritus's Creatio.
-      ai: The AI's sorting decides which submissions become leads. No person reviews each one before it is added.
+      ai: The AI's sorting decides which submissions are sales pitches. Everything else becomes a lead. No person reviews each one before it is added.
     risk_tier: 3
     risk_rationale: AI acts without a person reviewing each action, and what it does is write to the system where Meritus keeps its customers and leads.
     risk_tier_set_by: P-002

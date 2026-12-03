@@ -72,10 +72,12 @@ it in.
   contain the sender's name, email address and phone number.
 - Bill is both the sponsor and the Meritus lead, so no second person checks
   his approval.
-- Added December 3, 2026: a "valid" lead for Creatio is one sorted as a new
-  service or capability. How-to questions, unclear submissions and sales
-  pitches are not added.
+- A "valid" lead for Creatio is any submission that is not a sales pitch:
+  a new service or capability, a how-to question, or an unclear one. Every
+  submission that gets a brief is added. Bill widened this on December 4,
+  2026; on December 3 it was new service or capability only. Creatio will
+  therefore hold some records that are not real leads.
 - Valid leads are added to Creatio automatically, by Bill's decision of
-  December 3, 2026, without Bill reviewing each one first. A submission that
-  is wrongly sorted as valid becomes a lead in Creatio until someone removes
-  it.
+  December 3, 2026, without Bill reviewing each one first. A sales pitch
+  that is wrongly sorted as something else becomes a lead in Creatio until
+  someone removes it.
