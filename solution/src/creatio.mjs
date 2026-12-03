@@ -96,9 +96,11 @@ export async function simulatedLeads(store) {
 
 // --- Live -------------------------------------------------------------------
 
-// The form's fields mapped to the lead record's columns. These are Creatio's
-// standard names; they are confirmed against Meritus's own Creatio before go-live.
-export const COLUMNS = { contact: "Contact", account: "Account", email: "Email", phone: "MobilePhone", notes: "Commentary" };
+// The form's fields mapped to the lead record's columns. Each name was read
+// from Meritus's own Creatio on December 4, 2026 and found there as a text
+// column. CountryStr is the lead's country as text; the Country lookup is not
+// used, so the solution needs no permission to read Creatio's country list.
+export const COLUMNS = { contact: "Contact", account: "Account", email: "Email", phone: "MobilePhone", country: "CountryStr", notes: "Commentary" };
 
 export function liveCreatio(env = process.env, fetchFn = fetch) {
   const base = (env.CREATIO_URL ?? "").replace(/\/+$/, "");

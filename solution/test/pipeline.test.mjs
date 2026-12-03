@@ -272,7 +272,7 @@ test("live Creatio signs in with client credentials and adds one lead; it never 
   };
   const env = { CREATIO_URL: "https://crm.example/", CREATIO_IDENTITY_URL: "https://crm-is.example", CREATIO_CLIENT_ID: "id", CREATIO_CLIENT_SECRET: "s", CREATIO_LEAD_LINK: "https://crm.example/lead/{id}" };
   const creatio = liveCreatio(env, fetchFn);
-  const made = await creatio.add({ contact: "A", account: "", email: "a@b.example", phone: "", notes: "n" });
+  const made = await creatio.add({ contact: "A", account: "", email: "a@b.example", phone: "", country: "United States", notes: "n" });
   await creatio.add({ contact: "B", email: "b@b.example", notes: "n" });
   assert.deepEqual(made, { id: "abc-123", link: "https://crm.example/lead/abc-123" });
   assert.equal(calls.filter((c) => c.url.endsWith("/connect/token")).length, 1);
@@ -280,6 +280,6 @@ test("live Creatio signs in with client credentials and adds one lead; it never 
   assert.equal(adds.length, 2);
   assert.ok(calls.every((c) => c.init.method === "POST"));
   assert.equal(adds[0].init.headers.authorization, "Bearer tok");
-  assert.deepEqual(JSON.parse(adds[0].init.body), { Contact: "A", Email: "a@b.example", Commentary: "n" });
+  assert.deepEqual(JSON.parse(adds[0].init.body), { Contact: "A", Email: "a@b.example", CountryStr: "United States", Commentary: "n" });
   assert.throws(() => liveCreatio({}), /missing/);
 });

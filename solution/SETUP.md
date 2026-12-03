@@ -131,10 +131,18 @@ read on December 3, 2026.
    Put its value in Netlify as `CREATIO_IDENTITY_URL`.
 7. In Netlify, add `CREATIO_URL` with the value
    `https://meritususacrm.creatio.com`.
-8. Give the technical user "Meritus Lead Brief" permission to create leads,
-   and no more. Creatio's instructions say to grant only what the
-   integration needs; they do not list the clicks, so this step is worked
-   through with Bill on screen and written up here afterwards.
+8. A new technical user has no permissions and belongs to no role, and
+   Creatio gives a technical user privileges only through roles it is
+   directly in. Worked through with Bill on December 4, 2026:
+   1. System Designer, Functional roles: select "All employees", click
+      New, name the role "Meritus Lead Brief integration", save.
+   2. System Designer, Technical users, "Meritus Lead Brief", ROLES tab:
+      click + beside Functional roles and select that role.
+   3. System Designer, Operation permissions, "Access to OData"
+      (`CanUseODataService`): click +, add the technical user (or the
+      role) with access level Yes.
+   Without the role, the grant in step 3 has no effect and Creatio answers
+   "Current user does not have sufficient permissions to use OData".
 
 To check the sign-in without switching Creatio to live, an agent runs the
 connection check. It adds one lead named "TEST - Meritus Lead Brief". Bill
