@@ -86,7 +86,7 @@ function show(title, messages, note) {
 }
 
 // The lead the stand-in for Creatio received, field by field.
-const LEAD = [["contact", "Contact name"], ["account", "Account name"], ["email", "Email"], ["phone", "Mobile phone"], ["country", "Country"], ["notes", "Comment"]];
+const LEAD = [["name", "Lead name"], ["contact", "Contact name"], ["account", "Account name"], ["email", "Email"], ["phone", "Mobile phone"], ["country", "Country name"], ["notes", "Comment"]];
 function showLeads(after, leads) {
   for (const lead of leads) {
     const d = document.createElement("div"); d.className = "msg";

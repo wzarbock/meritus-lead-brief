@@ -40,6 +40,9 @@ export function leadFields(record) {
     f.request || "(none)",
   ].filter((l) => l !== null);
   return {
+    // The lead's own name, as it shows in Creatio's list. Left to itself,
+    // Creatio named a lead added this way "/".
+    name: f.name || f.company || f.email || "",
     contact: f.name ?? "", account: f.company ?? "", email: f.email ?? "", phone: f.phone ?? "",
     country: f.country ?? "", notes: notes.join("\n"),
   };
@@ -97,10 +100,10 @@ export async function simulatedLeads(store) {
 // --- Live -------------------------------------------------------------------
 
 // The form's fields mapped to the lead record's columns. Each name was read
-// from Meritus's own Creatio on December 3, 2026 and found there as a text
-// column. CountryStr is the lead's country as text; the Country lookup is not
-// used, so the solution needs no permission to read Creatio's country list.
-export const COLUMNS = { contact: "Contact", account: "Account", email: "Email", phone: "MobilePhone", country: "CountryStr", notes: "Commentary" };
+// from Meritus's own Creatio on December 3, 2026. The first test lead showed
+// that the lead page's "Country Name" is Meritus's own column MUCountryName,
+// not CountryStr, and that the lead's name has to be set here.
+export const COLUMNS = { name: "LeadName", contact: "Contact", account: "Account", email: "Email", phone: "MobilePhone", country: "MUCountryName", notes: "Commentary" };
 
 export function liveCreatio(env = process.env, fetchFn = fetch) {
   const base = (env.CREATIO_URL ?? "").replace(/\/+$/, "");
