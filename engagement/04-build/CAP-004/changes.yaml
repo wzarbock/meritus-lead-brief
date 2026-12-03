@@ -28,3 +28,8 @@ changes:
     summary: When the same email address writes again within 30 days, the brief now says "No new lead added. Lead Brief already added a lead for this email address on (date)", in place of "Already in Creatio"
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/4d72cf8
     deviation: "Acceptance scenario AC-006 expects the brief to say the person is already in Creatio. Bill pointed out on December 4, 2026 that this reads as if a contact record exists. The solution does not look in Creatio; it knows only that it added a lead itself, and the new wording says that."
+  - id: CH-006
+    tasks: [T-002]
+    summary: Read the lead record's column names from Meritus's own Creatio with a check that reads names only, and fix the mapping to Contact, Account, Email, MobilePhone, CountryStr and Commentary; the country now goes to the lead's country text field as well as the notes; write up the role and permission steps the sign-in needed
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/e1fb731
+    deviation: "The country is written to the lead's country text field, not to the Country lookup named in the design, so the sign-in needs no permission to read Creatio's country list. Whether each column appears where Bill expects on the lead's page is not yet seen; that is acceptance scenario AC-008."
