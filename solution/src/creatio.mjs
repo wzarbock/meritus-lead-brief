@@ -124,7 +124,11 @@ export function liveCreatio(env = process.env, fetchFn = fetch) {
     // own description of itself. No lead is read: names only, no data.
     async columns() {
       const res = await fetchFn(`${base}/0/odata/$metadata`, { headers: { authorization: `Bearer ${await signIn()}` } });
-      if (!res.ok) throw new Error(`Creatio did not describe its records (${res.status}).`);
+      if (!res.ok) {
+        // Creatio's own explanation, shortened; it carries no lead data.
+        const why = (await res.text().catch(() => "")).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300);
+        throw new Error(`Creatio did not describe its records (${res.status}). ${why}`.trim());
+      }
       const xml = await res.text();
       const lead = xml.match(/<EntityType Name="Lead"[^>]*>([\s\S]*?)<\/EntityType>/);
       if (!lead) throw new Error("Creatio's description has no Lead record.");
