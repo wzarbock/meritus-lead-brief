@@ -1,0 +1,14 @@
+gate: design-approved
+capability: CAP-004
+approvals:
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-12-03T17:41:09+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Design Approved for CAP-004, reference 4893C2"'
+  artifacts:
+    03-design/CAP-004/design.md: cdbb70884b6ded609a9c5bbe0f687cf487d6a5737f968b20c2e66a94ee9d9815
+    03-design/CAP-004/acceptance.yaml: 7e6cc8841b714d79f193416237d8a17888c5aaecb2577f0888e8ae6c56740b88
+    03-design/CAP-004/tasks.yaml: d12422a93f6af9ca5d45bdf6b8b7d17ae54eaf7def4fd87e6b707dc631fbf679
+  rehearsal: false
+  instructed: true
