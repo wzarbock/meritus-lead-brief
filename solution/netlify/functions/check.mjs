@@ -51,7 +51,12 @@ export default async function handler(req) {
         fields: { name: "TEST - Meritus Lead Brief", company: "TEST - delete me", email: "test-lead-brief@meritususa.example", phone: "000-000-0000", country: "United States", request: "Connection check. This is not a real lead. Please delete it." },
       });
       const made = await liveCreatio().add(fields);
-      return Response.json({ ok: true, added: true, id: made.id, link: made.link });
+      return Response.json({ ok: true, added: true, id: made.id, link: made.link, contact: made.linked.contact, account: made.linked.account });
+    }
+    if (which === "creatio-lookup") {
+      // Read-only: how many contacts and accounts match the test lead's
+      // email address and company. Counts only; no record is returned.
+      return Response.json({ ok: true, ...(await liveCreatio().count({ email: "test-lead-brief@meritususa.example", account: "TEST - delete me" })) });
     }
     return new Response("Not found", { status: 404 });
   } catch (err) {
