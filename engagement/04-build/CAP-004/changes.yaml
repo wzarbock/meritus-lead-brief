@@ -33,3 +33,8 @@ changes:
     summary: Read the lead record's column names from Meritus's own Creatio with a check that reads names only, and fix the mapping to Contact, Account, Email, MobilePhone, CountryStr and Commentary; the country now goes to the lead's country text field as well as the notes; write up the role and permission steps the sign-in needed
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/f6c84fe
     deviation: "The country is written to the lead's country text field, not to the Country lookup named in the design, so the sign-in needs no permission to read Creatio's country list. Whether each column appears where Bill expects on the lead's page is not yet seen; that is acceptance scenario AC-008."
+  - id: CH-007
+    tasks: [T-002]
+    summary: After the first test lead in Meritus's Creatio showed a lead named "/" and an empty Country Name, set the lead's name to the person's name and write the country to Meritus's own country name field; report Creatio's full explanation when it refuses a lead
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/8df6668
+    deviation: "Two test leads were added to Meritus's Creatio, not the one the design names, because the first showed the two faults. The Contact and Account boxes on the lead's Overview tab are links to contact and account records and are left empty; the name and company go to the lead's Contact name and Account name text fields. The lead's owner is the Meritus Lead Brief sign-in, and its source and registration method are empty."
