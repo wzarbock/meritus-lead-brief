@@ -31,5 +31,5 @@ changes:
   - id: CH-006
     tasks: [T-002]
     summary: Read the lead record's column names from Meritus's own Creatio with a check that reads names only, and fix the mapping to Contact, Account, Email, MobilePhone, CountryStr and Commentary; the country now goes to the lead's country text field as well as the notes; write up the role and permission steps the sign-in needed
-    reference: https://github.com/wzarbock/meritus-lead-brief/commit/e1fb731
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/f6c84fe
     deviation: "The country is written to the lead's country text field, not to the Country lookup named in the design, so the sign-in needs no permission to read Creatio's country list. Whether each column appears where Bill expects on the lead's page is not yet seen; that is acceptance scenario AC-008."
