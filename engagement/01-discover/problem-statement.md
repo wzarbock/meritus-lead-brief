@@ -50,10 +50,18 @@ summary and can check that nothing was misjudged.
 A lead that appears valid is also in Creatio, as a lead, without Bill keying
 it in.
 
+When a submission is not a sales pitch and is a question, not a request
+for a new service, an email is also sent. It is authored by Bill and sent
+from Bill's Gmail to wzarbock@gmail.com, with a copy to
+wzarbock@meritususa.com. Its subject is "Inbound Lead - Has a Question".
+The Slack brief and the Creatio lead are unchanged for these submissions.
+
 ## Out of scope
 
 - Questions and requests that customers send by direct email (PRB-003).
-- Replying on Bill's behalf. Bill writes and sends every reply.
+- Replying on Bill's behalf. Bill writes and sends every reply. The
+  "Inbound Lead - Has a Question" email goes to Bill's own two addresses
+  and never to the person who wrote in.
 - Stopping automated senders at the form (PRB-002), which is a settings
   change made separately.
 
@@ -78,6 +86,11 @@ it in.
   submission that gets a brief is added. Bill widened this on December 4,
   2026; on December 3 it was new service or capability only. Creatio will
   therefore hold some records that are not real leads.
+- A "question" is a submission the solution sorts as a how-to question.
+  New-service requests, unclear submissions and sales pitches do not
+  produce the email. Added December 4, 2026.
+- The email is sent from Bill's personal Gmail account, which is not a
+  Meritus system. The solution will need permission to send from it.
 - Valid leads are added to Creatio automatically, by Bill's decision of
   December 3, 2026, without Bill reviewing each one first. A sales pitch
   that is wrongly sorted as something else becomes a lead in Creatio until

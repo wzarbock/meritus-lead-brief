@@ -33,13 +33,18 @@ problems:
       genuine ones need a response. Added December 3, 2026: leads that
       appear valid and not soliciting should also be inserted into the
       Meritus instance of Creatio as leads; today I add them by hand.
+      Added December 4, 2026: if the lead is non-soliciting but has a
+      question rather than wanting a new service, an email authored by Bill
+      from Bill's Gmail is sent to wzarbock@gmail.com, with a copy to
+      wzarbock@meritususa.com, with the subject "Inbound Lead - Has a
+      Question".
     owner: P-001
     felt: monthly
     expected_value: high
     value_reason: A genuine enquiry is rare and easy to miss among the pitches; one missed or slow reply can cost an engagement.
     value_rated_by: P-001
     expected_complexity: medium
-    complexity_reason: Connections to the mailbox, to Slack and to Creatio, plus looking up the company. A matter of weeks.
+    complexity_reason: Connections to the mailbox, to Slack, to Creatio and to Gmail, plus looking up the company. A matter of weeks.
     complexity_rated_by: P-002
     order: 1
     decision: define-now

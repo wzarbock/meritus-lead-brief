@@ -5,6 +5,6 @@ releases:
     target_date: 2026-12-11
     capabilities: [CAP-001, CAP-002]
   - id: REL-2
-    name: Corrections, the monthly summary and leads in Creatio
+    name: Corrections, the monthly summary, leads in Creatio and the question email
     target_date: 2027-01-15
-    capabilities: [CAP-003, CAP-004]
+    capabilities: [CAP-003, CAP-004, CAP-005]

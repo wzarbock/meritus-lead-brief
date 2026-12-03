@@ -13,9 +13,11 @@ No fee. Meritus is its own client, and the work is done by Meritus people
 with AI agents. The estimates are in effort only:
 
 - REL-1, leads sorted and briefed in Slack: about 5.5 days.
-- REL-2, corrections, the monthly summary and leads in Creatio: about 7.5
-  days. Of that, about 5 days is adding leads to Creatio; roughly 2 of those
-  come from the highest risk level, which the automatic approach requires.
+- REL-2, corrections, the monthly summary, leads in Creatio and the
+  question email: about 9.5 days. Of that, about 5 days is adding leads to
+  Creatio; roughly 2 of those come from the highest risk level, which the
+  automatic approach requires. About 2 days is the question email, added
+  December 4, 2026.
 
 Each release is approved to start separately.
 
@@ -113,6 +115,11 @@ For adding leads to Creatio, considered on December 3, 2026:
   sign-off on those safeguards. On December 4, 2026 Bill, as sponsor,
   waived the second reviewer for this internal trial; the waiver is
   recorded in the design. The other safeguards stand.
+- The question email is sent from Bill's personal Gmail account. Google
+  must allow the solution to send from that account, and Bill must grant
+  it. How that is done, and whether Google's terms allow it for a personal
+  account, are questions for Design. Sending from the Meritus mailbox
+  would avoid this and is the fallback.
 - Meritus's Creatio can accept leads from outside through a sign-in made for
   the solution. Creatio's documentation says so; it has not been tried on
   Meritus's instance.

@@ -102,3 +102,24 @@ capabilities:
     risk_tier_set_by: P-002
     estimate: {effort_days: 5, cost: 0}
     status: planned
+  - id: CAP-005
+    name: Email Bill when a lead has a question
+    description: >-
+      When a submission is not a sales pitch and is a question, not a
+      request for a new service, send an email authored by Bill from
+      Bill's Gmail to wzarbock@gmail.com, with a copy to
+      wzarbock@meritususa.com, with the subject "Inbound Lead - Has a
+      Question".
+    kind: improvement
+    measures: [SM-004]
+    effect: A question is in Bill's inbox under its own subject as well as in Slack, so it is seen and answered sooner. By how much is not known.
+    depends_on: [CAP-001]
+    mix:
+      process: Bill finds questions in email under one subject, as well as in Slack.
+      technology: The solution sends an email from Bill's Gmail account.
+      ai: The AI's sorting decides which submissions are questions. No new AI step.
+    risk_tier: 2
+    risk_rationale: Sends email from Bill's personal Gmail account without Bill reviewing each one. The email goes only to Bill's own two addresses, never to the person who wrote in.
+    risk_tier_set_by: P-002
+    estimate: {effort_days: 2, cost: 0}
+    status: planned
