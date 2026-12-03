@@ -145,7 +145,13 @@ export function liveCreatio(env = process.env, fetchFn = fetch) {
         body: JSON.stringify(body),
       });
       const made = await res.json().catch(() => ({}));
-      if (res.status !== 201 || !made.Id) throw new Error(`Creatio did not add the lead (${made.error?.message ?? res.status}).`);
+      if (res.status !== 201 || !made.Id) {
+        // Creatio's own explanation: the status, its message and the more
+        // specific message it tucks inside, shortened.
+        const inner = made.error?.innererror;
+        const why = [res.status, made.error?.message, inner?.type, inner?.message].filter(Boolean).join(" | ").replace(/\s+/g, " ").slice(0, 400);
+        throw new Error(`Creatio did not add the lead (${why}).`);
+      }
       const link = env.CREATIO_LEAD_LINK ? env.CREATIO_LEAD_LINK.replace("{id}", made.Id) : null;
       return { id: made.Id, link };
     },
