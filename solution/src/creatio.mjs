@@ -120,6 +120,16 @@ export function liveCreatio(env = process.env, fetchFn = fetch) {
   }
   return {
     mode: "live",
+    // The names and types of the lead record's columns, read from Creatio's
+    // own description of itself. No lead is read: names only, no data.
+    async columns() {
+      const res = await fetchFn(`${base}/0/odata/$metadata`, { headers: { authorization: `Bearer ${await signIn()}` } });
+      if (!res.ok) throw new Error(`Creatio did not describe its records (${res.status}).`);
+      const xml = await res.text();
+      const lead = xml.match(/<EntityType Name="Lead"[^>]*>([\s\S]*?)<\/EntityType>/);
+      if (!lead) throw new Error("Creatio's description has no Lead record.");
+      return [...lead[1].matchAll(/<Property Name="([^"]+)" Type="([^"]+)"/g)].map((m) => ({ name: m[1], type: m[2].replace("Edm.", "") }));
+    },
     async add(fields) {
       const body = {};
       for (const [from, column] of Object.entries(COLUMNS)) if (fields[from]) body[column] = fields[from];

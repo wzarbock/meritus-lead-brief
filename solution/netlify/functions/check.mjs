@@ -4,6 +4,8 @@
 // POST /api/check/slack     posts one clearly marked test message to Bill
 // POST /api/check/mailbox   signs in to the mailbox and counts recent lead
 //                           emails; it stores nothing and changes nothing
+// POST /api/check/creatio-fields  signs in to Creatio and lists the lead
+//                           record's column names; it reads no lead and adds nothing
 // POST /api/check/creatio   adds ONE clearly marked test lead to the real
 //                           Creatio, for Bill to inspect and delete
 //
@@ -38,6 +40,10 @@ export default async function handler(req) {
       // "returned" counts what Microsoft 365 sent back for the lead subject;
       // "lead_emails" counts those that also came from the website's address.
       return Response.json({ ok: true, returned: messages.length, lead_emails: leads.length, readable: readable.length, newest: leads.at(-1)?.receivedDateTime ?? null });
+    }
+    if (which === "creatio-fields") {
+      const columns = await liveCreatio().columns();
+      return Response.json({ ok: true, signed_in: true, count: columns.length, columns });
     }
     if (which === "creatio") {
       const fields = leadFields({
