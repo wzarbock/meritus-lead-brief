@@ -4,12 +4,15 @@
 // POST /api/check/slack     posts one clearly marked test message to Bill
 // POST /api/check/mailbox   signs in to the mailbox and counts recent lead
 //                           emails; it stores nothing and changes nothing
+// POST /api/check/creatio   adds ONE clearly marked test lead to the real
+//                           Creatio, for Bill to inspect and delete
 //
 // Both need the process key, so only Meritus can run them.
 
 import { keyMatches } from "../../src/intake.mjs";
 import { liveSlack } from "../../src/slack.mjs";
 import { graphMailbox, isLeadEmail, parseLeadEmail } from "../../src/mailbox.mjs";
+import { liveCreatio, leadFields } from "../../src/creatio.mjs";
 
 export default async function handler(req) {
   const expected = process.env.PROCESS_KEY ?? "";
@@ -35,6 +38,14 @@ export default async function handler(req) {
       // "returned" counts what Microsoft 365 sent back for the lead subject;
       // "lead_emails" counts those that also came from the website's address.
       return Response.json({ ok: true, returned: messages.length, lead_emails: leads.length, readable: readable.length, newest: leads.at(-1)?.receivedDateTime ?? null });
+    }
+    if (which === "creatio") {
+      const fields = leadFields({
+        received_at: new Date().toISOString(), sorted: true, kind: "unclear", relationship: "not known",
+        fields: { name: "TEST - Meritus Lead Brief", company: "TEST - delete me", email: "test-lead-brief@meritususa.example", phone: "000-000-0000", country: "United States", request: "Connection check. This is not a real lead. Please delete it." },
+      });
+      const made = await liveCreatio().add(fields);
+      return Response.json({ ok: true, added: true, id: made.id, link: made.link });
     }
     return new Response("Not found", { status: 404 });
   } catch (err) {

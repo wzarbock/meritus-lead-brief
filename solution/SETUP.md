@@ -109,3 +109,41 @@ effect.
 Nothing changes on the website. To switch the solution off, set `MAIL_MODE`
 back to `simulated` and redeploy, or remove the app's permission in
 Microsoft 365. The lead emails keep arriving in the mailbox throughout.
+
+## 7. The Creatio sign-in (needed before leads are added to the real Creatio)
+
+The solution adds leads to Meritus's Creatio with its own sign-in. Only a
+Creatio system administrator can create it. Steps 1 to 5 follow Creatio's
+own instructions, "Set up client credentials grant" on academy.creatio.com,
+read on December 3, 2026.
+
+1. In Creatio, open the System Designer (the gear, top right).
+2. Under "Import and integration", click "OAuth 2.0 integrated
+   applications".
+3. Click New, then "Server-to-server (client credentials)".
+4. Name it "Meritus Lead Brief". Leave "Create separate technical user for
+   this integration" ticked. Save.
+5. Creatio now shows a Client Id and a Client secret. Put them in Netlify
+   as `CREATIO_CLIENT_ID` and `CREATIO_CLIENT_SECRET` (mark the secret as
+   secret). Do not paste the secret anywhere else.
+6. In the System Designer, open "System settings" and find "Authorization
+   server Url for OAuth 2.0 integrations" (code `OAuth20IdentityServerUrl`).
+   Put its value in Netlify as `CREATIO_IDENTITY_URL`.
+7. In Netlify, add `CREATIO_URL` with the value
+   `https://meritususacrm.creatio.com`.
+8. Give the technical user "Meritus Lead Brief" permission to create leads,
+   and no more. Creatio's instructions say to grant only what the
+   integration needs; they do not list the clicks, so this step is worked
+   through with Bill on screen and written up here afterwards.
+
+To check the sign-in without switching Creatio to live, an agent runs the
+connection check. It adds one lead named "TEST - Meritus Lead Brief". Bill
+finds it under Leads, checks each field is in the right place, and deletes
+it.
+
+To switch on: set `CREATIO_MODE` to `live` in Netlify and redeploy. To
+switch off: set it back to `simulated`, or untick Active on the sign-in in
+Creatio, which stops it at once.
+
+Optional: `CREATIO_LEAD_LINK`, the address of a lead's page with `{id}`
+where the lead's ID goes. With it, each brief links to its lead.

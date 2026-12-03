@@ -6,6 +6,7 @@ export function modes(env = process.env) {
   return {
     mail: env.MAIL_MODE === "live" ? "live" : "simulated",
     slack: env.SLACK_MODE === "live" ? "live" : "simulated",
+    creatio: env.CREATIO_MODE === "live" ? "live" : "simulated",
   };
 }
 

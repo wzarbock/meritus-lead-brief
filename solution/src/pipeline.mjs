@@ -7,6 +7,7 @@ import { lookup, loadCompanies } from "./companies.mjs";
 import { sort } from "./triage.mjs";
 import { brief, summaryLine } from "./brief.mjs";
 import { research } from "./research.mjs";
+import { addLead, creatioLine } from "./creatio.mjs";
 
 const WORKING_MS = 5 * 60 * 1000;
 const unavailable = async () => {
@@ -23,8 +24,9 @@ async function all(store, prefix) {
 // Records sent from the test page carry "test": they do not wait to settle,
 // always go to the preview page and never to Slack, and can ask for the AI
 // or the research to be unavailable.
-export async function processPending({ store, classify, researcher, post, testPost, mode, now = new Date(), settle = true }) {
+export async function processPending({ store, classify, researcher, post, testPost, creatio, testCreatio, mode, now = new Date(), settle = true }) {
   const records = await all(store, "submission/");
+  if (creatio) await retryCreatio({ store, records, post, testPost, creatio, testCreatio, now });
   // A record another run began less than five minutes ago is left to it.
   const pending = records.filter(
     (r) => r.status === "pending" || (r.status === "working" && now - new Date(r.working_since) > WORKING_MS),
@@ -70,8 +72,17 @@ export async function processPending({ store, classify, researcher, post, testPo
       if (researcher && triage.sorted) {
         record.research = await research(record, test?.research_unavailable ? unavailable : researcher);
       }
+      // The lead goes to Creatio in the same step as the brief. The result is
+      // stored first, so a fault in Slack cannot cause a second lead later.
+      if (creatio) {
+        const kept = (await store.get(`submission/${record.id}`))?.creatio;
+        record.creatio = kept?.status === "added" || kept?.status === "exists"
+          ? kept
+          : await addLead({ ...record, creatio: kept }, { store, creatio: test ? testCreatio ?? creatio : creatio, now: test ? new Date() : now });
+        await store.set(`submission/${record.id}`, { ...record, status: "working", working_since: now.toISOString() });
+      }
       const delivered_at = new Date();
-      await (test ? testPost : post)(brief(record, label), test ? delivered_at : now);
+      await (test ? testPost : post)(brief(record, label), test ? delivered_at : now, record.id);
       record.status = "briefed";
       record.briefed_at = (test ? delivered_at : now).toISOString();
     }
@@ -79,6 +90,19 @@ export async function processPending({ store, classify, researcher, post, testPo
     done.push(record);
   }
   return done;
+}
+
+// A lead Creatio could not take is tried again on every run for 24 hours.
+// Bill is told in Slack when it is added, or when to add it by hand.
+async function retryCreatio({ store, records, post, testPost, creatio, testCreatio, now }) {
+  for (const r of records.filter((x) => x.status === "briefed" && x.creatio?.status === "pending")) {
+    const result = await addLead(r, { store, creatio: r.test ? testCreatio ?? creatio : creatio, now });
+    r.creatio = result;
+    await store.set(`submission/${r.id}`, r);
+    if (result.status === "pending") continue;
+    const who = `${r.fields.name || "No name"}${r.fields.company ? `, ${r.fields.company}` : ""}`.replace(/[<>&]/g, "");
+    await (r.test ? testPost : post)(`*Creatio update:* ${who}\n${creatioLine(result)}`, now, r.id);
+  }
 }
 
 const dayOf = (iso) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(iso));

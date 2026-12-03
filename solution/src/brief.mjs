@@ -1,6 +1,7 @@
 // The brief Bill reads, in a fixed layout. Slack's own text format.
 
 import { KINDS } from "./triage.mjs";
+import { creatioLine } from "./creatio.mjs";
 
 const RELATIONSHIP = { customer: "existing customer", prospect: "known prospect", supplier: "known supplier", "not known": "not known to Meritus" };
 
@@ -53,6 +54,12 @@ export function brief(record, mode) {
     } else {
       lines.push(`_${safe(r.reason)}_`);
     }
+  }
+  const creatio = creatioLine(record.creatio);
+  if (creatio) {
+    lines.push("");
+    lines.push("*Creatio*");
+    lines.push(creatio);
   }
   const checks = [...(record.checks ?? [])];
   if (r?.status === "done") checks.push("The company research is from public web pages and may be wrong; follow the sources.");

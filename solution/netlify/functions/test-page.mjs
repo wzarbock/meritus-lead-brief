@@ -2,7 +2,8 @@
 // simulated: once it is live they answer "not found".
 //
 // GET  /api/test/samples             the sample submissions
-// POST /api/test/send                { fields, times, ai_unavailable, research_unavailable } -> { batch }
+// POST /api/test/send                { fields, times, ai_unavailable, research_unavailable, creatio_unavailable, later_day } -> { batch }
+// POST /api/test/retry               { batch } -> makes Creatio available again for that test and runs the check
 // GET  /api/test/result?batch=...    what that batch has produced so far
 // POST /api/test/summary             -> the daily summary of held test pitches, if any
 //
@@ -15,6 +16,7 @@ import { context } from "../../src/context.mjs";
 import { receive } from "../../src/intake.mjs";
 import { postDailySummary } from "../../src/pipeline.mjs";
 import { outbox } from "../../src/slack.mjs";
+import { simulatedLeads } from "../../src/creatio.mjs";
 import { kick } from "../../src/kick.mjs";
 import { SAMPLES } from "../../data/sample-submissions.mjs";
 
@@ -35,28 +37,44 @@ export default async function handler(req) {
     if (!records.length) return Response.json({ ok: false, error: "That test was not found." }, { status: 404 });
     const waiting = records.some((r) => r.status === "pending" || r.status === "working");
     const since = records.map((r) => r.received_at).sort()[0];
-    const messages = waiting ? [] : (await outbox(ctx.store)).filter((m) => m.at >= since && m.batch === undefined);
-    const briefed = records.filter((r) => r.status === "briefed").map((r) => r.briefed_at);
+    const ids = records.map((r) => r.id);
+    const messages = waiting ? [] : (await outbox(ctx.store)).filter((m) => ids.includes(m.about));
+    const leads = waiting ? [] : (await simulatedLeads(ctx.store)).filter((l) => ids.includes(l.record));
     return Response.json({
       ok: true,
       done: !waiting,
       outcome: records.filter((r) => r.status !== "repeat").map((r) => r.status),
       // True when everything sent was a repeat of something delivered earlier.
       repeat_of_earlier: records.every((r) => r.status === "repeat"),
-      messages: messages.filter((m) => briefed.includes(m.at)),
+      messages,
+      // What the stand-in for Creatio received: the lead that would be added.
+      leads: leads.map((l) => l.fields),
+      creatio: records.filter((r) => r.creatio).map((r) => r.creatio.status),
     });
   }
 
   if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
 
   if (action === "send") {
-    const { fields = {}, times = 1, ai_unavailable = false, research_unavailable = false } = await req.json();
+    const { fields = {}, times = 1, ai_unavailable = false, research_unavailable = false, creatio_unavailable = false, later_day = false } = await req.json();
     const batch = randomUUID();
-    const test = { batch, ai_unavailable: Boolean(ai_unavailable), research_unavailable: Boolean(research_unavailable) };
-    const now = Date.now();
+    const test = { batch, ai_unavailable: Boolean(ai_unavailable), research_unavailable: Boolean(research_unavailable), creatio_unavailable: Boolean(creatio_unavailable) };
+    // "A later day": stamped a day ahead, so it is not combined as a repeat.
+    const now = Date.now() + (later_day ? 24 * 60 * 60 * 1000 : 0);
     for (let i = 0; i < Math.min(Math.max(times, 1), 5); i++) {
       const result = await receive(fields, { store: ctx.store, mode: "simulated", now: new Date(now + i), test });
       if (!result.ok) return Response.json({ ok: false, error: result.reason }, { status: 422 });
+    }
+    await kick(url.origin);
+    return Response.json({ ok: true, batch });
+  }
+
+  if (action === "retry") {
+    const { batch = "" } = await req.json();
+    const keys = await ctx.store.list("submission/");
+    for (const k of keys) {
+      const r = await ctx.store.get(k);
+      if (r?.test?.batch === batch) await ctx.store.set(k, { ...r, test: { ...r.test, creatio_unavailable: false } });
     }
     await kick(url.origin);
     return Response.json({ ok: true, batch });

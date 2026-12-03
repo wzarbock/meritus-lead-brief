@@ -12,7 +12,7 @@ import { keyMatches } from "../../src/intake.mjs";
 import { pickUpMail } from "../../src/mailbox.mjs";
 
 export async function run() {
-  const { store, classify, researcher, post, testPost, label, mode, fetchMessages } = await context();
+  const { store, classify, researcher, post, testPost, creatio, testCreatio, label, mode, fetchMessages } = await context();
   // First pick up any new lead emails; a mailbox fault must not stop what is
   // already waiting from being delivered.
   try {
@@ -21,7 +21,7 @@ export async function run() {
   } catch (err) {
     console.error("process: mailbox:", err.message);
   }
-  return processPending({ store, classify, researcher, post, testPost, mode: label });
+  return processPending({ store, classify, researcher, post, testPost, creatio, testCreatio, mode: label });
 }
 
 export default async function handler(req) {

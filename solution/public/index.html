@@ -33,7 +33,7 @@
   <p>Meritus USA. Sends a submission through the solution and shows what Bill would receive.</p>
 </header>
 <main>
-  <div class="banner"><strong>Simulated.</strong> Nothing here reads the real mailbox or reaches anyone's real Slack. <span id="ai"></span></div>
+  <div class="banner"><strong>Simulated.</strong> Nothing here reads the real mailbox, reaches anyone's real Slack or adds anything to the real Creatio. <span id="ai"></span></div>
 
   <fieldset>
     <legend>1. Choose a sample, or write your own</legend>
@@ -52,10 +52,13 @@
     <textarea id="requesta"></textarea>
     <label class="check"><input type="checkbox" id="down"> AI service unavailable</label>
     <label class="check"><input type="checkbox" id="noresearch"> Research unavailable</label>
+    <label class="check"><input type="checkbox" id="nocreatio"> Creatio unavailable</label>
   </fieldset>
 
   <button id="send">Send</button>
   <button id="send3" class="second">Send three times</button>
+  <button id="later" class="second">Send again as a later day</button>
+  <button id="retry" class="second">Run the check now</button>
   <button id="summary" class="second">Show today's summary</button>
 
   <p class="note" id="wait"></p>
@@ -79,7 +82,20 @@ function show(title, messages, note) {
       .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
     after.after(d); after = d;
   }
+  return after;
 }
+
+// The lead the stand-in for Creatio received, field by field.
+const LEAD = [["contact", "Contact name"], ["account", "Account name"], ["email", "Email"], ["phone", "Mobile phone"], ["notes", "Notes"]];
+function showLeads(after, leads) {
+  for (const lead of leads) {
+    const d = document.createElement("div"); d.className = "msg";
+    d.textContent = "LEAD THAT WOULD BE ADDED TO CREATIO\n\n" + LEAD.map(([k, label]) => `${label}: ${lead[k] || "(empty)"}`).join("\n");
+    after.after(d); after = d;
+  }
+}
+
+let lastBatch = null;
 
 const busy = (on) => { for (const b of document.querySelectorAll("button")) b.disabled = on; $("wait").textContent = on ? "Working. Research can take up to two minutes." : ""; };
 
@@ -104,10 +120,11 @@ async function waitFor(batch) {
   return { ok: false, error: "No result after four minutes. The solution may have failed; check its log in Netlify." };
 }
 
-async function send(times) {
+async function send(times, laterDay) {
   const fields = Object.fromEntries(FIELDS.map((f) => [f, $(f).value]));
   busy(true);
-  const sent = await call("/api/test/send", { fields, times, ai_unavailable: $("down").checked, research_unavailable: $("noresearch").checked });
+  const sent = await call("/api/test/send", { fields, times, later_day: Boolean(laterDay), ai_unavailable: $("down").checked, research_unavailable: $("noresearch").checked, creatio_unavailable: $("nocreatio").checked });
+  if (sent.ok) lastBatch = sent.batch;
   const out = sent.ok ? await waitFor(sent.batch) : sent;
   busy(false);
   const stamp = new Date().toLocaleTimeString();
@@ -119,11 +136,30 @@ async function send(times) {
     const held = out.outcome.includes("held");
     return show(`No brief (${stamp})`, [], held ? "Held as a sales pitch. Press \"Show today's summary\" to see it listed." : "Nothing was produced.");
   }
-  show(`Brief delivered (${stamp})`, out.messages);
+  const end = show(`Brief delivered${laterDay ? ", as a later day" : ""} (${stamp})`, out.messages, out.leads.length ? "" : "No lead was added to Creatio for this one; the brief says why.");
+  showLeads(end, out.leads);
 }
 
 $("send").onclick = () => send(1);
 $("send3").onclick = () => send(3);
+$("later").onclick = () => send(1, true);
+$("retry").onclick = async () => {
+  if (!lastBatch) return show("Nothing to check", [], "Send a submission first.");
+  busy(true);
+  const before = (await (await fetch("/api/test/result?batch=" + encodeURIComponent(lastBatch))).json()).messages?.length ?? 0;
+  await call("/api/test/retry", { batch: lastBatch });
+  let out;
+  for (let i = 0; i < 30; i++) {
+    await new Promise((r) => setTimeout(r, 2000));
+    out = await (await fetch("/api/test/result?batch=" + encodeURIComponent(lastBatch))).json();
+    if (out.ok && out.done && (out.messages.length > before || !out.creatio.includes("pending"))) break;
+  }
+  busy(false);
+  const stamp = new Date().toLocaleTimeString();
+  const fresh = (out.messages ?? []).slice(before);
+  const end = show(`Check run (${stamp})`, fresh, fresh.length ? "" : "Nothing was waiting for Creatio.");
+  if (fresh.length) showLeads(end, out.leads);
+};
 $("summary").onclick = async () => {
   busy(true);
   const out = await call("/api/test/summary");

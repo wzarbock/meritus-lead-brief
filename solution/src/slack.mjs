@@ -2,9 +2,10 @@
 // messages. Simulated: the message is kept for the preview page instead.
 
 export function simulatedSlack(store) {
-  return async (text, now = new Date()) => {
+  // about: the submission a message belongs to, so the test page can show it.
+  return async (text, now = new Date(), about = null) => {
     const key = `outbox/${now.toISOString()}-${Math.random().toString(36).slice(2, 8)}`;
-    await store.set(key, { at: now.toISOString(), text });
+    await store.set(key, { at: now.toISOString(), text, ...(about ? { about } : {}) });
     return { ok: true, mode: "simulated" };
   };
 }
