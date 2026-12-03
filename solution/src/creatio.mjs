@@ -59,7 +59,7 @@ export async function addLead(record, { store, creatio, now = new Date(), limitM
   if (email) {
     const earlier = await store.get(personKey(email));
     if (earlier && now - new Date(earlier.at) <= SAME_PERSON_MS && earlier.record !== record.id) {
-      return { status: "exists", id: earlier.id, link: earlier.link ?? null, at: now.toISOString() };
+      return { status: "exists", id: earlier.id, link: earlier.link ?? null, added_at: earlier.at, at: now.toISOString() };
     }
   }
   const first = record.creatio?.first_tried_at ?? now.toISOString();
@@ -145,7 +145,9 @@ export function creatioLine(c) {
   if (!c) return null;
   const where = c.link ? ` <${c.link}|Open the lead>` : "";
   if (c.status === "added") return `Added to Creatio as a lead.${where}`;
-  if (c.status === "exists") return `Already in Creatio: a lead for this email address was added in the last 30 days, so no second lead was added.${where}`;
+  // Says only what the solution knows: it added a lead itself. It does not
+  // look in Creatio, so it claims nothing about contacts or other leads there.
+  if (c.status === "exists") return `No new lead added. Lead Brief already added a lead for this email address${c.added_at ? ` on ${day(c.added_at)}` : " in the last 30 days"}, so a second one was not created.${where}`;
   if (c.status === "pending") return "Not added to Creatio yet: Creatio could not be reached. The solution will keep trying for 24 hours and tell you here.";
   if (c.status === "failed") return "Not added to Creatio: it could not be reached for 24 hours. Please add this lead by hand.";
   return `Not added to Creatio. ${c.reason ?? ""}`.trim();

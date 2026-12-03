@@ -200,7 +200,8 @@ test("CAP-004 AC-006: three copies make one lead, and the same person the next d
   await processPending({ ...ctx, classify: answers("new_service"), now: new Date("2026-01-06T15:05:00Z") });
   assert.equal((await simulatedLeads(ctx.store)).length, 1);
   const messages = await outbox(ctx.store);
-  assert.match(messages.at(-1).text, /Already in Creatio/);
+  assert.match(messages.at(-1).text, /No new lead added\. Lead Brief already added a lead for this email address on January 5, 2026/);
+  assert.doesNotMatch(messages.at(-1).text, /Already in Creatio/);
 });
 
 test("CAP-004 AC-007: when Creatio is down the brief still arrives, and the lead is added once when it is back", async () => {
