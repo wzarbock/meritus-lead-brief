@@ -30,14 +30,16 @@ problems:
       looks the same, whether it is a customer, a new prospect or someone
       selling to us. I have to read it, work out which it is, look up the
       company and decide how to reply. Triaging is important, and most
-      genuine ones need a response.
+      genuine ones need a response. Added December 3, 2026: leads that
+      appear valid and not soliciting should also be inserted into the
+      Meritus instance of Creatio as leads; today I add them by hand.
     owner: P-001
     felt: monthly
     expected_value: high
     value_reason: A genuine enquiry is rare and easy to miss among the pitches; one missed or slow reply can cost an engagement.
     value_rated_by: P-001
     expected_complexity: medium
-    complexity_reason: One connection from the website form to Slack, plus looking up the company. A matter of weeks.
+    complexity_reason: Connections to the mailbox, to Slack and to Creatio, plus looking up the company. A matter of weeks.
     complexity_rated_by: P-002
     order: 1
     decision: define-now

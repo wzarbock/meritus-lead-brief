@@ -69,10 +69,10 @@ capabilities:
     description: >-
       Let Bill correct a brief's kind and mark it as replied, from Slack.
       Record when each submission was sent, briefed and replied to, and post
-      a monthly summary of the four measures.
+      a monthly summary of the five measures.
     kind: measurement
-    measures: [SM-001, SM-002, SM-003, SM-004]
-    effect: Makes all four measures readable each month from one summary. Without it, none can be read.
+    measures: [SM-001, SM-002, SM-003, SM-004, SM-005]
+    effect: Makes all five measures readable each month from one summary. Without it, none can be read.
     depends_on: [CAP-001]
     mix:
       process: Bill marks each lead as replied, and corrects the kind when it is wrong. This is new recording work, a few seconds per lead.
@@ -82,4 +82,23 @@ capabilities:
     risk_rationale: Stores the names and contact details of people who write in.
     risk_tier_set_by: P-002
     estimate: {effort_days: 2.5, cost: 0}
+    status: planned
+  - id: CAP-004
+    name: Add valid leads to Creatio
+    description: >-
+      When a submission is sorted as a new service or capability and its
+      brief is sent to Slack, also add it to Meritus's Creatio as a lead,
+      without waiting for Bill.
+    kind: improvement
+    measures: [SM-005]
+    effect: A valid lead is in Creatio at the moment it is briefed, so the share recorded within one working day rises to all of them, with no keying by Bill.
+    depends_on: [CAP-001]
+    mix:
+      process: Bill stops adding website leads to Creatio by hand. He removes any lead the solution added wrongly.
+      technology: The solution adds a lead record to Meritus's Creatio.
+      ai: The AI's sorting decides which submissions become leads. No person reviews each one before it is added.
+    risk_tier: 3
+    risk_rationale: AI acts without a person reviewing each action, and what it does is write to the system where Meritus keeps its customers and leads.
+    risk_tier_set_by: P-002
+    estimate: {effort_days: 5, cost: 0}
     status: planned

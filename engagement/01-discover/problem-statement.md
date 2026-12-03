@@ -36,6 +36,9 @@ be missed.
 - The risk of a missed or slow reply to a genuine enquiry. How often this
   has happened is not known, because reply times are not recorded.
 
+- Adding each worthwhile lead to Creatio by hand. How many are added, and
+  how soon, has not been counted.
+
 ## What good looks like
 
 Every submission is sorted as it arrives. One that needs a reply reaches Bill
@@ -43,6 +46,9 @@ in Slack within minutes as a short brief: who sent it, what they asked, what
 kind of request it is, whether Meritus already knows the company, and what
 the company does. Pitches do not interrupt him; he sees them as one line in a
 summary and can check that nothing was misjudged.
+
+A lead that appears valid is also in Creatio, as a lead, without Bill keying
+it in.
 
 ## Out of scope
 
@@ -66,3 +72,10 @@ summary and can check that nothing was misjudged.
   contain the sender's name, email address and phone number.
 - Bill is both the sponsor and the Meritus lead, so no second person checks
   his approval.
+- Added December 3, 2026: a "valid" lead for Creatio is one sorted as a new
+  service or capability. How-to questions, unclear submissions and sales
+  pitches are not added.
+- Valid leads are added to Creatio automatically, by Bill's decision of
+  December 3, 2026, without Bill reviewing each one first. A submission that
+  is wrongly sorted as valid becomes a lead in Creatio until someone removes
+  it.

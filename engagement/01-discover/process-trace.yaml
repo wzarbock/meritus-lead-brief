@@ -28,3 +28,7 @@ steps:
     what: Bill replies, or sets it aside
     owner: P-001
     loss: Nothing records whether a reply went out or how long it took.
+  - id: S-07
+    what: Bill adds the lead to Creatio, if he judges it worth following up
+    owner: P-001
+    loss: Keyed in by hand from the email, and only when he remembers to.

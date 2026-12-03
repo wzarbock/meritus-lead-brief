@@ -13,7 +13,9 @@ No fee. Meritus is its own client, and the work is done by Meritus people
 with AI agents. The estimates are in effort only:
 
 - REL-1, leads sorted and briefed in Slack: about 5.5 days.
-- REL-2, corrections and the monthly summary: about 2.5 days.
+- REL-2, corrections, the monthly summary and leads in Creatio: about 7.5
+  days. Of that, about 5 days is adding leads to Creatio; roughly 2 of those
+  come from the highest risk level, which the automatic approach requires.
 
 Each release is approved to start separately.
 
@@ -49,6 +51,12 @@ genuine enquiry.
 The larger value is to Meritus as a business: this is the first engagement
 run under its own process, and the result can be shown to prospects.
 
+- **Valid leads in Creatio within one working day (to 100%):** saves Bill
+  keying each one in. The case is thin on volume: in the 12 months to
+  November 2026 the website produced one genuine-looking enquiry and two
+  unclear ones, so this is a handful of leads a year. The larger value is a
+  working example of ProofPath feeding Creatio, which Meritus sells.
+
 ## Alternatives considered
 
 - **Do nothing:** no cost, but leads stay mixed with pitches and none of the
@@ -61,6 +69,19 @@ run under its own process, and the result can be shown to prospects.
   to Slack, but with weak sorting, no check against Meritus's own list of
   companies, and a monthly fee.
 - **Build (chosen):** the only option that addresses all four measures.
+
+For adding leads to Creatio, considered on December 3, 2026:
+
+- **Keep adding them by hand:** no build, and minutes a year at this
+  volume. Not chosen; Bill asked for it to be done by the solution.
+- **Creatio's own web form feature:** Creatio can create a lead from every
+  form submission. It needs code added to the website form, which Bill has
+  ruled out, and it has no sorting, so about four in five records would be
+  sales pitches.
+- **Add on Bill's click:** a link in the brief, with Bill deciding each
+  time. This would be risk level 2 and about 2 days less work. Offered and
+  not chosen.
+- **Add automatically (chosen):** by Bill's decision.
 
 ## Assumptions and risks
 
@@ -80,3 +101,18 @@ run under its own process, and the result can be shown to prospects.
   should lower them.
 - Anthropic's commercial terms apply to the AI service used by the running
   solution. This has not been confirmed for the account Meritus will open.
+- Adding leads automatically is the highest risk level under the process.
+  It needs a second Meritus reviewer on every change, a security review,
+  written limits on the AI, a record of every lead added, and the sponsor's
+  sign-off on those safeguards. The second reviewer is Nancy Zarbock, who
+  does not yet have the access she needs.
+- Meritus's Creatio can accept leads from outside through a sign-in made for
+  the solution. Creatio's documentation says so; it has not been tried on
+  Meritus's instance.
+- What a lead must contain in Meritus's Creatio, and whether there is a test
+  copy of Creatio to try it on, are not known. Both are questions for Design.
+- No extra Creatio licence is needed for the solution's sign-in. Not
+  confirmed.
+- The January 15, 2027 date allows for the year-end break and for the extra
+  safeguards. It depends on Nancy's access and on the Creatio sign-in being
+  set up.

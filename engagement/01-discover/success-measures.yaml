@@ -59,3 +59,15 @@ measures:
     method: For submissions in a month that needed a reply, the middle value of the working hours between the submission and Bill's first reply.
     remeasure: Read each month by Bill from the solution's monthly summary.
     needs_recording: The time of the first reply to each submission. This is new, and is work for the roadmap.
+  - id: SM-005
+    name: Valid website leads that are in Creatio within one working day
+    unit: percent of valid leads
+    direction: higher
+    interval: monthly
+    steps: [S-07]
+    baseline: {value: "not known", as_of: 2026-12-03, source: "Bill adds website leads to Creatio by hand (his account, December 3, 2026). How many were added, and how soon, has not been counted. A count of website leads in Creatio against the lead emails would establish it."}
+    target: {value: 100, by: 2027-02-28}
+    owner: P-001
+    method: Of the submissions in a month that were sorted as a new service or capability, the share present in Creatio as a lead within one working day of arriving.
+    remeasure: Read each month by Bill from the solution's monthly summary.
+    needs_recording: Whether and when each valid lead was added to Creatio.

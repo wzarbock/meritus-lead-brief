@@ -15,6 +15,10 @@ The steps and their owners are in process-trace.yaml.
 - **Slack:** where Bill wants to receive leads. Not connected to the website
   today.
 
+- **Creatio:** Meritus's customer relationship system, where leads are
+  meant to be recorded. Bill adds website leads to it by hand. Not connected
+  to the website, the mailbox or Slack. Added December 3, 2026.
+
 ## Pain points
 
 - S-01: neither form has protection against automated senders. 38 of the 49
@@ -25,6 +29,8 @@ The steps and their owners are in process-trace.yaml.
 - S-03: nothing alerts Bill; the email waits until he looks.
 - S-04 and S-05: sorting and company research are done by hand.
 - S-06: nothing records whether or when a reply was sent.
+
+- S-07: a lead reaches Creatio only when Bill keys it in.
 
 ## Evidence
 
