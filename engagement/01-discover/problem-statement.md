@@ -70,8 +70,9 @@ it in.
   the individual.
 - Submissions are sent to an AI service to be sorted and researched. They
   contain the sender's name, email address and phone number.
-- Bill is both the sponsor and the Meritus lead, so no second person checks
-  his approval.
+- Bill is the sponsor, and his one signature approves each proof point. He
+  is also the Meritus lead, so the Meritus checks and the approval are made
+  by the same person.
 - A "valid" lead for Creatio is any submission that is not a sales pitch:
   a new service or capability, a how-to question, or an unclear one. Every
   submission that gets a brief is added. Bill widened this on December 4,
