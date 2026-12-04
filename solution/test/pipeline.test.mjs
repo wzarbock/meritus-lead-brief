@@ -137,7 +137,7 @@ test("live Slack reports a refusal as an error", async () => {
 
 // --- CAP-004: add briefed leads to Creatio -----------------------------------
 
-import { simulatedCreatio, simulatedLeads, liveCreatio, leadFields, linkRecords, decide, MARK, KEEP_TRYING_MS } from "../src/creatio.mjs";
+import { simulatedCreatio, simulatedLeads, liveCreatio, leadFields, decide, MARK, KEEP_TRYING_MS } from "../src/creatio.mjs";
 
 async function setupCreatio() {
   const ctx = await setup();
@@ -272,88 +272,14 @@ test("live Creatio signs in with client credentials and adds one lead; it never 
   };
   const env = { CREATIO_URL: "https://crm.example/", CREATIO_IDENTITY_URL: "https://crm-is.example", CREATIO_CLIENT_ID: "id", CREATIO_CLIENT_SECRET: "s", CREATIO_LEAD_LINK: "https://crm.example/lead/{id}" };
   const creatio = liveCreatio(env, fetchFn);
-  const made = await creatio.add({ name: "A", contact: "A", account: "", email: "", phone: "5", country: "United States", notes: "n" });
-  await creatio.add({ contact: "B", notes: "n" });
-  assert.deepEqual(made, { id: "abc-123", link: "https://crm.example/lead/abc-123", linked: { contactId: null, accountId: null, contact: "none", account: "none" } });
+  const made = await creatio.add({ name: "A", contact: "A", account: "", email: "a@b.example", phone: "", country: "United States", notes: "n" });
+  await creatio.add({ contact: "B", email: "b@b.example", notes: "n" });
+  assert.deepEqual(made, { id: "abc-123", link: "https://crm.example/lead/abc-123" });
   assert.equal(calls.filter((c) => c.url.endsWith("/connect/token")).length, 1);
   const adds = calls.filter((c) => c.url === "https://crm.example/0/odata/Lead");
   assert.equal(adds.length, 2);
   assert.ok(calls.every((c) => c.init.method === "POST"));
   assert.equal(adds[0].init.headers.authorization, "Bearer tok");
-  assert.deepEqual(JSON.parse(adds[0].init.body), { LeadName: "A", Contact: "A", MobilePhone: "5", MUCountryName: "United States", Commentary: "n" });
+  assert.deepEqual(JSON.parse(adds[0].init.body), { LeadName: "A", Contact: "A", Email: "a@b.example", MUCountryName: "United States", Commentary: "n" });
   assert.throws(() => liveCreatio({}), /missing/);
-});
-
-// --- Contact and account links ------------------------------------------------
-
-function fakeApi({ contacts = [], accounts = [] } = {}) {
-  const made = [];
-  return {
-    made,
-    async findContacts() { return contacts; },
-    async findAccounts() { return accounts; },
-    async addAccount(a) { made.push(["account", a]); return "A-new"; },
-    async addContact(c) { made.push(["contact", c]); return "C-new"; },
-  };
-}
-const person = { contact: "Pat", account: "Acme", email: "pat@acme.example", phone: "1" };
-
-test("links: nothing in Creatio, so a new account and then a new contact in it", async () => {
-  const api = fakeApi();
-  const out = await linkRecords(person, api);
-  assert.deepEqual(out, { contactId: "C-new", accountId: "A-new", contact: "added", account: "added" });
-  assert.deepEqual(api.made.map((m) => m[0]), ["account", "contact"]);
-  assert.equal(api.made[1][1].accountId, "A-new");
-});
-
-test("links: one contact with the email is used, with its own account, and nothing is added", async () => {
-  const api = fakeApi({ contacts: [{ id: "C-1", accountId: "A-1" }], accounts: [{ id: "A-other" }] });
-  assert.deepEqual(await linkRecords(person, api), { contactId: "C-1", accountId: "A-1", contact: "found", account: "found" });
-  assert.equal(api.made.length, 0);
-});
-
-test("links: more than one match is left empty, never guessed", async () => {
-  const api = fakeApi({ contacts: [{ id: "C-1" }, { id: "C-2" }], accounts: [{ id: "A-1" }, { id: "A-2" }] });
-  assert.deepEqual(await linkRecords(person, api), { contactId: null, accountId: null, contact: "several", account: "several" });
-  assert.equal(api.made.length, 0);
-});
-
-test("links: no email means no contact; no company means no account", async () => {
-  const api = fakeApi();
-  assert.deepEqual(await linkRecords({ contact: "Pat", account: "", email: "", phone: "" }, api), { contactId: null, accountId: null, contact: "none", account: "none" });
-  assert.equal(api.made.length, 0);
-});
-
-test("links: the stand-in finds on the second lead what the first one added", async () => {
-  const store = memoryStore();
-  const creatio = simulatedCreatio(store);
-  const first = await creatio.add(person, { id: "r1" });
-  const second = await creatio.add(person, { id: "r2" });
-  assert.deepEqual([first.linked.contact, first.linked.account], ["added", "added"]);
-  assert.deepEqual([second.linked.contact, second.linked.account], ["found", "found"]);
-  assert.equal(second.linked.contactId, first.linked.contactId);
-});
-
-test("links: live Creatio is asked exactly, quotes are escaped, and the lead carries both links", async () => {
-  const calls = [];
-  const fetchFn = async (url, init = {}) => {
-    calls.push({ url: String(url), init });
-    const u = String(url);
-    if (u.endsWith("/connect/token")) return Response.json({ access_token: "tok", expires_in: 3600 });
-    if (u.includes("/odata/Contact?")) return Response.json({ value: [] });
-    if (u.includes("/odata/Account?")) return Response.json({ value: [{ Id: "A-1" }] });
-    if (u.endsWith("/odata/Contact")) return Response.json({ Id: "C-9" }, { status: 201 });
-    if (u.endsWith("/odata/Lead")) return Response.json({ Id: "L-9" }, { status: 201 });
-    return new Response("no", { status: 500 });
-  };
-  const env = { CREATIO_URL: "https://crm.example", CREATIO_IDENTITY_URL: "https://crm-is.example", CREATIO_CLIENT_ID: "id", CREATIO_CLIENT_SECRET: "s" };
-  const made = await liveCreatio(env, fetchFn).add({ name: "Pat", contact: "Pat", account: "O'Brien Ltd", email: "pat@acme.example", phone: "", notes: "n" });
-  assert.deepEqual(made.linked, { contactId: "C-9", accountId: "A-1", contact: "added", account: "found" });
-  const account = new URL(calls.find((c) => c.url.includes("/odata/Account?")).url);
-  assert.equal(account.searchParams.get("$filter"), "Name eq 'O''Brien Ltd'");
-  assert.deepEqual(JSON.parse(calls.find((c) => c.url.endsWith("/odata/Contact")).init.body), { Name: "Pat", Email: "pat@acme.example", AccountId: "A-1" });
-  const lead = JSON.parse(calls.find((c) => c.url.endsWith("/odata/Lead")).init.body);
-  assert.equal(lead.QualifiedContactId, "C-9");
-  assert.equal(lead.QualifiedAccountId, "A-1");
-  assert.ok(!calls.some((c) => ["PATCH", "PUT", "DELETE"].includes(c.init.method)));
 });

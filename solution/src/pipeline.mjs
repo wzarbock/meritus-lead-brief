@@ -78,7 +78,7 @@ export async function processPending({ store, classify, researcher, post, testPo
         const kept = (await store.get(`submission/${record.id}`))?.creatio;
         record.creatio = kept?.status === "added" || kept?.status === "exists"
           ? kept
-          : await addLead({ ...record, creatio: kept }, { store, creatio: test ? testCreatio ?? creatio : creatio, now: test ? new Date(Date.now() + (record.test?.month_later ? 31 * 24 * 60 * 60 * 1000 : 0)) : now });
+          : await addLead({ ...record, creatio: kept }, { store, creatio: test ? testCreatio ?? creatio : creatio, now: test ? new Date() : now });
         await store.set(`submission/${record.id}`, { ...record, status: "working", working_since: now.toISOString() });
       }
       const delivered_at = new Date();

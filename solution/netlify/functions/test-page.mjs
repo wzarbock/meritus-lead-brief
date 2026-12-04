@@ -48,7 +48,7 @@ export default async function handler(req) {
       repeat_of_earlier: records.every((r) => r.status === "repeat"),
       messages,
       // What the stand-in for Creatio received: the lead that would be added.
-      leads: leads.map((l) => ({ ...l.fields, linked: l.linked ?? null })),
+      leads: leads.map((l) => l.fields),
       creatio: records.filter((r) => r.creatio).map((r) => r.creatio.status),
     });
   }
@@ -58,10 +58,9 @@ export default async function handler(req) {
   if (action === "send") {
     const { fields = {}, times = 1, ai_unavailable = false, research_unavailable = false, creatio_unavailable = false, later_day = false } = await req.json();
     const batch = randomUUID();
-    const test = { batch, ai_unavailable: Boolean(ai_unavailable), research_unavailable: Boolean(research_unavailable), creatio_unavailable: Boolean(creatio_unavailable), month_later: Number(later_day) > 30 };
-    // "A later day": stamped ahead, so it is not combined as a repeat. More
-    // than 30 days ahead also puts it past the "same person" check.
-    const now = Date.now() + (Number(later_day) || 0) * 24 * 60 * 60 * 1000;
+    const test = { batch, ai_unavailable: Boolean(ai_unavailable), research_unavailable: Boolean(research_unavailable), creatio_unavailable: Boolean(creatio_unavailable) };
+    // "A later day": stamped a day ahead, so it is not combined as a repeat.
+    const now = Date.now() + (later_day ? 24 * 60 * 60 * 1000 : 0);
     for (let i = 0; i < Math.min(Math.max(times, 1), 5); i++) {
       const result = await receive(fields, { store: ctx.store, mode: "simulated", now: new Date(now + i), test });
       if (!result.ok) return Response.json({ ok: false, error: result.reason }, { status: 422 });

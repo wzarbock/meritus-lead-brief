@@ -58,7 +58,6 @@
   <button id="send">Send</button>
   <button id="send3" class="second">Send three times</button>
   <button id="later" class="second">Send again as a later day</button>
-  <button id="month" class="second">Send again 31 days later</button>
   <button id="retry" class="second">Run the check now</button>
   <button id="summary" class="second">Show today's summary</button>
 
@@ -88,13 +87,10 @@ function show(title, messages, note) {
 
 // The lead the stand-in for Creatio received, field by field.
 const LEAD = [["name", "Lead name"], ["contact", "Contact name"], ["account", "Account name"], ["email", "Email"], ["phone", "Mobile phone"], ["country", "Country name"], ["notes", "Comment"]];
-// The stand-in keeps its own contacts and accounts, and starts with none.
-const LINKED = { found: "an existing one was found and linked", added: "a new one would be added", several: "left empty: more than one matches", none: "left empty: nothing on the form to match" };
 function showLeads(after, leads) {
   for (const lead of leads) {
     const d = document.createElement("div"); d.className = "msg";
-    d.textContent = "LEAD THAT WOULD BE ADDED TO CREATIO\n\n" + LEAD.map(([k, label]) => `${label}: ${lead[k] || "(empty)"}`).join("\n")
-      + (lead.linked ? `\n\nContact link: ${LINKED[lead.linked.contact]}\nAccount link: ${LINKED[lead.linked.account]}` : "");
+    d.textContent = "LEAD THAT WOULD BE ADDED TO CREATIO\n\n" + LEAD.map(([k, label]) => `${label}: ${lead[k] || "(empty)"}`).join("\n");
     after.after(d); after = d;
   }
 }
@@ -127,7 +123,7 @@ async function waitFor(batch) {
 async function send(times, laterDay) {
   const fields = Object.fromEntries(FIELDS.map((f) => [f, $(f).value]));
   busy(true);
-  const sent = await call("/api/test/send", { fields, times, later_day: Number(laterDay) || 0, ai_unavailable: $("down").checked, research_unavailable: $("noresearch").checked, creatio_unavailable: $("nocreatio").checked });
+  const sent = await call("/api/test/send", { fields, times, later_day: Boolean(laterDay), ai_unavailable: $("down").checked, research_unavailable: $("noresearch").checked, creatio_unavailable: $("nocreatio").checked });
   if (sent.ok) lastBatch = sent.batch;
   const out = sent.ok ? await waitFor(sent.batch) : sent;
   busy(false);
@@ -140,14 +136,13 @@ async function send(times, laterDay) {
     const held = out.outcome.includes("held");
     return show(`No brief (${stamp})`, [], held ? "Held as a sales pitch. Press \"Show today's summary\" to see it listed." : "Nothing was produced.");
   }
-  const end = show(`Brief delivered${laterDay ? (laterDay > 30 ? ", as 31 days later" : ", as a later day") : ""} (${stamp})`, out.messages, out.leads.length ? "" : "No lead was added to Creatio for this one; the brief says why.");
+  const end = show(`Brief delivered${laterDay ? ", as a later day" : ""} (${stamp})`, out.messages, out.leads.length ? "" : "No lead was added to Creatio for this one; the brief says why.");
   showLeads(end, out.leads);
 }
 
 $("send").onclick = () => send(1);
 $("send3").onclick = () => send(3);
-$("later").onclick = () => send(1, 1);
-$("month").onclick = () => send(1, 31);
+$("later").onclick = () => send(1, true);
 $("retry").onclick = async () => {
   if (!lastBatch) return show("Nothing to check", [], "Send a submission first.");
   busy(true);

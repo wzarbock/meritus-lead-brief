@@ -35,8 +35,3 @@ tasks:
     type: integration
     covers: [AC-008]
     depends_on: [T-004]
-  - id: T-008
-    summary: Find the contact and the account in Creatio by exact email address and company name, add whichever is missing, and link the lead to them; say in the brief which were found, added or left empty
-    type: integration
-    covers: [AC-001, AC-008, AC-009]
-    depends_on: [T-004]

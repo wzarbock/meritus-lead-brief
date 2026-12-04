@@ -1,11 +1,11 @@
 # The scenarios the business will run in Prove to accept CAP-004.
-# AC-001 to AC-007 and AC-009 are run on the test page with the Creatio connection
+# AC-001 to AC-007 are run on the test page with the Creatio connection
 # simulated: the page shows the lead that would be added. AC-008 is the
-# check against the real Creatio.
+# one check against the real Creatio.
 scenarios:
   - id: AC-001
     scenario: Someone from an organisation Meritus has never dealt with asks about a new service.
-    expected: The brief arrives and says the lead was added to Creatio. The test page shows the lead, with the name, company, email, phone, country and request exactly as typed, and says a new contact and a new account would be added.
+    expected: The brief arrives and says the lead was added to Creatio. The test page shows the lead, with the name, company, email, phone, country and request exactly as typed.
     run_by: P-001
     how: On the test page, choose the sample "new organisation, new service" and press Send. Compare the lead shown with what was sent.
   - id: AC-002
@@ -30,7 +30,7 @@ scenarios:
     how: On the test page, choose the sample "no request" and press Send.
   - id: AC-006
     scenario: The same submission arrives three times within a minute, and the same person writes again the next day.
-    expected: One lead is added, not three. The next day's brief says no new lead was added because Lead Brief already added one for this email address, and gives the date; no second lead is added.
+    expected: One lead is added, not three. The next day's brief says the person is already in Creatio and links to the existing lead; no second lead is added.
     run_by: P-001
     how: On the test page, choose any sample except the sales pitch and press "Send three times". Then press "Send again as a later day".
   - id: AC-007
@@ -39,12 +39,7 @@ scenarios:
     run_by: P-001
     how: On the test page, tick "Creatio unavailable", send any sample except the sales pitch, then untick it and press "Run the check now".
   - id: AC-008
-    scenario: A marked test lead is added to Meritus's real Creatio, twice.
-    expected: The first lead appears in Creatio with every field in the right place, marked as added by Meritus Lead Brief, and with Contact and Account filled by a new test contact and a new test account. The second lead is linked to that same contact and account; no second contact or account is added. The solution's sign-in cannot delete any of them; Bill deletes them himself.
+    scenario: A marked test lead is added to Meritus's real Creatio.
+    expected: The lead appears in Creatio with every field in the right place and marked as added by Meritus Lead Brief. The solution's sign-in cannot delete it; Bill deletes it himself.
     run_by: P-001
-    how: An agent runs the connection check twice; each run adds one lead named "TEST - Meritus Lead Brief". Bill opens Creatio, finds them under Leads, checks the fields and the Contact and Account on each, and deletes the two leads, the test contact and the test account. Needs the Creatio sign-in to be set up first.
-  - id: AC-009
-    scenario: The same person from the same company writes in again more than 30 days later.
-    expected: A second lead is added. The test page says the existing contact and account were found and linked; no second contact or account is added.
-    run_by: P-001
-    how: On the test page, send any sample except the sales pitch, then press "Send again 31 days later". Compare the two leads shown.
+    how: An agent runs the connection check, which adds one lead named "TEST - Meritus Lead Brief". Bill opens Creatio, finds it under Leads, checks the fields, and deletes it. Needs the Creatio sign-in to be set up first.

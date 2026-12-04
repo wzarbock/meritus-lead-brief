@@ -51,45 +51,7 @@ export default async function handler(req) {
         fields: { name: "TEST - Meritus Lead Brief", company: "TEST - delete me", email: "test-lead-brief@meritususa.example", phone: "000-000-0000", country: "United States", request: "Connection check. This is not a real lead. Please delete it." },
       });
       const made = await liveCreatio().add(fields);
-      return Response.json({ ok: true, added: true, id: made.id, link: made.link, contact: made.linked.contact, account: made.linked.account });
-    }
-    if (which === "creatio-test-contact") {
-      // Bill's test, December 4, 2026: add one contact, Robert Best, then
-      // look it up by exact name, to see the search work. With ?lookup=only
-      // nothing is added.
-      const { check } = liveCreatio();
-      const out = { ok: true };
-      if (new URL(req.url).searchParams.get("lookup") !== "only") {
-        try { out.added = (await check.send("Contact", { Name: "Robert Best", GivenName: "Robert", Surname: "Best" }, "contact")).Id; }
-        catch (err) { out.add_error = err.message; }
-      }
-      try {
-        const found = await check.find("Contact", "Name", "Robert Best", "Id,Name,GivenName,Surname,CreatedOn", "contact");
-        out.found = found.map((c) => ({ id: c.Id, name: c.Name, first: c.GivenName, last: c.Surname, created: c.CreatedOn }));
-      } catch (err) { out.lookup_error = err.message; }
-      return Response.json(out);
-    }
-    if (which === "creatio-test-lead") {
-      // Bill's test, December 4, 2026: the same, as a lead. Nothing is
-      // linked or added besides the one lead.
-      const { check } = liveCreatio();
-      const out = { ok: true };
-      if (new URL(req.url).searchParams.get("lookup") !== "only") {
-        try { out.added = (await check.send("Lead", { LeadName: "Robert Best", Contact: "Robert Best", Commentary: "TEST. Added by Meritus Lead Brief as a connection check. Not a real lead. Please delete it." }, "lead")).Id; }
-        catch (err) { out.add_error = err.message; }
-      }
-      try {
-        const found = await check.find("Lead", "LeadName", "Robert Best", "Id,LeadName,Contact,CreatedOn", "lead");
-        out.found = found.map((l) => ({ id: l.Id, name: l.LeadName, contact: l.Contact, created: l.CreatedOn }));
-      } catch (err) { out.lookup_error = err.message; }
-      return Response.json(out);
-    }
-    if (which === "creatio-lookup") {
-      // Read-only: how many contacts and accounts match the test lead's
-      // email address and company. Counts only; no record is returned.
-      // An email address or company name can be given to count instead.
-      const ask = await req.json().catch(() => ({}));
-      return Response.json({ ok: true, ...(await liveCreatio().count({ email: ask.email ?? "test-lead-brief@meritususa.example", account: ask.account ?? "TEST - delete me" })) });
+      return Response.json({ ok: true, added: true, id: made.id, link: made.link });
     }
     return new Response("Not found", { status: 404 });
   } catch (err) {
