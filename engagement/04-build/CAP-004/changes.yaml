@@ -39,7 +39,12 @@ changes:
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/8df6668
     deviation: "Two test leads were added to Meritus's Creatio, not the one the design names, because the first showed the two faults. The Contact and Account boxes on the lead's Overview tab are links to contact and account records and are left empty; the name and company go to the lead's Contact name and Account name text fields. The lead's owner is the Meritus Lead Brief sign-in, and its source and registration method are empty."
   - id: CH-008
-    tasks: [T-008]
+    tasks: [T-004]
     summary: Before adding a lead, find the contact by exact email address and the account by exact company name, add whichever is missing, and link the lead to them; leave a link empty when more than one matches; say in the brief which were found, added or left empty; add a read-only check that counts matching contacts and accounts, and a "31 days later" button on the test page
     reference: https://github.com/wzarbock/meritus-lead-brief/commit/b31e088
     deviation: "Built and tested with the stand-in before Bill approved the revised design (237DFB6B); not deployed or run against Creatio until after it. Not yet tested against Meritus's Creatio: whether the sign-in can look up contacts and accounts that employees created, and whether Creatio accepts the two links on a new lead, are first seen in acceptance scenario AC-008. Whether Creatio's exact match ignores capital letters is not known."
+  - id: CH-009
+    tasks: [T-004, T-007]
+    summary: Take out what CH-008 added. The solution adds a lead and nothing else; the Contact and Account boxes are left empty; the checks that added a test contact and looked records up are removed. The code is as it was at CH-007.
+    reference: https://github.com/wzarbock/meritus-lead-brief/commit/f5c19a5
+    deviation: "CH-008 was built for design 237DFB6B, which Bill replaced on December 4, 2026 after the tests in Creatio: the sign-in could not see contacts that people created without a new record rule, and Bill decided not to add such rules to the production system. CH-008 was listed under task T-008 of that design; the task no longer exists, so it is listed under T-004. During those tests the solution's checks added to Meritus's Creatio three test leads and one test contact (Robert Best), which Bill deletes; nothing else was written."
