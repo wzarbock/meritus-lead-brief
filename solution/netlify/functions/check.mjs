@@ -59,7 +59,7 @@ export default async function handler(req) {
       // nothing is added.
       const { check } = liveCreatio();
       const out = { ok: true };
-      if (url.searchParams.get("lookup") !== "only") {
+      if (new URL(req.url).searchParams.get("lookup") !== "only") {
         try { out.added = (await check.send("Contact", { Name: "Robert Best", GivenName: "Robert", Surname: "Best" }, "contact")).Id; }
         catch (err) { out.add_error = err.message; }
       }
