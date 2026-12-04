@@ -87,7 +87,9 @@ export default async function handler(req) {
     if (which === "creatio-lookup") {
       // Read-only: how many contacts and accounts match the test lead's
       // email address and company. Counts only; no record is returned.
-      return Response.json({ ok: true, ...(await liveCreatio().count({ email: "test-lead-brief@meritususa.example", account: "TEST - delete me" })) });
+      // An email address or company name can be given to count instead.
+      const ask = await req.json().catch(() => ({}));
+      return Response.json({ ok: true, ...(await liveCreatio().count({ email: ask.email ?? "test-lead-brief@meritususa.example", account: ask.account ?? "TEST - delete me" })) });
     }
     return new Response("Not found", { status: 404 });
   } catch (err) {
