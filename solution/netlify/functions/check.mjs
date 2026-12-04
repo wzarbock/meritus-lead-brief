@@ -53,6 +53,22 @@ export default async function handler(req) {
       const made = await liveCreatio().add(fields);
       return Response.json({ ok: true, added: true, id: made.id, link: made.link, contact: made.linked.contact, account: made.linked.account });
     }
+    if (which === "creatio-test-contact") {
+      // Bill's test, December 4, 2026: add one contact, Robert Best, then
+      // look it up by exact name, to see the search work. With ?lookup=only
+      // nothing is added.
+      const { check } = liveCreatio();
+      const out = { ok: true };
+      if (url.searchParams.get("lookup") !== "only") {
+        try { out.added = (await check.send("Contact", { Name: "Robert Best", GivenName: "Robert", Surname: "Best" }, "contact")).Id; }
+        catch (err) { out.add_error = err.message; }
+      }
+      try {
+        const found = await check.find("Contact", "Name", "Robert Best", "Id,Name,GivenName,Surname,CreatedOn", "contact");
+        out.found = found.map((c) => ({ id: c.Id, name: c.Name, first: c.GivenName, last: c.Surname, created: c.CreatedOn }));
+      } catch (err) { out.lookup_error = err.message; }
+      return Response.json(out);
+    }
     if (which === "creatio-lookup") {
       // Read-only: how many contacts and accounts match the test lead's
       // email address and company. Counts only; no record is returned.

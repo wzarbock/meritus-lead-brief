@@ -215,6 +215,9 @@ export function liveCreatio(env = process.env, fetchFn = fetch) {
       if (!lead) throw new Error("Creatio's description has no Lead record.");
       return [...lead[1].matchAll(/<Property Name="([^"]+)" Type="([^"]+)"/g)].map((m) => ({ name: m[1], type: m[2].replace("Edm.", "") }));
     },
+    // For the connection checks only: add one record, or look one up by an
+    // exact match on one column. The pipeline does not use these.
+    check: { send, find },
     // How many contacts and accounts match, and nothing about them. Used by
     // the connection check to prove the sign-in can look them up.
     async count(fields) {
