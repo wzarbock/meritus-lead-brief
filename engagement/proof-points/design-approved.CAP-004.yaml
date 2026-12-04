@@ -12,3 +12,14 @@ approvals:
     03-design/CAP-004/tasks.yaml: d12422a93f6af9ca5d45bdf6b8b7d17ae54eaf7def4fd87e6b707dc631fbf679
   rehearsal: false
   instructed: true
+- person: P-001
+  role: client-sponsor
+  decided_at: '2026-12-04T05:26:21+00:00'
+  evidence: 'Recorded by an agent on the instruction of Bill Zarbock, given in the
+    session: "Record my approval of Design Approved for CAP-004, reference 237DFB6B"'
+  artifacts:
+    03-design/CAP-004/design.md: fcbbfd6f70002d37602c96ce32d99a85435bdae7f0d7a2c7b3900d1becdc9ff0
+    03-design/CAP-004/acceptance.yaml: 65b151f27f446cd896e6b5964a033120effc44dd7e0b1c29a8ae4faab8ce63b9
+    03-design/CAP-004/tasks.yaml: 9a90956836c87321339cc4ac6aeed71a50c11a6ce498c79299072050cfc97119
+  rehearsal: false
+  instructed: true
